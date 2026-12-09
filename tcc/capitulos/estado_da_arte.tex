@@ -12,7 +12,7 @@ A seleção priorizou estudos que usavam bases educacionais, tratavam ou integra
 
 A busca não foi sistemática. As contagens de resultados, exclusões e duplicidades não foram registradas. Os estudos selecionados ajudam a contextualizar a proposta, sem esgotar a literatura sobre o tema.
 
-Foram selecionados os estudos de \citeonline{soares2021}, \citeonline{ilha2021}, \citeonline{wanderley2021} e \citeonline{martinsfilho2025}.
+Foram selecionados os estudos de \citeonline{soares2021}, \citeonline{ilha2021}, \citeonline{wanderley2021}, \citeonline{martinsfilho2025}, \citeonline{branco2024ecoedu} e \citeonline{sousa2025automacao}.
 
 \section{Soares et al. (2021)}
 
@@ -39,6 +39,18 @@ Os painéis tornam os indicadores mais acessíveis ao apresentá-los visualmente
 \citeonline{martinsfilho2025} investigou a preparação e a visualização de dados de desempenho escolar em uma instituição de Educação Básica, utilizando processo de ETL, Python e dashboards interativos para apoiar a análise histórica dos resultados. O estudo destaca a importância da preparação dos dados e da representação visual das informações para facilitar sua interpretação no contexto educacional.
 
 O estudo mostra como combinar tratamento de dados e painéis interativos para organizar o histórico de uma escola, identificar padrões e apoiar a gestão pedagógica.
+
+\section{Branco, Dias Júnior e Jezine (2024)}
+
+\citeonline{branco2024ecoedu} apresentam o Ecoedu.PB, um ecossistema para gestão de dados da Educação Básica na Paraíba. O estudo compila bases do Censo da Educação Básica, IDEB e dados sociodemográficos e educacionais do IBGE no período de 2010 a 2021. Os painéis contemplam indicadores como rendimento escolar, distorção idade-série, nível socioeconômico, matrículas, docentes, turmas e IDEB, com análises interestaduais e intraestaduais.
+
+Na metodologia, os autores descrevem levantamento das bases, definição de métricas, modelagem dimensional, scripts de tratamento e carga em Data Warehouse e desenvolvimento de painéis interativos. O trabalho se aproxima desta pesquisa pela integração de bases educacionais e pelo uso de BI. O recorte e a arquitetura são diferentes: o Ecoedu.PB concentra-se na Paraíba e inclui indicadores do Censo e do IBGE, enquanto este trabalho integra séries nacionais do INEP por UF, documenta a proveniência em camadas e valida os insumos por hashes e contratos automatizados.
+
+\section{Sousa (2025)}
+
+\citeonline{sousa2025automacao} propõe a AutoMicroETL, uma arquitetura conceitual para automatizar a extração, a descompactação e a padronização de microdados públicos do ENEM. O estudo utiliza Python, Docker, MinIO e Apache Airflow e organiza o processamento nas camadas Bronze, Prata e Ouro, com atenção à reexecução, à portabilidade e à reprodutibilidade.
+
+O trabalho contribui para situar a automação de pipelines de dados públicos no contexto educacional. Seu estudo de caso usa microdados do ENEM e uma arquitetura com contêineres e orquestração. Esta pesquisa trabalha com arquivos agregados e microdados da PND, usa scripts Python e publicação controlada das camadas, e acrescenta a harmonização de séries históricas do INEP e a integração das cinco tabelas fato no modelo dimensional do Power BI.
 
 \section{Análise comparativa dos trabalhos}
 
@@ -73,6 +85,16 @@ Martins Filho (2025) &
 ETL e visualização de dados &
 Combina preparação de dados e dashboards interativos para análise escolar &
 Adota recorte institucional em uma escola, enquanto esta pesquisa utiliza múltiplas bases públicas nacionais do INEP \\ \hline
+
+Branco, Dias Júnior e Jezine (2024) &
+Ecossistema de dados, Data Warehouse e BI &
+Integra bases oficiais e sociodemográficas para painéis da Educação Básica na Paraíba &
+Adota recorte estadual e inclui Censo e IBGE, enquanto esta pesquisa integra séries nacionais do INEP por UF com proveniência e validação automatizada \\ \hline
+
+Sousa (2025) &
+Automação de ETL em camadas &
+Propõe pipeline reprodutível para microdados do ENEM com Python, Docker, MinIO e Airflow &
+Usa microdados do ENEM e orquestração em contêineres, enquanto esta pesquisa harmoniza indicadores agregados e PND em um modelo dimensional para Power BI \\ \hline
 
 Este trabalho &
 Engenharia de Dados, ETL, modelagem dimensional e BI &

@@ -1,117 +1,9 @@
-// ============================================================
-// MEDIDAS POWER BI — MODELO GOLD
-// Projeto: portfolio-pipeline-dados-educacionais
-// ============================================================
-
-// RENDIMENTO ESCOLAR
-
-Taxa de Aprovação =
-CALCULATE(
-    AVERAGE(FATO_RENDIMENTO[VALOR]),
-    FATO_RENDIMENTO[INDICADOR] = "APROVACAO"
-)
-
-Taxa de Reprovação =
-CALCULATE(
-    AVERAGE(FATO_RENDIMENTO[VALOR]),
-    FATO_RENDIMENTO[INDICADOR] = "REPROVACAO"
-)
-
-Taxa de Abandono =
-CALCULATE(
-    AVERAGE(FATO_RENDIMENTO[VALOR]),
-    FATO_RENDIMENTO[INDICADOR] = "ABANDONO"
-)
-
-// TDI
-
-TDI Média =
-AVERAGE(FATO_TDI[TDI])
-
-// IDEB
-
-IDEB Médio =
-AVERAGE(FATO_IDEB[IDEB])
-
-// SAEB
-
-Proficiência Média SAEB =
-AVERAGE(FATO_SAEB[PROFICIENCIA])
-
-Proficiência Média LP =
-CALCULATE(
-    AVERAGE(FATO_SAEB[PROFICIENCIA]),
-    FATO_SAEB[DISCIPLINA] = "LP"
-)
-
-Proficiência Média MT =
-CALCULATE(
-    AVERAGE(FATO_SAEB[PROFICIENCIA]),
-    FATO_SAEB[DISCIPLINA] = "MT"
-)
-
-// PND 2025 — AUD-04B: NT_GER publicada, Nota 44/2025, item 9.3/Tabela 2.
-// Estas definições correspondem às medidas revisadas do PBIX oficial.
-// Registros analisados — PND conta registros analíticos, sem deduplicação de pessoas.
-
-Registros analisados — PND =
-COUNTROWS(FATO_PND)
-
-Nota Objetiva Média =
-AVERAGE(FATO_PND[NT_OBJ])
-
-Nota Discursiva Média =
-AVERAGE(FATO_PND[NT_DIS])
-
-Nota Geral Média =
-AVERAGE(FATO_PND[NT_GER])
-
-Média de Acertos =
-AVERAGE(FATO_PND[QT_ACERTOS])
-
-Abaixo do Básico =
-CALCULATE(
-    COUNTROWS(FATO_PND),
-    FATO_PND[PADRAO_DESEMPENHO] = "ABAIXO_DO_BASICO"
-)
-
-Básico =
-CALCULATE(
-    COUNTROWS(FATO_PND),
-    FATO_PND[PADRAO_DESEMPENHO] = "BASICO"
-)
-
-Adequado =
-CALCULATE(
-    COUNTROWS(FATO_PND),
-    FATO_PND[PADRAO_DESEMPENHO] = "ADEQUADO"
-)
-
-Básico ou Adequado =
-[Básico] + [Adequado]
-
-// Os percentuais mostram a composição do recorte, incluindo todos os níveis no denominador.
-% Básico ou Adequado =
-DIVIDE(
-    [Básico ou Adequado],
-    CALCULATE(
-        [Registros analisados — PND],
-        REMOVEFILTERS(FATO_PND[PADRAO_DESEMPENHO])
-    )
-)
+// 30 medidas da tabela _MEDIDAS — transcrição da consulta fornecida em 09/12/2026.
+// Extração final informada em 09/12/2026; percentuais PND com denominador restaurado.
 
 % Abaixo do Básico =
 DIVIDE(
     [Abaixo do Básico],
-    CALCULATE(
-        [Registros analisados — PND],
-        REMOVEFILTERS(FATO_PND[PADRAO_DESEMPENHO])
-    )
-)
-
-% Básico =
-DIVIDE(
-    [Básico],
     CALCULATE(
         [Registros analisados — PND],
         REMOVEFILTERS(FATO_PND[PADRAO_DESEMPENHO])
@@ -127,7 +19,35 @@ DIVIDE(
     )
 )
 
-// APOIO PARA PÁGINAS QUE COMPARAM IDEB E SAEB
+% Básico =
+DIVIDE(
+    [Básico],
+    CALCULATE(
+        [Registros analisados — PND],
+        REMOVEFILTERS(FATO_PND[PADRAO_DESEMPENHO])
+    )
+)
+
+% Básico ou Adequado =
+DIVIDE(
+    [Básico ou Adequado],
+    CALCULATE(
+        [Registros analisados — PND],
+        REMOVEFILTERS(FATO_PND[PADRAO_DESEMPENHO])
+    )
+)
+
+Abaixo do Básico =
+CALCULATE(
+    COUNTROWS(FATO_PND),
+    FATO_PND[PADRAO_DESEMPENHO] = "ABAIXO_DO_BASICO"
+)
+
+Adequado =
+CALCULATE(
+    COUNTROWS(FATO_PND),
+    FATO_PND[PADRAO_DESEMPENHO] = "ADEQUADO"
+)
 
 Ano de Avaliação Disponível =
 VAR TemIDEB =
@@ -137,9 +57,92 @@ VAR TemSAEB =
 RETURN
     IF(TemIDEB && TemSAEB, 1, 0)
 
-// VARIAÇÕES TEMPORAIS
-// diferença absoluta entre o último e o primeiro ano com dado
-// dentro do intervalo selecionado
+Básico =
+CALCULATE(
+    COUNTROWS(FATO_PND),
+    FATO_PND[PADRAO_DESEMPENHO] = "BASICO"
+)
+
+Básico ou Adequado =
+[Básico] + [Adequado]
+
+IDEB Médio =
+AVERAGE(FATO_IDEB[IDEB])
+
+Média de Acertos =
+AVERAGE(FATO_PND[QT_ACERTOS])
+
+Nota Discursiva Média =
+AVERAGE(FATO_PND[NT_DIS])
+
+Nota Geral Média =
+AVERAGE(FATO_PND[NT_GER])
+
+Nota Objetiva Média =
+AVERAGE(FATO_PND[NT_OBJ])
+
+Proficiência LP — Anos Finais =
+CALCULATE(
+    AVERAGE(FATO_SAEB[PROFICIENCIA]),
+    FATO_SAEB[DISCIPLINA] = "LP",
+    KEEPFILTERS(DIM_ETAPA[ETAPA] = "ANOS_FINAIS")
+)
+
+Proficiência LP — Anos Iniciais =
+CALCULATE(
+    AVERAGE(FATO_SAEB[PROFICIENCIA]),
+    FATO_SAEB[DISCIPLINA] = "LP",
+    KEEPFILTERS(DIM_ETAPA[ETAPA] = "ANOS_INICIAIS")
+)
+
+Proficiência Média SAEB =
+AVERAGE(FATO_SAEB[PROFICIENCIA])
+
+Proficiência MT — Anos Finais =
+CALCULATE(
+    AVERAGE(FATO_SAEB[PROFICIENCIA]),
+    FATO_SAEB[DISCIPLINA] = "MT",
+    KEEPFILTERS(DIM_ETAPA[ETAPA] = "ANOS_FINAIS")
+)
+
+Proficiência MT — Anos Iniciais =
+CALCULATE(
+    AVERAGE(FATO_SAEB[PROFICIENCIA]),
+    FATO_SAEB[DISCIPLINA] = "MT",
+    KEEPFILTERS(DIM_ETAPA[ETAPA] = "ANOS_INICIAIS")
+)
+
+Proficiência SAEB Comparável =
+IF(
+    HASONEVALUE(DIM_ETAPA[ETAPA]) &&
+    HASONEVALUE(FATO_SAEB[DISCIPLINA]),
+    AVERAGE(FATO_SAEB[PROFICIENCIA]),
+    BLANK()
+)
+
+Registros analisados — PND =
+COUNTROWS(FATO_PND)
+
+Taxa de Abandono =
+CALCULATE(
+    AVERAGE(FATO_RENDIMENTO[VALOR]),
+    FATO_RENDIMENTO[INDICADOR] = "ABANDONO"
+)
+
+Taxa de Aprovação =
+CALCULATE(
+    AVERAGE(FATO_RENDIMENTO[VALOR]),
+    FATO_RENDIMENTO[INDICADOR] = "APROVACAO"
+)
+
+Taxa de Reprovação =
+CALCULATE(
+    AVERAGE(FATO_RENDIMENTO[VALOR]),
+    FATO_RENDIMENTO[INDICADOR] = "REPROVACAO"
+)
+
+TDI Média =
+AVERAGE(FATO_TDI[TDI])
 
 Variação Aprovação =
 VAR AnosComDados =
@@ -207,7 +210,12 @@ Variação SAEB Matemática =
 VAR AnosComDados =
     FILTER(
         ALLSELECTED(DIM_TEMPO[ANO]),
-        NOT ISBLANK(CALCULATE([Proficiência Média MT]))
+        NOT ISBLANK(
+            CALCULATE(
+                [Proficiência SAEB Comparável],
+                FATO_SAEB[DISCIPLINA] = "MT"
+            )
+        )
     )
 VAR PrimeiroAno =
     MINX(AnosComDados, DIM_TEMPO[ANO])
@@ -215,19 +223,22 @@ VAR UltimoAno =
     MAXX(AnosComDados, DIM_TEMPO[ANO])
 VAR ValorInicial =
     CALCULATE(
-        [Proficiência Média MT],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "MT",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = PrimeiroAno
     )
 VAR ValorFinal =
     CALCULATE(
-        [Proficiência Média MT],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "MT",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = UltimoAno
     )
 RETURN
     IF(
-        ISBLANK(PrimeiroAno)
+        NOT HASONEVALUE(DIM_ETAPA[ETAPA])
+            || ISBLANK(PrimeiroAno)
             || ISBLANK(UltimoAno)
             || PrimeiroAno = UltimoAno,
         BLANK(),
@@ -238,7 +249,12 @@ Variação SAEB Português =
 VAR AnosComDados =
     FILTER(
         ALLSELECTED(DIM_TEMPO[ANO]),
-        NOT ISBLANK(CALCULATE([Proficiência Média LP]))
+        NOT ISBLANK(
+            CALCULATE(
+                [Proficiência SAEB Comparável],
+                FATO_SAEB[DISCIPLINA] = "LP"
+            )
+        )
     )
 VAR PrimeiroAno =
     MINX(AnosComDados, DIM_TEMPO[ANO])
@@ -246,19 +262,22 @@ VAR UltimoAno =
     MAXX(AnosComDados, DIM_TEMPO[ANO])
 VAR ValorInicial =
     CALCULATE(
-        [Proficiência Média LP],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "LP",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = PrimeiroAno
     )
 VAR ValorFinal =
     CALCULATE(
-        [Proficiência Média LP],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "LP",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = UltimoAno
     )
 RETURN
     IF(
-        ISBLANK(PrimeiroAno)
+        NOT HASONEVALUE(DIM_ETAPA[ETAPA])
+            || ISBLANK(PrimeiroAno)
             || ISBLANK(UltimoAno)
             || PrimeiroAno = UltimoAno,
         BLANK(),

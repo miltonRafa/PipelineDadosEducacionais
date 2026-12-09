@@ -1,4 +1,4 @@
-# Notebooks demonstrativos do pipeline
+﻿# Notebooks demonstrativos do pipeline
 
 Os notebooks desta pasta apresentam, para cada indicador, o percurso entre a
 fonte Raw e a tabela fato Gold consumida pelo Power BI. Eles chamam os scripts
@@ -14,35 +14,19 @@ oficiais do repositorio e nao reimplementam as regras de transformacao.
 
 ## Uso
 
-Prepare e confira os insumos a partir da raiz do repositorio antes de executar
-as etapas dos notebooks:
-
-```powershell
-python scripts/baixar_raw.py --estrito
-python scripts/gerar_manifesto_raw.py --check
-```
-
-Para consultar novas versoes das fontes, use `--rebaixar`; o procedimento de
-comparacao e os diagnosticos estao em [automacao da Raw](../docs/automacao_raw.md).
-Os notebooks nao executam a aquisicao nem atualizam o manifesto.
-
-Execute o Jupyter a partir da raiz do repositorio:
+Na primeira execução, prepare as dependências e os dados a partir da raiz do repositório:
 
 ```powershell
 python -m pip install -r requirements.lock
+python scripts/baixar_raw.py --estrito
+python src/pipeline.py full
 python -m jupyter lab
 ```
 
-Por padrao, os notebooks apenas leem os artefatos existentes. As variaveis
-`EXECUTAR_AUDITORIAS` e `EXECUTAR_PIPELINE_INDICADOR` precisam ser habilitadas
-explicitamente para chamar os scripts.
+O comando `full` confere o manifesto Raw, executa as transformações e validações e publica a Gold. Se já existe uma publicação completa, basta abrir o Jupyter e executar as células em ordem.
 
-As dimensoes Gold sao compartilhadas. A reproducao integral do modelo e sua
-validacao transversal continuam sob responsabilidade de:
+Por padrão, cada notebook lê o identificador de `data/gold/publicacao.json`, consulta Raw, Bronze e Silver em `data/execucoes/<id>/trabalho/data/` e abre a fato em `data/gold/fatos/`. A leitura confere o registro arquivado e o hash da fato e usa o bloqueio do pipeline para manter as camadas na mesma publicação. O inventário informa o identificador e o arquivo Bronze exibido.
 
-```powershell
-python src/pipeline.py full
-```
+Para reconstruir todas as bases pelo próprio notebook, habilite `RECONSTRUIR_PUBLICACAO` em um único notebook. As auditorias exploratórias são opcionais: `EXECUTAR_AUDITORIAS` chama os scripts do indicador sobre a Raw da área de trabalho. Para verificar a integridade e a atualidade do modelo completo, execute `python src/pipeline.py validate-gold`.
 
-Os notebooks sao material de demonstracao metodologica. O codigo-fonte em
-`src/` permanece como implementacao oficial do pipeline.
+A aquisição e a atualização dos insumos estão descritas em [Automação da Raw](../docs/automacao_raw.md).

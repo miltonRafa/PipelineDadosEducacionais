@@ -8,6 +8,8 @@ O volume de dados produzido em diferentes setores aumenta a necessidade de organ
 
 Organizar o fluxo também envolve verificar a qualidade dos dados e manter informações sobre sua origem. \citeonline{moreno2026tomada} discutem critérios de qualidade, e \citeonline{da2025proveniencia} examina como a proveniência permite rastrear os dados ao longo desse percurso.
 
+Em uma revisão integrativa sobre publicação de dados na Web, \citeonline{andrade2023qualidade} mostram que a qualidade está ligada às condições de descoberta, acesso e reúso dos dados. O estudo reúne diretrizes sobre metadados, formatos, identificadores e proveniência. No pipeline deste trabalho, o inventário de fontes, os hashes e os campos de origem operacionalizam parte dessas preocupações no contexto dos arquivos educacionais do INEP.
+
 \section{Processo ETL (Extract, Transform, Load)}
 
 ETL é a sigla para extração (\textit{Extract}), transformação (\textit{Transform}) e carga (\textit{Load}). O processo obtém dados de diferentes fontes, aplica os tratamentos necessários e os disponibiliza em uma estrutura adequada para análise, conforme \citeonline{kimball2013data}.
@@ -21,6 +23,8 @@ Na carga, os dados tratados são armazenados em uma estrutura de destino, como u
 \section{Arquitetura em camadas e reprodutibilidade}
 
 Uma arquitetura em camadas divide o processamento em etapas de ingestão, tratamento e preparação para análise. Em um estudo sobre a gestão de dados na UFRN, \citeonline{carvalho2025estudo} descreve três camadas. A Bronze mantém os dados próximos da forma original. A Silver aplica limpeza, padronização e validação. A Gold organiza os dados tratados para análise.
+
+Em outro estudo com microdados públicos do ENEM, \citeonline{sousa2025automacao} propõe um pipeline com camadas Bronze, Prata e Ouro e destaca a automação, a reexecução e a reprodutibilidade do processo. A aproximação é metodológica. O presente trabalho usa quatro camadas, mantém a Raw como cópia controlada dos insumos e executa as transformações em scripts próprios para cada base.
 
 Para avaliar se os dados são adequados à análise, é preciso considerar sua qualidade. \citeonline{moreno2026tomada} discutem dimensões como acurácia, completude, consistência e disponibilidade. Ter mais dados, por si só, pouco diz sobre seu valor analítico. No estudo, os autores identificaram associações positivas entre a percepção dessas dimensões e a confiança nas decisões. Validar, padronizar e integrar os dados ajuda a reduzir inconsistências antes da análise.
 
@@ -40,6 +44,8 @@ As tabelas fato armazenam os eventos ou indicadores analisados e, em geral, cont
 
 No esquema estrela (\textit{Star Schema}), uma ou mais tabelas fato se ligam diretamente a dimensões compartilhadas. \citeonline{kimball2013data} apresentam o esquema como uma forma de organizar dados para análise.
 
+As orientações da \citeonline{microsoft2025fabricfatos} associam a granularidade das fatos ao nível atômico definido pelas chaves de dimensão e distinguem atributos de auditoria das medidas analíticas. Essa distinção ajuda a interpretar o modelo deste trabalho: a Silver preserva campos de origem para auditoria, enquanto as fatos Gold entregam apenas as colunas necessárias ao consumo analítico.
+
 \section{Business Intelligence e Visualização de Dados}
 
 Para \citeonline{loh2014bi}, Business Intelligence (BI) é um processo que usa dados para entender problemas e apoiar decisões. Ele envolve pessoas, fontes de informação, métricas, métodos, técnicas e ferramentas.
@@ -47,6 +53,8 @@ Para \citeonline{loh2014bi}, Business Intelligence (BI) é um processo que usa d
 Os painéis e relatórios são parte desse processo. \citeonline{loh2014bi} destaca que as análises dependem da qualidade dos dados e de como eles foram preparados. A organização dos dados, portanto, começa antes da visualização.
 
 As visualizações são uma forma de apresentar os resultados. Na Educação Básica, \citeonline{wanderley2021} usa painéis interativos para mostrar indicadores educacionais e ajudar gestores a examinar as informações.
+
+Ao propor requisitos para plataformas de dados abertos com recursos visuais, \citeonline{regly2023visualizacao} articulam visualização de dados, arquitetura da informação e usabilidade. Os autores destacam que a representação visual deve favorecer a compreensão dos dados e organizam questões de análise em listas de verificação. Essa referência fundamenta a preocupação deste trabalho com filtros, títulos, unidades e legibilidade dos painéis, sem constituir uma avaliação formal de usabilidade com usuários.
 
 O Power BI é uma plataforma que permite conectar fontes, transformar dados, criar modelos relacionais e montar painéis de análise \cite{microsoft2025powerbi}.
 

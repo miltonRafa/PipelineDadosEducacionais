@@ -1,0 +1,3018 @@
+
+<!DOCTYPE html>
+
+
+  <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang="pt-BR" xmlns:mml="http://www.w3.org/1998/Math/MathML" > <![endif]-->
+  <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang="pt-BR"        xmlns:mml="http://www.w3.org/1998/Math/MathML"> <![endif]-->
+  <!--[if IE 8]>         <html class="no-js lt-ie9" lang="pt-BR"               xmlns:mml="http://www.w3.org/1998/Math/MathML"> <![endif]-->
+  <!--[if gt IE 8]><!--> <html class="no-js" lang="pt-BR" xmlns:mml="http://www.w3.org/1998/Math/MathML"> <!--<![endif]-->
+
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> Brasil - Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade </title>
+
+    
+  
+<!-- social share tags -->
+<meta property="og:url" content="https://www.scielo.br/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=html&amp;lang=pt&amp;ilang=pt_BR"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade"/>
+<meta property="og:description" content="Resumo: Tem como objetivo o estabelecimento de aportes teórico-práticos voltados para a análise..."/>
+<meta property="og:image" content="https://www.scielo.br/media/images/logo_emquestao.png"/>
+<!-- social share tags -->
+
+<meta name="citation_author" content="Regly, Tainá">
+        
+            <meta name="citation_author_affiliation" content="Instituto Brasileiro de Informação em Ciência e Tecnologia">
+        
+        
+            <meta name="citation_author_orcid" content="http://orcid.org/0000-0002-5127-7013">
+        <meta name="citation_author" content="Souza, Rosali Fernandez de">
+        
+            <meta name="citation_author_affiliation" content="Instituto Brasileiro de Informação em Ciência e Tecnologia">
+        
+        
+            <meta name="citation_author_orcid" content="http://orcid.org/0000-0002-0890-7999">
+        <meta name="citation_journal_title" content="Em Questão"></meta>
+<meta name="citation_journal_abbrev" content="Em Quest."></meta>
+<meta name="citation_journal_abbrev" content="Em quest"></meta>
+<meta name="citation_publisher" content="Universidade Federal do Rio Grande do Sul"></meta>
+<meta name="citation_volume" content="29"></meta>
+<meta name="citation_pdf_url" content="https://www.scielo.br/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?lang=pt&amp;format=pdf"></meta>
+<meta name="citation_xml_url" content="https://www.scielo.br/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=xml&amp;lang=pt"></meta>
+<meta name="citation_firstpage" content="e-121110"></meta>
+<meta name="citation_doi" content="10.19132/1808-5245.29.121110"></meta>
+    <meta name="dc.identifier" content="doi:10.19132/1808-5245.29.121110"/>
+<meta name="citation_fulltext_world_readable" content=""></meta>
+
+
+<meta name="citation_issn" content="1807-8893"></meta>
+<meta name="citation_issn" content="1808-5245"></meta>
+
+    <meta name="citation_title" content="Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade"></meta>
+    <meta name="citation_language" content="pt"></meta>
+
+<meta name="citation_abstract" content="Resumo: Tem como objetivo o estabelecimento de aportes teórico-práticos voltados para a análise de plataformas de dados abertos que oferecem recursos visuais para o entendimento do significado de seus elementos. A partir de um levantamento bibliográfico direcionado aos aspectos conceituais, processuais e tópicos concernentes das áreas da Visualização de Dados, Arquitetura da Informação e Usabilidade, identifica princípios que fundamentaram a definição de critérios voltados para o exame de sites que disponibilizam dados. Como resultado, apresenta uma sistematização de questões concernentes aos três campos citados, em forma de listas de checagem que proporcionam subsídios para a análise de portais que disponibilizam dados abertos e ferramentas para visualizá-los. Conclui que, a partir da aplicação das sistematizações apresentadas, será possível identificar diferenças e particularidades na forma com que cada plataforma lida com seus dados, bem como seus pontos fortes e fracos, favorecendo a proposição de melhorias em determinados aspectos para recuperação de informação."></meta>
+<meta name="citation_article_type" content="research-article"></meta>
+<meta name="citation_publication_date" content="2023"></meta>
+<meta name="citation_keywords" content="plataformas de dados abertos"></meta><meta name="citation_keywords" content="Arquitetura da Informação"></meta><meta name="citation_keywords" content="Usabilidade"></meta><meta name="citation_keywords" content="Visualização de Dados"></meta>
+
+
+    <link rel="icon" href="/static/img/favicon.ico" />
+    
+    <link href="/static/css/bootstrap.css?v=1.1.34" rel="stylesheet">
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="/static/js/vendor/html5-3.6-respond-1.1.0.min.js"></script>
+    <![endif]-->
+
+    <!-- CLOCKSS system has permission to ingest, preserve, and serve this Archival Unit -->
+<div class="widget widget-Lockss widget-instance-IssueBrowseByYear_Lockss">
+
+    <input class="at-locks-messaging" type="hidden"
+        value="LOCKSS system has permission to collect, preserve, and serve this Archival Unit" />
+
+    <input class="at-clockss-messaging" type="hidden"
+        value="CLOCKSS system has permission to ingest, preserve, and serve this Archival Unit" />
+
+</div>
+
+    
+    <!-- Google Analytics -->
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKLVK7B5B6"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-MKLVK7B5B6');
+      </script>
+      <!-- End Google Analytics -->
+    
+
+    
+    <script src="https://darkvisitors.com/tracker.js?project_key=c7366feb-7ba9-4f3d-a536-9bdca1bee170"></script>
+    
+
+     
+  <link rel="stylesheet" href="/static/css/article.css?v=1.1.32" type="text/css" async/>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" async />
+  <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" async />
+
+
+  <script src='/.bunny-shield/bd/bunnyprint.js' data-key='CVBpOOem14/UASodZqfs6p8ppooH4i2wnNnW45nFXh0sAe0s0HcsMbwk5BLvIqtXjw8btle+kPT71FDAMTV3q2sWTlJMVtVdtdkseHgmd1/Y11iHmGHSmna5EBoRKxG6jqIBAbthpb3++ACMBeb4qEA0VuxNkyBSdTO7ns3cxWu/VwzalDG2jiuzNylELucChE+Tm8xinHAqvWKbj9k+Sg+tO4hUvEVmcKl9/0OOcsU1EVXdTpuggv9IzU5iuRheD7VUyY8+4t8PIzdJ6CBiuyFhAnai481tx5gAZHmwIEZYinn+UC9rIBBFB6L9QKha' data-validation='2d187a160d7e492b445a4c21283c0148361e05124219571e5c1f0e3a470c7b191a621d62597107297418421c2c15445f4029110028241b04543660033a163622335b4d31355c13534733107a6213016d030c225f32665f04201e23233158250706010e1d49392f25097a777508613d3122146416183e0f7c0e6e36361b3576674627250911161044201b46675d386f0023110a18303733512f593b383a2809624837224427464a4f00000c19120556233f0e3f4a1a' id='bunnyprint' async></script></head>
+  <body class="journal article" data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="0">
+    <script>
+      (function() {
+        function getCookie(name) {
+          const cookieName = encodeURIComponent(name) + "=";
+          const cookies = document.cookie ? document.cookie.split("; ") : [];
+          const cookie = cookies.find(function(item) {
+            return item.indexOf(cookieName) === 0;
+          });
+
+          return cookie ? decodeURIComponent(cookie.substring(cookieName.length)) : null;
+        }
+
+        function getStoredValue(storage, legacyStorage) {
+          const cookieValue = getCookie(storage);
+          if (cookieValue !== null) return cookieValue;
+
+          return legacyStorage && sessionStorage.getItem(legacyStorage)
+            ? sessionStorage.getItem(legacyStorage)
+            : null;
+        }
+
+        const fontSize = parseFloat(getStoredValue("scieloAccessibilityFontSize", "fontSizeState"));
+
+        if (!Number.isNaN(fontSize) && fontSize !== 100) {
+          const htmlFontSize = parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue("font-size")
+          );
+
+          document.documentElement.style.fontSize = (fontSize / 100) * htmlFontSize + "px";
+        }
+
+        document.body.classList.toggle(
+          "contrast",
+          getStoredValue("scieloAccessibilityContrast", "contrastState") === "true"
+        );
+        document.body.classList.toggle(
+          "scielo__theme--dark",
+          getStoredValue("scieloAccessibilityDarkMode", "darkState") === "true"
+        );
+        document.body.classList.toggle(
+          "accessibility_readingLine",
+          getStoredValue("scieloAccessibilityReadingLine") === "true"
+        );
+        document.body.classList.toggle(
+          "accessibility_markerLine",
+          getStoredValue("scieloAccessibilityMarkerLine") === "true"
+        );
+      })();
+    </script>
+    <a name="top"></a>
+
+    
+
+  
+
+
+<style>
+
+    .articleTxt{
+        top: -16px;
+    }
+
+    .scielo__border-top{
+      border-top: 1px solid #ccc !important;
+    }
+
+    @media (max-width: 575.98px) {
+      
+      .articleCtt > .container{
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .articleCtt .articleTxt{
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+      }
+    
+    }
+
+    @media (min-width: 768px){
+      
+      .scielo__truncate{
+        display: block;
+        max-width: 285px;
+      }
+
+    }
+
+</style>
+
+<header class="scielo__shadow-2 position-relative top-0 start-0 end-0 z-3 scielo__shadow-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-2 col-md-1 d-print-none">
+                
+
+
+
+<div class="scielo__accessibleMenu2 position-relative d-inline-block mt-3" id="scieloMainMenu">
+  <button
+    type="button"
+    id="scieloMainMenuToggle"
+    class="scielo__accessibleMenu2__toggle btn btn-sm mt-1 mb-0 btn-secondary d-inline-flex align-items-center gap-2"
+    aria-controls="scieloMainMenuNav2"
+    aria-expanded="false"
+    aria-label="Menu">
+
+    <span class="material-icons-outlined" aria-hidden="true">
+      menu
+    </span>
+    <span class="d-none d-sm-inline">Menu</span>
+    
+  </button>
+
+  <nav
+    id="scieloMainMenuNav2"
+    class="scielo__accessibleMenu2__nav position-absolute top-100 start-0 mt-2 bg-white border rounded-3 shadow p-3"
+    style="min-width: 320px; z-index: 1040;"
+    aria-label="Menu principal"
+    hidden>
+
+    <ul>
+      <li class="logo"><a href="/?ilang=pt_BR" title="Ir para a página inicial da coleção: Brasil" aria-label="Página inicial da coleção Brasil"
+          ><div class="scielo__logo-scielo--small" aria-hidden="true"></div></a></li>
+      <li>
+        <a
+          href="/?ilang=pt_BR"
+          aria-label="Acessar site da coleção Brasil">
+          <strong>Brasil</strong>
+        </a>
+        <ul>
+          <li>
+            <a href="/journals/alpha?status=current&amp;ilang=pt_BR" class="tab_link">
+              Lista alfabética de periódicos
+            </a>
+          </li>
+          <li>
+            <a href="/journals/thematic?status=current&amp;ilang=pt_BR" class="tab_link">
+              Lista temática de periódicos
+            </a>
+          </li>
+          <li>
+            <a href="//search.scielo.org/?q=*&lang=pt&filter[in][]=scl">
+              Busca
+            </a>
+          </li>
+          <li>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="http://analytics.scielo.org/?collection=scl">
+              Métricas
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about/?ilang=pt_BR">
+              Sobre o SciELO Brasil
+            </a>
+          </li>
+          <li>
+            <a href="/about/?ilang=pt_BR#contact">
+              Contatos
+            </a>
+          </li>
+          <li class="h6 fs-6 fw-normal lh-base m-0">
+            <button type="button" id="floatingBtnErrorHamburguerMenu" class="floatingBtnErrorHamburguerMenu btn bg-transparent text-reset text-start d-block w-100 px-3 py-1 m-0 border-0 rounded-0 h-auto fs-6 fw-normal lh-base">
+              Reportar erro
+            </button>
+          </li>
+
+          
+        </ul>
+      </li>
+
+      <li>
+        <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org">
+          <strong>SciELO.org - Rede SciELO</strong>
+          <span class="visually-hidden"> (abre em nova aba)</span>
+        </a>
+        <ul>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org">
+              Coleções nacionais e temáticas
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org/pt/periodicos/listar-por-ordem-alfabetica/">
+              Lista alfabética de periódicos
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org/pt/periodicos/listar-por-assunto/">
+              Lista de periódicos por assunto
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//search.scielo.org/">
+              Busca
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="http://analytics.scielo.org">
+              Métricas
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org/pt/sobre-o-scielo/acesso-via-oai-e-rss/">
+              Acesso OAI e RSS
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org/pt/sobre-o-scielo/">
+              Sobre a Rede SciELO
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+          <li>
+            <a target="_blank" rel="noopener noreferrer" href="//www.scielo.org/pt/sobre-o-scielo/contato/">
+              Contatos
+              <span class="visually-hidden"> (abre em nova aba)</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+
+      <li>
+        
+          <a target="_blank" rel="noopener noreferrer" href="//blog.scielo.org">
+        
+            <strong>Blog SciELO em Perspectiva</strong>
+            <span class="visually-hidden"> (abre em nova aba)</span>
+          </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const wrapper = document.getElementById('scieloMainMenu');
+    const toggle = document.getElementById('scieloMainMenuToggle');
+    const panel = document.getElementById('scieloMainMenuNav2');
+
+    if (!wrapper || !toggle || !panel) return;
+
+    const icon = toggle.querySelector('.material-icons-outlined');
+    const focusableSelector = [
+      'a[href]',
+      'button:not([disabled])',
+      'input:not([disabled])',
+      'select:not([disabled])',
+      'textarea:not([disabled])',
+      '[tabindex]:not([tabindex="-1"])'
+    ].join(',');
+
+    function setIcon(iconName) {
+      if (icon) {
+        icon.textContent = iconName;
+      }
+    }
+
+    function getFocusableItems() {
+      return Array.prototype.slice.call(panel.querySelectorAll(focusableSelector))
+        .filter(function (item) {
+          return item.offsetParent !== null;
+        });
+    }
+
+    function openMenu() {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      wrapper.classList.add('is-open');
+      setIcon('close');
+
+      const focusableItems = getFocusableItems();
+      if (focusableItems.length) {
+        focusableItems[0].focus();
+      }
+    }
+
+    function closeMenu(options) {
+      const settings = options || {};
+
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      wrapper.classList.remove('is-open');
+      setIcon('menu');
+
+      if (settings.restoreFocus) {
+        toggle.focus();
+      }
+    }
+
+    function isMenuOpen() {
+      return toggle.getAttribute('aria-expanded') === 'true';
+    }
+
+    toggle.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (isMenuOpen()) {
+        closeMenu({ restoreFocus: true });
+      } else {
+        openMenu();
+      }
+    });
+
+    panel.addEventListener('click', function (event) {
+      event.stopPropagation();
+    });
+
+    document.addEventListener('click', function (event) {
+      if (isMenuOpen() && !wrapper.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!isMenuOpen()) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu({ restoreFocus: true });
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableItems = getFocusableItems();
+      if (!focusableItems.length) return;
+
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        toggle.focus();
+        return;
+      }
+
+      if (!event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        firstItem.focus();
+        return;
+      }
+
+      if (event.shiftKey && document.activeElement === toggle) {
+        closeMenu();
+        return;
+      }
+
+      if (!event.shiftKey && document.activeElement === lastItem) {
+        closeMenu();
+      }
+    });
+  });
+</script>
+            </div>
+
+            <div class="col-6"><a
+                        href="/?ilang=pt_BR"
+                        title="Ir para a homepage da coleção: Brasil"
+                        aria-label="Ir para a homepage da coleção: Brasil"
+                    >
+                        <div class="scielo__logo-scielo-collection my-1 ms-4 ms-lg-5">
+                            <small id="collectionNameInternal">Brasil</small>
+                        </div>
+                    </a></div>
+
+            <div class="col">
+                <div class="language mt-3">
+                  <div class="scielo__language">
+  <div class="dropdown">
+    <button type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--left dropdown-toggle mb-0 float-end mt-1" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Alterar idioma: Português (pt_BR)">
+      <span class="material-icons-outlined" aria-hidden="true">language</span>
+      
+
+        
+          <span class="d-none d-sm-inline d-lg-none">pt_BR</span>
+          <span class="d-none d-lg-block">Português</span>
+        
+
+      
+
+        
+
+      
+
+        
+
+      
+  
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+
+      
+    
+        
+
+      
+    
+        
+        <li><a class="dropdown-item" href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=html&amp;lang=pt&amp;ilang=en" lang="en">English</a></li>
+        
+
+      
+    
+        
+        <li><a class="dropdown-item" href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=html&amp;lang=pt&amp;ilang=es" lang="es">Español</a></li>
+        
+
+      
+    
+    </ul>
+  </div>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col text-center scielo__border-top">
+
+              <div class="btn-group align-items-stretch my-3 w-auto">
+                <span
+                  id="journalTitleHeader"
+                  class="d-flex align-items-center justify-content-start rounded-start px-3 bg-white text-start user-select-auto"
+                >
+                  Em Questão
+                </span>
+
+                <button
+                  type="button"
+                  class="btn btn-secondary dropdown-toggle dropdown-toggle-split rounded mb-0"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  aria-label="Mostrar opções do periódico: Em Questão"
+                  aria-describedby="journalTitleHeader">
+                  <span class="visually-hidden">Mostrar opções</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li>
+                    <a
+                      href="/j/emquestao/?ilang=pt_BR"
+                      class="dropdown-item"
+                      aria-label="Acessar página do periódico: Em Questão"
+                    >
+                      
+                        <img
+                          src="https://www.scielo.br/media/images/logo_emquestao.png"
+                          class="image"
+                          alt=""
+                          style="max-width:100%;" />
+                      
+                    </a>
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+
+                  
+                    <li>
+                      <a
+                        href="https://seer.ufrgs.br/index.php/EmQuestao/submission/wizard"
+                        class="dropdown-item"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="material-icons-outlined" aria-hidden="true">launch</span>
+                        Submissão de manuscritos
+                      </a>
+                    </li>
+                  
+
+                  <li>
+                    <a href="/journal/emquestao/about/?ilang=pt_BR#about" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">info</span>
+                      Sobre o periódico
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="/journal/emquestao/about/?ilang=pt_BR#policy" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">help_outline</span>
+                      Política editorial
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="/journal/emquestao/about/?ilang=pt_BR#editors" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">people</span>
+                      Corpo Editorial
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="/journal/emquestao/about/?ilang=pt_BR#instructions" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">help_outline</span>
+                      Instruções aos autores
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="/journal/emquestao/about/?ilang=pt_BR#contact" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">email</span>
+                      Contato
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="http://analytics.scielo.org/?journal=1808-5245&collection=scl" class="dropdown-item">
+                      <span class="material-icons-outlined" aria-hidden="true">show_chart</span>
+                      Métricas
+                    </a>
+                  </li>
+                </ul>
+
+              </div>
+              
+            </div>
+        </div>
+    </div>
+</header>
+
+  <!--- removido da interface --->
+  
+
+  <main id="content" tabindex="-1">
+
+    
+
+    <!-- Exibe para todos dispositivos menos mobile -->
+<section class="levelMenu d-none d-md-block">
+  <div class="container">
+
+    <div class="row">
+      <div class="col">
+
+        <div class="btn-group mt-1" role="group" aria-label="Navegação do artigo">
+          <!-- Home (ícone only) -->
+          <a
+            href="/j/emquestao/?ilang=pt_BR"
+            class="btn scielo__btn-with-icon--only mb-0"
+            aria-label="Página inicial do periódico"
+          >
+            <span class="material-icons-outlined" aria-hidden="true">home</span>
+          </a>
+
+          
+          <a
+            href="/j/emquestao/i/2023.v29/?ilang=pt_BR"
+            class="btn mb-0"
+          >
+            Sumário
+          </a>
+
+          
+          
+            <a
+                href="/j/emquestao/a/x8R9SywhknmrgQyTy6cBd6p/?lang=pt&amp;ilang=pt_BR"
+                class="btn scielo__btn-with-icon--left mb-0 pe-md-2"
+                aria-label="Artigo anterior"
+              >
+            
+                <span class="material-icons-outlined" aria-hidden="true">navigate_before</span>
+                <span class="d-none d-xl-block">Anterior</span>
+              </a>
+
+          
+          <a
+            href="#"
+            class="btn group disabled mb-0"
+            aria-current="page"
+            aria-disabled="true"
+            tabindex="-1"
+          >
+            Atual
+          </a>
+
+          
+          <a
+                href="/j/emquestao/a/rxHYCCCcwtzCbVdq9v5YSpC/?lang=pt&amp;ilang=pt_BR"
+                class="btn scielo__btn-with-icon--right mb-0 ps-md-2"
+                aria-label="Próximo artigo"
+              >
+                <span class="d-none d-xl-block">Seguinte</span>
+                <span class="material-icons-outlined" aria-hidden="true">navigate_next</span>
+              </a>
+
+        </div>
+      </div>
+
+      <div class="col d-md-none d-lg-block">
+        <div class="btn-group mt-1" role="group" aria-label="Ações do artigo">
+          
+
+<div class="btn-group">
+  <button id="btnGroupDropLanguage" type="button" class="btn btn-secondary dropdown-toggle mb-0" data-bs-toggle="dropdown" aria-expanded="false">
+    Resumo
+    
+      
+    
+      
+    
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropLanguage">
+    
+      <li>
+          
+              <a href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=pt&amp;ilang=pt_BR" class="dropdown-item">
+                Resumo 
+                
+                  (Português)
+                
+              </a>
+          
+      <li>
+    
+      <li>
+          
+              <a href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=en&amp;ilang=pt_BR" class="dropdown-item">
+                Resumo 
+                
+                  (Inglês)
+                
+              </a>
+          
+      <li>
+    
+  </ul>
+</div>
+
+
+          
+
+
+    <div class="btn-group">
+      <button id="btnGroupDropTextLanguage" type="button" class="btn btn-secondary dropdown-toggle mb-0" data-bs-toggle="dropdown" aria-expanded="false">
+        Texto
+        
+                  
+            
+              (PT)
+            
+          
+        
+      </button>
+      <ul class="dropdown-menu" aria-labelledby="btnGroupDropTextLanguage">
+        
+        <li>
+          
+            <!-- página de texto -->
+            <a href="#" class="current dropdown-item"> 
+                Texto
+                
+                  (Português)
+                
+            </a>
+        
+        </li>
+        
+      </ul>
+    </div>
+
+  
+
+
+
+                    
+           
+          <div class="btn-group">
+            <button id="btnGroupDropPDF" type="button" class="btn btn-secondary dropdown-toggle mb-0" data-bs-toggle="dropdown" aria-expanded="false" data-bs-display="static">
+              PDF
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropPDF">
+              
+                <li>
+                  <a target='_blank' href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=pdf&amp;lang=pt&amp;ilang=pt_BR" class="dropdown-item">
+                    
+                      Download PDF (Português)
+                    
+                  </a>
+                </li>
+              
+            </ul>
+          </div>
+          
+          
+          
+          
+          
+        </div>
+      </div>
+
+      <div class="col d-none d-md-block d-lg-none">
+        <div class="dropdown mt-1 float-end">
+          <button
+            id="btnGroupDropContentDesktop"
+            class="btn btn-secondary dropdown-toggle mb-0 scielo__btn-with-icon--left"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-haspopup="menu"
+            type="button"
+          >
+            <span class="material-icons-outlined" aria-hidden="true">article</span>
+            <strong>Conteúdo:</strong>
+
+            <!--resumo-->
+            
+              
+                
+              
+                
+              
+            
+
+            <!--texto-->
+            
+              
+                
+                  
+                    Texto (PT)
+                  
+                
+              
+            
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropContentDesktop">
+            <!--resumo-->
+            
+              
+                <li>
+                  
+                    <a
+                      href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=pt&amp;ilang=pt_BR"
+                      class="dropdown-item"
+                    >
+                      Resumo 
+                      
+                        (Português)
+                      
+                    </a>
+                  
+                </li>
+              
+                <li>
+                  
+                    <a
+                      href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=en&amp;ilang=pt_BR"
+                      class="dropdown-item"
+                    >
+                      Resumo 
+                      
+                        (Inglês)
+                      
+                    </a>
+                  
+                </li>
+              
+            
+
+            <!--texto-->
+            
+              
+                <li>
+                  
+                    <!-- página de texto -->
+                    <a href="#" class="current dropdown-item" aria-current="page">
+                      Texto
+                      
+                        (Português)
+                      
+                    </a>
+                  
+                </li>
+              
+            
+
+            <!--PDF-->
+            
+              
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=pdf&amp;lang=pt&amp;ilang=pt_BR"
+                    class="dropdown-item"
+                  >
+                    
+                      Download PDF (Português)
+                    
+                    <span class="visually-hidden"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              
+            
+
+            <!--PDF REDCUBE-->
+            
+
+            <!--ePDF-->
+            
+
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-1">
+        <!-- share -->
+         <!-- share -->
+ <div class="dropdown">
+  <button type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="material-icons-outlined">share</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_whatsapp">Whatsapp</a></div>
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_bluesky">BlueSky</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_mastodon">Mastodon</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_facebook">Facebook</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_dd" href="https://www.addtoany.com/share">Mais</a></div>
+    </li>
+  </ul>
+</div>
+
+<!-- AddToAny -->
+<script async src="https://static.addtoany.com/menu/page.js"></script>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Exibe somente no mobile -->
+<section class="levelMenu levelMenu-xs d-block d-md-none d-lg-none" style="padding-bottom:110px;">
+  <div class="container">
+
+    <div class="row">
+      <div class="col">
+        <div class="btn-group w-100 --btn-group-nav-mobile" role="group" aria-label="Navegação do artigo">
+
+          <a
+            href="/j/emquestao/?ilang=pt_BR"
+            class="btn scielo__btn-with-icon--only mb-0"
+            aria-label="Página inicial do periódico"
+          >
+            <span class="material-icons-outlined" aria-hidden="true">home</span>
+          </a>
+
+          <a
+            href="/j/emquestao/i/2023.v29/?ilang=pt_BR"
+            class="btn mb-0"
+          >
+            Sumário
+          </a>
+
+          <div class="btn-group" role="group">
+              <!-- share -->
+               <!-- share -->
+ <div class="dropdown">
+  <button type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="material-icons-outlined">share</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_whatsapp">Whatsapp</a></div>
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_bluesky">BlueSky</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_mastodon">Mastodon</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_button_facebook">Facebook</a></div> 
+    </li>
+    <li>
+      <div class="a2a_kit a2a_kit_size_24"><a class="d-flex gap-2 dropdown-item a2a_dd" href="https://www.addtoany.com/share">Mais</a></div>
+    </li>
+  </ul>
+</div>
+
+<!-- AddToAny -->
+<script async src="https://static.addtoany.com/menu/page.js"></script>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-4">
+        
+
+          <div class="dropdown mt-1">
+            <button
+              id="btnGroupDropAbstractLanguage"
+              type="button"
+              class="btn btn-secondary dropdown-toggle mb-0"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="menu"
+            >
+              Resumo
+              
+                
+              
+                
+              
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropAbstractLanguage">
+              
+                <li>
+                  
+                    <a
+                      href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=pt&amp;ilang=pt_BR"
+                      class="dropdown-item"
+                    >
+                      Resumo 
+                      
+                        (Português)
+                      
+                    </a>
+                  
+                </li>
+              
+                <li>
+                  
+                    <a
+                      href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/abstract/?lang=en&amp;ilang=pt_BR"
+                      class="dropdown-item"
+                    >
+                      Resumo 
+                      
+                        (Inglês)
+                      
+                    </a>
+                  
+                </li>
+              
+            </ul>
+          </div>
+
+        
+      </div>
+
+      <div class="col-4">
+        
+          <div class="dropdown mt-1">
+            <button
+              id="btnGroupDropArticleTextLanguage"
+              type="button"
+              class="btn btn-secondary dropdown-toggle mb-0"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="menu"
+            >
+              Texto
+              
+                
+                  
+                    (PT)
+                  
+                
+              
+            </button>
+
+            <ul class="dropdown-menu" aria-labelledby="btnGroupDropArticleTextLanguage">
+              
+                <li>
+                  
+                    <a href="#" class="current dropdown-item" aria-current="page">
+                      Texto
+                      
+                        (Português)
+                      
+                    </a>
+                  
+                </li>
+              
+            </ul>
+          </div>
+        
+      </div>
+
+      <div class="col-4">
+
+        
+
+          <div class="dropdown float-end mt-1">
+            <button
+              id="btnGroupDropArticlePDF"
+              type="button"
+              class="btn btn-secondary dropdown-toggle mb-0"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              data-bs-display="static"
+            >
+              PDF
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropArticlePDF">
+              
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?format=pdf&amp;lang=pt&amp;ilang=pt_BR"
+                    class="dropdown-item"
+                  >
+                    
+                      Download PDF (Português)
+                    
+                    <span class="visually-hidden"> (abre em nova aba)</span>
+                  </a>
+                </li>
+              
+            </ul>
+          </div>
+
+        
+
+        
+
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- PID: S1808-52452023000100302 -->
+      <!-- Verificando se é versão HTML ou XML -->
+      
+        
+          <div id="standalonearticle">
+<section class="articleCtt"><div class="container"><div class="articleTxt">
+<div class="articleBadge-editionMeta-doi-copyLink">
+<span class="_articleBadge">Artigo</span><span class="_separator"> • </span><span class="_editionMeta">Em Quest. 29 <span class="_separator"> • </span>2023</span><span class="_separator"> • </span><span class="group-doi"><a href="https://doi.org/10.19132/1808-5245.29.121110" class="_doi" target="_blank">https://doi.org/10.19132/1808-5245.29.121110</a> <a href="javascript:;" class="btn btn-secondary btn-sm scielo__btn-with-icon--left copyLink" data-clipboard-text="https://doi.org/10.19132/1808-5245.29.121110"><span class="material-icons-outlined">link</span>copiar</a></span>
+</div>
+<h1 class="article-title">
+<img alt="Open-access" class="logo-open-access" data-bs-toggle="tooltip" src="https://ds.scielo.org/img/logo-open-access.svg" data-original-title="by 4.0 "> Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade<a id="shorten" href="#" class="short-link"><span class="sci-ico-link"></span></a>
+</h1>
+<h2 class="article-title">Contributions to the analysis of open data platforms with visual resources: requirements based on the fields of Visualization, Information Architecture and Usability</h2>
+<div class="articleMeta"></div>
+<div class="scielo__contribGroup"><ul class="author-list" id="authorList-" aria-label="Lista de autores">
+<li class="author-item">
+<!--email ausente para aff (aff1)--><button type="button" class="btn-link px-0" data-bs-toggle="modal" data-author-index="0" data-bs-target="#authorModal--1" aria-label="Abrir detalhes de  Tainá Regly "><span> Tainá Regly </span></button><span class="author-separator" aria-hidden="true">,</span>
+</li>
+<li class="author-item">
+<!--email ausente para aff (aff1)--><button type="button" class="btn-link px-0" data-bs-toggle="modal" data-author-index="1" data-bs-target="#authorModal--2" aria-label="Abrir detalhes de  Rosali Fernandez de Souza "><span> Rosali Fernandez de Souza </span></button>
+</li>
+</ul></div>
+<div class="text-center"><a href="" class="btn btn-secondary btn-sm outlineFadeLink" data-bs-toggle="modal" data-bs-target="#ModalScimago">SCIMAGO INSTITUTIONS RANKINGS</a></div>
+<div class="row">
+<nav class="col-12 col-md-4 col-lg-3"><ul class="articleMenu list-group mt-4"></ul></nav><div class="col-sm-12 col-md-8 col-lg-9"><article id="articleText"><div class="articleSection articleSection--resumo:" data-anchor="Resumo:">
+<a name="articleSection0"></a><h2 class="h5">Resumo:</h2>
+<p>Tem como objetivo o estabelecimento de aportes teórico-práticos voltados para a análise de plataformas de dados abertos que oferecem recursos visuais para o entendimento do significado de seus elementos. A partir de um levantamento bibliográfico direcionado aos aspectos conceituais, processuais e tópicos concernentes das áreas da Visualização de Dados, Arquitetura da Informação e Usabilidade, identifica princípios que fundamentaram a definição de critérios voltados para o exame de sites que disponibilizam dados. Como resultado, apresenta uma sistematização de questões concernentes aos três campos citados, em forma de listas de checagem que proporcionam subsídios para a análise de portais que disponibilizam dados abertos e ferramentas para visualizá-los. Conclui que, a partir da aplicação das sistematizações apresentadas, será possível identificar diferenças e particularidades na forma com que cada plataforma lida com seus dados, bem como seus pontos fortes e fracos, favorecendo a proposição de melhorias em determinados aspectos para recuperação de informação.</p>
+<p><strong>Palavras-chave: </strong><br>plataformas de dados abertos; Arquitetura da Informação; Usabilidade; Visualização de Dados</p>
+</div>
+<div class="articleSection articleSection--abstract:" data-anchor="Abstract:">
+<a name="articleSection0"></a><h2 class="h5">Abstract:</h2>
+<p>It aims to establish theoretical and practical contributions for the analysis of open data platforms that offer visual resources for the understanding of the meaning of its elements. From a bibliographic survey directed to the conceptual and procedural aspects and topics concerning the areas of Data Visualization, Information Architecture and Usability, it identifies principles that were the basis for the definition of criteria for the examination of sites that make data available. As a result, it presents a systematization of issues related to the three fields mentioned above, in the form of checklists that provide subsidies for the analysis of portals that make open data available and tools to visualize them. It concludes that, from the application of the systematizations presented, it will be possible to identify differences and particularities in the way each platform deals with its data, as well as its strengths and weaknesses, favoring the proposition of improvements in certain aspects for information retrieval.</p>
+<p><strong>Keywords: </strong><br>open data platforms; Information Architecture; Usability; Data Visualization</p>
+</div>
+<div class="articleSection" data-anchor="Text">
+      <h2 class="h5">1 Introdução</h2>
+      <p>A massiva geração e disponibilização de dados gera dificuldade na sua manipulação e compreensão, o que provoca um efeito contrário à popularização das informações. Apesar de geralmente ligarmos os órgãos governamentais à divulgação de informações públicas, como orçamentos, por exemplo, qualquer pessoa pode liberar seus dados sob licença aberta para uso gratuito.</p>
+      <p>A filosofia presente no movimento dos dados abertos consiste no oferecimento de dados, em formatos já pré-estabelecidos, disponibilizados por governos, entidades privadas, com e sem fins lucrativos ou por outras instituições. Dados abertos podem ser originados e aplicados a obras e artefatos culturais, pesquisas científicas, mercado financeiro, institutos de estatística, institutos meteorológicos e ambientais. Dentre os diferentes tipos de dados citados, neste trabalho, temos como delineamento a perspectiva proporcionada pelos Dados Governamentais Abertos (DGA) que se referem aos dados apenas de origem governamental que seguem preceitos de abertura.</p>
+      <p>De maneira geral, dados precisam ser analisados e interpretados para que possam manifestar seu significado e serem disseminados adequadamente de modo a se tornarem úteis para a sociedade em geral. Com isso, surge a necessidade de um mecanismo que favoreça o entendimento e assimilação das informações presentes em conjuntos de dados. </p>
+      <p>Nesse cenário, a visualização manifesta-se como importante ferramenta no auxílio à contextualização dos dados abertos. Sua atuação consiste no uso de representações visuais para demonstrar a estrutura e os relacionamentos pertencentes aos dados, transformando-os em informações e tornando-os mais acessíveis à população. O uso desse tipo de representação gráfica torna descomplicado e intuitivo o processo de assimilação de um grande volume de dados devido ao potencial de evidenciar padrões, tendências e correlações que podem permanecer inexplorados quando a apresentação é feita de maneira totalmente textual, através de uma tabela, por exemplo.</p>
+      <p>Na era dos dados, o uso de visualizações contribui para a promoção de inferências pela fração da população que não possui conhecimento técnico para analisar e interpretar os dados abertos disponibilizados pelas autoridades administrativas, por exemplo. Portanto, compreendemos que para que a visualização exerça seu potencial de promover a interpretação de dados, as plataformas que oferecem dados - principalmente os DGA - devem estar alinhadas aos princípios da Arquitetura da Informação - que leva em consideração o contexto, os usuários e o conteúdo - e da Usabilidade de modo a gerar um ambiente interativo e intuitivo para que os usuários possam buscar e consumir informações de maneira dinâmica e eficiente.</p>
+      <p>A Ciência da Informação explora o comportamento do processamento e do fluxo da informação, desde sua criação até a sua disseminação, bem como os fatores que afetam o seu acesso e consumo pelos indivíduos. Sendo essa disciplina responsável pela investigação dos processos aos quais a informação é submetida, podemos considerar como responsabilidade para com a comunidade, o desenvolvimento de formas de disponibilização e acesso às informações de cunho governamental. </p>
+      <p>Tendo isso em vista, percebemos a relevância da promoção de estudos que relacionem a Visualização de Dados, a Arquitetura da Informação e a Usabilidade ao processo de apreensão de informações pelos seres humanos. Consolidamos o entendimento da relação entre a Ciência da Informação e a aplicação de aspectos oriundos das áreas citadas para a disseminação dos dados abertos em plataformas digitais e justificamos a importância dessa temática para o campo em questão.</p>
+      <p>Mediante o que foi exposto, propomos o objetivo de, a partir da literatura dos três domínios elencados, identificar aportes para a análise de plataformas que disponibilizam dados abertos e recursos para visualizá-los. Cabe destacar que, embora o enfoque deste artigo seja nos DGA, em seu propósito e subsídios voltados para investigação, é contemplada a variedade de dados abertos e, não apenas, os dados de origem governamental. </p>
+      <p>Com o intuito de cumprir o objetivo proposto, conteúdo deste trabalho é apresentado em três seções distintas: procedimentos metodológicos, onde descrevemos os passos realizados; resultados, parte na qual descrevemos o fruto do levantamento bibliográfico e elaboramos as sistematizações com questões aptas a subsidiar análises em plataformas; por fim, as considerações finais sobre o tema tratado. </p>
+    
+      <h2 class="h5">2 Procedimentos metodológicos</h2>
+      <p>A pesquisa realizada é bibliográfica e teórico-descritiva uma vez que, com base em estudos e pesquisas teóricas, busca identificar elementos para descrever características referentes à arquitetura da informação, usabilidade e visualização de plataformas que disponibilizam dados abertos. É também uma pesquisa de cunho exploratório, uma vez que, segundo <span class="ref"><span class="xref xrefblue"><a href="#B12_ref" data-ref="GIL, A. C. Métodos e técnicas de pesquisa social. São Paulo: Editora Atlas SA, 2008. ">Gil (2008</a></span></span>), o objetivo de proporcionar uma visão geral de um determinado fato e possibilitar aumento na familiaridade com o problema a partir de conceitos relacionados à temática torna uma pesquisa de cunho exploratório.</p>
+      <p>Sendo a pesquisa direcionada à Ciência da Informação, a coleta de dados foi realizada nas seguintes fontes: Base de Dados Referencial de Artigos de Periódicos em Ciência da Informação (BRAPCI), anais dos Encontros Nacionais de Pesquisa em Ciência da Informação (ENANCIB) localizados no repositório BENANCIB, <i>Library and Information Science Abstracts</i> (LISA), ao Portal Brasileiro de Publicações Científicas em Acesso Aberto (Oasisbr) onde estão contidas bases como a <i>Scientific Electronic Library Online</i> (SciELO) e Biblioteca Brasileira de Teses e Dissertações (BDTD). </p>
+      <p>O levantamento bibliográfico do trabalho foi direcionado aos aspectos conceituais, processuais e tópicos concernentes às áreas da Visualização de Dados, Arquitetura da Informação e Usabilidade, sendo utilizada apenas a delimitação de período (2000-2020). Foram utilizados como termos de busca na língua portuguesa e inglesa os seguintes termos: “visualização de dados”, “ <i>data visualization</i>”, “arquitetura da informação”, “ <i>information architecture</i>”, “usabilidade” e “ <i>usability</i>”. Também realizamos o levantamento dos termos como “visualização da informação”, “ <i>information visualization</i>”, “visualização científica”, “ <i>scientific visualization</i>”, “design da informação”, “ <i>information design</i>”, “infográfico” e “ <i>infographics</i>” para sanar dúvidas em relação à terminologia e conceituação das representações gráficas que nos propomos a descrever. Optamos por não realizar um levantamento sobre Acessibilidade por entendermos que esse campo faz parte da Usabilidade, o que foi comprovado com o fato de termos recuperado material suficientemente satisfatório ao levantar obras acerca da área mais abrangente. </p>
+      <p>O levantamento nos permitiu identificar, através das citações, autores seminais e importantes obras que não haviam sido recuperadas no processo de busca. A seleção do material recuperado pelas bases e pelas menções foi realizada a partir da leitura do título, palavras-chave, resumo e do conteúdo - este último de maneira dinâmica - tendo como intuito e critério a identificação dos princípios basilares e ideais, além de boas práticas, de cada uma das três disciplinas elencadas. </p>
+      <p>Após a leitura do material, pudemos estabelecer aportes fundamentados na proficiência e expertise da Visualização de Dados, Arquitetura da Informação e Usabilidade. Com a definição das questões de investigação, foram elaboradas sistematizações em forma de lista de checagem, a partir da qual as plataformas podem ser analisadas e avaliadas. </p>
+      <p>Na seção a seguir, que versa sobre os resultados desta pesquisa, apresentamos a fundamentação teórica que embasou a elaboração dos critérios e a sistematização dos aportes voltados para a análise de plataformas de dados dotadas de recursos visuais. </p>
+    
+      <h2 class="h5">3 Análise da literatura e resultados </h2>
+      <p>Nesta seção descreveremos a fundamentação teórica descoberta no decorrer do levantamento bibliográfico realizado como procedimento metodológico. Também apresentaremos as sistematizações das questões referentes à Visualização de Dados, Arquitetura da Informação e Usabilidade que propomos como guia para análise de plataformas.</p>
+      
+        <h3 class="h5">3.1 Visualização de dados</h3>
+        <p>Dados são frutos de pesquisas e descobertas que, sem o tratamento adequado, não possuem valor e não são capazes de comunicar seu conteúdo. Com o advento do <i>big data</i>, vimos emergir uma quantidade extensa e volumosa de dados aos quais ainda não é possível tratar de forma integral. Nesse contexto, a visualização auxilia na exploração, interpretação e compreensão de grandes montantes de dados de forma sintetizada e mais satisfatória à cognição humana para contribuir no processo de tomada de decisão ( <span class="ref"><span class="xref xrefblue"><a href="#B22_ref" data-ref="NOGUEIRA, D. M. Visualização de dados: o discurso persuasivo dos atributos visuais nos infográficos. 2014. 168 f. Dissertação (Mestrado em Design) - Departamento de Artes e Design, Pontifícia Universidade Católica do Rio de Janeiro, Rio de Janeiro, 2014. ">NOGUEIRA, 2014</a></span></span>). </p>
+        <p>A visualização consiste na comunicação de ideias de forma clara, precisa e eficiente através da visão humana que possui a habilidade de percepção de padrões a partir de atributos como cor, formato, textura, dimensão, orientação, entre outras variáveis gráficas. Para <span class="ref"><span class="xref xrefblue"><a href="#B34_ref" data-ref="YAMAGUCHI, J. K. Diretrizes para a escolha de técnicas de visualização aplicadas no processo de extração do conhecimento. 2010. 182 f. Dissertação (Mestrado em Ciência da Computação) - Programa de Pós-Graduação em Ciência da Computação, Universidade Estadual de Maringá, Maringá, 2010. ">Yamaguchi (2010</a></span></span>, p. 12), essas variáveis possibilitam “a interpretação de comportamentos, tendências, relacionamentos e exceções existentes nos dados” através da exploração da percepção e da cognição humana, fazendo com que a compreensão e descoberta de novas informações sejam facilitadas. A autora usa o exemplo de que é mais simples entender e inferir conclusões a partir de uma representação gráfica do que de centenas ou milhares de dados contidos em uma tabela. </p>
+        <p>O processo de criação de uma visualização de dados é uma atividade complexa e que envolve diversas etapas. Existem diversos modelos que buscam elucidar esse fluxo de trabalho, sendo alguns com maior enfoque nos dados, outros no design ou na computação. Diante disso, buscamos unificar três modelos dotados de diferentes vertentes propostos por <span class="ref"><span class="xref xrefblue"><a href="#B11_ref" data-ref="FRY, B. J. Computational information design. 2004. 169 f. Thesis (Doctoral degree in Philosophy) - Program in Media Arts and Sciences, Massachusetts Institute of Technology, Massachusetts, 2004. ">Fry (2004</a></span></span>), <span class="ref"><span class="xref xrefblue"><a href="#B8_ref" data-ref="CARD, S.; MACKINLAY, J.; SHNEIDERMAN, B. Readings in information visualization: using vision to think. San Francisco: Morgan Kaufmann Publishers, 1999.">Card, Mackinlay e Shneiderman (1999</a></span></span>) e <span class="ref"><span class="xref xrefblue"><a href="#B33_ref" data-ref="WARE, C. Information visualization: perception for design. São Francisco: Morgan Kaufmann , 2004.">Ware (2004</a></span></span>) com o intuito de sintetizar um fluxo de atividades composto por quatro etapas, sendo elas: coleta, processamento, representação visual e interação do usuário. </p>
+        <p>A coleta é a primeira etapa para a construção de uma visualização. Consiste na obtenção de um conjunto de dados que podem ou não responder a uma pergunta específica. A coleta pode ser realizada de forma manual ou de forma automática por meio de um instrumento de medição ou com o auxílio de computadores. Para <span class="ref"><span class="xref xrefblue"><a href="#B16_ref" data-ref="MENDES, J. M. J. A outra face dos modelos: técnicas de visualização para explorar modelos. 2013. 150 f. Dissertação (Mestrado em Engenharia Informática) - Centro de Ciências Exatas e da Engenharia, Universidade da Madeira, Funchal, 2013.">Mendes (2013</a></span></span>, p. 14), “a seleção dos dados a apresentar é fundamental para a obtenção de uma visualização eficaz”. Segundo o autor, no processo de coleta é necessário levar em consideração os tipos de dados e escalas presentes para que se possa escolher uma metáfora visual que melhor represente os dados. </p>
+        <p>A segunda etapa do modelo unificado e sintetizado consiste no processamento dos dados coletados. Essa etapa é composta pela organização dos dados e na transformação de dados brutos em dados estruturados. Para que se possa estruturar os dados são utilizados recursos de análise como a mineração e a filtragem, sendo a primeira a aplicação de métodos estatísticos para discernir padrões e a segunda a remoção de dados não relevantes para a visualização.</p>
+        <p>A representação visual é a terceira etapa do modelo de criação de visualizações. Depois de coletar e estruturar os dados, deve-se escolher a representação que irá contextualizá-los. A escolha da visualização depende do tipo de dado que será representado e do que se pretende mostrar. Nesse momento é importante salientar que as visualizações não são apenas o que exibem, mas também o que ocultam ( <span class="ref"><span class="xref xrefblue"><a href="#B31_ref" data-ref="SILVA, F. C. C. Visualização de dados: passado, presente e futuro. Liinc em revista, Rio de Janeiro, v. 15, n. 2, p. 205-223, 2019. ">SILVA, 2019</a></span></span>). Existem diversos tipos de visualizações usadas para revelar o conteúdo presente nos dados. Os exemplos mais comuns são os mapas, gráficos de barra, de pizza e os grafos. Existem, ainda, visualizações que são criadas de maneira totalmente inovadora por artistas e designers e, por isso, conseguir descrever todos os tipos de visualizações de dados existentes é uma tarefa árdua. </p>
+        <p>Algumas iniciativas buscam classificar e catalogar os tipos de visualização de dados mais usados, de modo que o processo de escolha da representação seja facilitado. O <i>Data Visualization Project</i> ( <span class="ref"><span class="xref xrefblue"><a href="#B10_ref" data-ref="DVP. Collection of data visualizations to get inspired and finding the right type. Datavizproject, Copenhagen, [2021?]. Disponível em: Disponível em: https://datavizproject.com/# . Acesso em: 30 nov. 2021.">DVP, [2021?]</a></span></span>) e <i>The Data Visualization Catalogue</i> ( <span class="ref"><span class="xref xrefblue"><a href="#B9_ref" data-ref="DATAVIZCATALOGUE. The data visualization catalogue. Datavizproject, Copenhagen, [2021?]. Disponível em: Disponível em: https://datavizcatalogue.com/search.html . Acesso em: 30 nov. 2021.">DATAVIZCATALOGUE, [2021?]</a></span></span>) são empreendimentos que sistematizam categorias de visualizações, suas aplicações e funções. O primeiro disponibiliza acesso à descrição de 154 tipos de visualização de dados. Além disso, permite que o usuário realize a escolha com base em uma classificação formada por quatro categorias e suas respectivas subcategorias. São elas: <b>família com</b> gráficos, diagramas, geoespaciais, <i>plot</i> e tabelas; <b><i>input</i></b> com tipos de tabelas de estruturação dos dados; <b>função</b> tendo comparação, visualização conceitual, correlação, distribuição, dados geográficos, parte-todo e tendência ao longo do tempo; e <b>forma</b> onde são exibidas dez estruturas que remetem às visualizações. Já o segundo, o <i>The Data Visualization Catalogue</i> é um projeto que sistematiza 60 diferentes tipos de visualizações de acordo com sua função. Diferente do catálogo anterior, esse divide as representações em 16 diferentes funções.</p>
+        <p>Projetar uma representação visual exige atenção e reflexão, uma vez que a “aparência e sensação” serão os primeiros elementos a serem experimentados pelos usuários antes de assimilarem o significado dos dados ali retratados. Segundo <span class="ref"><span class="xref xrefblue"><a href="#B14_ref" data-ref="KIRK, A. Data visualisation: a handbook for data driven design. Londres: Sage, 2016.">Kirk (2016</a></span></span>), o design de uma boa visualização deve ser confiável, acessível e elegante. Uma visualização confiável denota precisão e legitimidade sobre o que está sendo interpretado. A acessibilidade agrega no sentido de pensar na remoção de obstáculos e minimização do esforço à medida em que a compreensão é maximizada. Por fim, um design elegante atrai o público e sustenta esse vínculo para além dos momentos iniciais da observação.</p>
+        <p><span class="ref"><span class="xref xrefblue"><a href="#B5_ref" data-ref="CAIRO, A. The “me” layer in visualization. The functional art, Miami, 2019. ">Cairo (2019</a></span></span>) conta que uma visualização é dotada de quatro camadas em sua constituição. A primeira é chamada pelo autor de camada de andaimes, nela estão contidos os eixos e as legendas. A segunda é a camada de codificação que é onde os dados são representados de maneira gráfica. A terceira é a camada de anotações onde estão os registros como as notas de rodapé e os explicadores. A última camada é a chamada “eu” onde está presente o usuário que interpreta e manipula os dados da visualização de maneira que lhe faça sentido. Complementando o autor, <span class="ref"><span class="xref xrefblue"><a href="#B17_ref" data-ref="NASCIMENTO, H. A. D.; FERREIRA, C. B. R. Visualização de informações: uma abordagem prática. In: CONGRESSO DA SOCIEDADE BRASILEIRA DE COMPUTAÇÃO, 25., 2005, São Leopoldo. Anais [...]. São Leopoldo: UNISINOS, 2005. p. 1262-1312. ">Nascimento e Ferreira (2005</a></span></span>), afirmam que na camada de codificação existem marcas e atributos que caracterizam uma visualização e influenciam na forma com que os dados são compreendidos. As marcas referem-se a símbolos gráficos tais como pontos, linhas, áreas, volumes e figuras complexas. Já os atributos consistem na representação da variação dessas marcas. Os principais atributos visuais manifestam-se através da posição, tamanho, orientação, cor, textura e forma. </p>
+        <p>Por fim, temos a interação do usuário como última etapa do modelo sintetizado de criação de visualizações. A interação do usuário com a representação ocorre a partir do processo de percepção humano e permite que o indivíduo que está lidando com a visualização seja capaz de assimilar diferentes informações acerca de um determinado conjunto de dados. Essa interação pode ocorrer a partir de visualizações mais robustas que permitem diferentes tipos de ações que controlam os dados e alteram pontos de vista. A etapa de interação representa uma premissa de independência e emancipação para o usuário de uma visualização. Possuir a autonomia para manipular os dados e vislumbrar seus diferentes aspectos torna esse indivíduo crítico e competente em relação às informações ali evidenciadas.</p>
+        <p>Com isso, entendemos que a criação de uma visualização de dados consiste na coleta de um conjunto de dados e no seu processamento com o intuito de gerar uma representação gráfica passível de interação e análise pelo usuário. Para que o diálogo entre o indivíduo e a visualização seja adequado e satisfatório, elementos relacionados à percepção visual humana devem ser levados em consideração durante o processo de construção de representações gráficas para os dados.</p>
+        <p>Existem estudos que exploram o comportamento da percepção humana frente a atributos visuais que possibilitam a compreensão de padrões e relacionamentos presentes nos dados. Segundo <span class="ref"><span class="xref xrefblue"><a href="#B33_ref" data-ref="WARE, C. Information visualization: perception for design. São Francisco: Morgan Kaufmann , 2004.">Ware (2004</a></span></span>), as percepções consistem num fluxo de sensações que se baseiam nas características físicas de um estímulo e na sua interpretação com base nas experiências anteriores do indivíduo para possibilitar a apreensão do conhecimento. Grande parte do cérebro humano tem a funcionalidade voltada para a visão, sendo especialmente treinado para a detecção de padrões visuais nos mais diversos níveis de complexidade ( <span class="ref"><span class="xref xrefblue"><a href="#B22_ref" data-ref="NOGUEIRA, D. M. Visualização de dados: o discurso persuasivo dos atributos visuais nos infográficos. 2014. 168 f. Dissertação (Mestrado em Design) - Departamento de Artes e Design, Pontifícia Universidade Católica do Rio de Janeiro, Rio de Janeiro, 2014. ">NOGUEIRA, 2014</a></span></span>). A visão é o sentido que é mais rapidamente absorvido pelo cérebro e possui a aptidão do paralelismo, que consiste na habilidade de focar em um determinado ponto e ao mesmo tempo captar o contexto ao redor do que está em foco ( <span class="ref"><span class="xref xrefblue"><a href="#B33_ref" data-ref="WARE, C. Information visualization: perception for design. São Francisco: Morgan Kaufmann , 2004.">WARE, 2004</a></span></span>).</p>
+        <p>A utilização de estudos relativos ao seu desempenho no sistema visual humano torna a visualização construída mais rápida e exploratória, permitindo que novas descobertas e conclusões sejam empreendidas sobre um conjunto de dados ( <span class="ref"><span class="xref xrefblue"><a href="#B13_ref" data-ref="GOMES, L. F. O.; TAVARES, J. M R. S. Percepção Humana na visualização de grandes volumes de dados. In: CONGRESSO IBEROAMERICANO DE ENGENHARIA MECÂNICA, CIBEM, 10., 2011, Porto. Anais […]. Porto, 2011. p. 1-20. ">GOMES; TAVARES, 2011</a></span></span>). Além disso, em 1967, com a obra <i>Sémiologie Graphique,</i> Jacques Bertin elucidou aspectos oriundos da percepção e foi o pioneiro no desenvolvimento de um vocabulário básico que abrangesse características visuais exploráveis pelo design. Essa obra é referência até os dias atuais e consistiu em uma contribuição significativa para os estudos que tangem a percepção visual na comunicação da informação. Bertin buscava compreender os princípios básicos da percepção humana, entender de que maneira poderia usar esses princípios a favor do aperfeiçoamento de representações de dados através do modo com que os atributos visuais agissem no tocante à visão ( <span class="ref"><span class="xref xrefblue"><a href="#B1_ref" data-ref="ARBEX, L. F. S. Visualização dos dados estatísticos da Uerj: proposta de dashboards baseados no trabalho de Jacques Bertin. 2013. 190 f. Dissertação (Mestrado em Design) - Escola superior de Desenho Industrial, Universidade do Estado do Rio de Janeiro, Rio de Janeiro, 2013. ">ARBEX, 2013</a></span></span>; <span class="ref"><span class="xref xrefblue"><a href="#B22_ref" data-ref="NOGUEIRA, D. M. Visualização de dados: o discurso persuasivo dos atributos visuais nos infográficos. 2014. 168 f. Dissertação (Mestrado em Design) - Departamento de Artes e Design, Pontifícia Universidade Católica do Rio de Janeiro, Rio de Janeiro, 2014. ">NOGUEIRA, 2014</a></span></span>). </p>
+        <p>Conforme <span class="ref"><span class="xref xrefblue"><a href="#B3_ref" data-ref="BERTIN, J. Semiology of graphics: diagrams, networks, maps. California: Esri Press, 2011.">Bertin (2011</a></span></span>), os elementos gráficos revelam informações e relações contidas nos dados e facilitam a apreensão do conhecimento. O autor reconheceu e sistematizou seis tipos de variáveis visuais e três tipos de implementação de elementos. As variáveis visuais consistem em tamanho, valor, textura, cor, orientação e forma. Bertin ainda acrescenta as posições planar e seriada como variáveis que formam o mundo das imagens, tornando-as efetivas à perspectiva do designer. Já a implementação desses elementos é feita através de pontos, linhas e áreas que constituem as três figuras elementares da geometria do plano. Considerando a interação e a animação, incorporadas pelas visualizações com o uso de computadores, <span class="ref"><span class="xref xrefblue"><a href="#B17_ref" data-ref="NASCIMENTO, H. A. D.; FERREIRA, C. B. R. Visualização de informações: uma abordagem prática. In: CONGRESSO DA SOCIEDADE BRASILEIRA DE COMPUTAÇÃO, 25., 2005, São Leopoldo. Anais [...]. São Leopoldo: UNISINOS, 2005. p. 1262-1312. ">Nascimento e Ferreira (2005</a></span></span>) acrescentaram alguns elementos na sistematização de Bertin. Os autores incluíram volume e figura como forma de implementação e ângulo, inclinação e animação como tipos de variáveis visuais.</p>
+        <p>Com os atributos visuais que influenciam na percepção, os usuários são capazes de reconhecer e recuperar imagens de maneira ágil ao reconhecer mudanças de padrões, tamanhos, cores, formatos, movimentos ou texturas. Tendo em vista essas habilidades perceptivas, <span class="ref"><span class="xref xrefblue"><a href="#B30_ref" data-ref="SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information visualizations. In: SYMPOSIUM ON VISUAL LANGUAGENS, 1996, Boulder, Proceedings [...]. Boulder: IEEE, 1996. p. 364-371. ">Shneiderman (1996</a></span></span>, p. 337, tradução nossa) desenvolveu o mantra “visão geral primeiro, zoom e filtro, depois detalhes sob demanda” <span class="ref footnote"><sup class="xref"><a href="#fn1_ref" name="xref_fn1" data-ref="
+        1 
+    
+        “Overview first, zoom and filter, then details-on-demand” ( , p. 337).
+      ">1</a></sup></span>. A partir desses princípios, o usuário está apto a dispor de uma interação mais autônoma, tendo um panorama global da representação visual dos dados e sendo capaz de utilizar os recursos de zoom para aproximar e filtragem para selecionar os dados, permitindo, dessa forma, que os detalhes e demais informações presentes na visualização sejam apresentadas apenas mediante requisição. </p>
+        <p>Portanto, há diferentes tipos de atributos visuais aptos a representar uma visualização de dados. A tomada de decisão do uso de determinados atributos para representar diferentes tipos de dados é um processo pertinente que influencia diretamente no seu entendimento. A construção de visualizações que levam em consideração a percepção visual humana aumenta exponencialmente as habilidades de extração, processamento e entendimento das informações pelo usuário frente a um grande volume de dados. Assim sendo, a visualização de dados pode ser utilizada como ferramenta poderosa para manifestar de forma gráfica os grandes volumes de dados advindos do <i>Big Data</i>. </p>
+        <p>Com base na literatura apresentada, no <a href="" class="open-asset-modal" data-bs-toggle="modal" data-bs-target="#ModalTablet1"><span class="sci-ico-fileTable"></span>quadro 1</a>, a seguir sistematizamos questões descritivas de forma e de conteúdo sobre a visualização que podem ser utilizadas para analisar e avaliar essa faceta das plataformas que disponibilizam o recurso da representação gráfica de seus dados.</p>
+        <div>
+          <div class="row table" id="t1">
+<a name="t1"></a><div class="col-md-4 col-sm-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet1"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-md-8 col-sm-8">
+<strong><strong>Quadro 1 -</strong></strong><br>
+              Ficha de análise da variável Visualização de dados.
+            <br>
+</div>
+</div>
+        </div>
+        <p>De maneira a complementar às facilidades e vantagens proporcionadas pelo uso de visualizações, podemos considerar a Arquitetura da Informação como uma eficiente aliada das representações gráficas para promover a ampliação do público que se apropria dos dados disponibilizados por plataformas ( <span class="ref"><span class="xref xrefblue"><a href="#B25_ref" data-ref="RODRIGUES, A. A.; SOUSA, M.; DIAS, G. A. Análise da arquitetura da informação na produção de visualização de dados em ambiência digital. Pesquisa Brasileira em Ciência da Informação e Biblioteconomia, João Pessoa, v. 13, n. 1, p. 139-151, 2018.">RODRIGUES; SOUSA; DIAS, 2018</a></span></span>). Isso se deve ao fato de que uma boa arquitetura da informação melhora o acesso dos usuários através da construção de sites interativos e dinâmicos dedicados às necessidades e interesses de seus utilizadores.</p>
+      
+      
+        <h3 class="h5">3.2 Arquitetura da Informação</h3>
+        <p>A arquitetura da informação permite que usuários acessem a informação de maneira mais simples e fácil, a partir da organização de seu fluxo, o que as torna mais compreensíveis e nítidas. Dispondo de uma arquitetura estruturada e projetada tendo o público-alvo como foco, plataformas que lidam com dados tornam a navegação de seus usuários intuitiva e inclusiva, permitindo que o uso de visualizações seja efetivo para exemplificar o significado dos dados ali contidos.</p>
+        <p>A arquitetura da informação pode ser considerada como um modo de estruturação e organização de informações que torna o acesso a seu conteúdo mais eficiente e produtivo. Uma das principais definições dessa disciplina é apresentada por <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>, p. 24, tradução nossa) onde os autores exemplificam seu significado a partir de quatro pontos distintos:</p>
+        <div>
+          <ol type="a">
+<li>
+              <p>design da estrutura de ambientes de informações compartilhadas;</p>
+            </li>
+<li>
+              <p>junção de sistemas de organização, rotulagem, pesquisa e navegação dentro de ecossistemas físicos e digitais;</p>
+            </li>
+<li>
+              <p>arte e ciência de moldar produtos e experiências de informação para apoiar a usabilidade, a capacidade de descoberta e o entendimento;</p>
+            </li>
+<li>
+              <p>disciplina emergente cuja comunidade prática é focada em trazer princípios do Design e da Arquitetura para o cenário digital. </p>
+            </li>
+</ol>
+        </div>
+        <p>A Arquitetura da Informação possui o objetivo principal de tornar as informações localizáveis e compreensíveis para seus usuários. A <i>web</i> proporciona possibilidades para o desenvolvimento da disciplina, uma vez que essa possui princípios que promovem a organização e aperfeiçoamento dos ambientes digitais ( <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">ROSENFELD; MORVILLE; ARANGO, 2015</a></span></span>). <span class="ref"><span class="xref xrefblue"><a href="#B6_ref" data-ref="CAMARGO, L. S. A.; VIDOTTI, S. A. B. G. Arquitetura da informação para ambientes informacionais digitais. In: ENCONTRO NACIONAL DE PESQUISA EM CIÊNCIA DA INFORMAÇÃO, 9., 2008, São Paulo. Anais [...]. São Paulo: USP, 2008. p. 1-13. ">Camargo e Vidotti (2008</a></span></span>) consideram que a Arquitetura da Informação utiliza procedimentos metodológicos para tratar dos processos que tangem o tratamento e a disseminação de informações, podendo utilizar conhecimentos da projeção de sistemas, criação de interfaces, coleta de dados, acessibilidade, usabilidade, entre outras áreas para melhorar a interação do usuário com o ambiente informacional.</p>
+        <p><span class="ref"><span class="xref xrefblue"><a href="#B7_ref" data-ref="CAMARGO, L. S. de A. Arquitetura da informação para biblioteca digital personalizável. 2004. 145 f. Dissertação (Mestrado em Ciência da Informação) - Faculdade de Filosofia e Ciências, Universidade Estadual Paulista, Marília, 2004. ">Camargo (2004</a></span></span>) chama a atenção para o fato de que algumas arquiteturas da informação serem baseadas em interfaces, preocupando-se apenas com a parte gráfica de um <i>site</i>. A autora considera que essa abordagem, que cuida apenas da aparência, não deve ser considerada como uma arquitetura, pois não compreende o conteúdo e a organização das informações digitais.</p>
+        <p>Partindo da edição mais recente da obra de <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>) que trata da arquitetura da informação em ambientes da <i>web</i>, utilizaremos a abordagem oferecida pelos autores para apresentar os quatro sistemas independentes que compõem os ambientes informacionais digitais. São eles: sistema de organização, sistema de rotulação, sistema de navegação e sistema de busca.</p>
+        <p>3.2.1 Sistema de organização </p>
+        <p>A função de um sistema de organização consiste na definição da classificação e na ordenação do conteúdo de um <i>website</i>. Seu foco é fornecer estrutura adequada para que o usuário possa encontrar respostas certas aos seus questionamentos. Quando uma pessoa se depara com um <i>site</i> desorganizado e não consegue atender suas necessidades de maneira eficaz, sentimentos de decepção e raiva são sentidos durante a tentativa frustrada de concluir uma tarefa. No <a href="" class="open-asset-modal" data-bs-toggle="modal" data-bs-target="#ModalTablet2"><span class="sci-ico-fileTable"></span>quadro 2</a>, a seguir, caracterizamos cada um dos elementos de um sistema de organização com base em <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>). </p>
+        <div>
+          <div class="row table" id="t2">
+<a name="t2"></a><div class="col-md-4 col-sm-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet2"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-md-8 col-sm-8">
+<strong><strong>Quadro 2 -</strong></strong><br>
+              Elementos de um sistema de organização.
+            <br>
+</div>
+</div>
+        </div>
+        <p>Segundo <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>), o sistema de organização é formado por estruturas e esquemas organizacionais. As estruturas organizacionais definem os tipos de relacionamentos presentes entre os itens e os grupos de conteúdo. Podem ser divididas em hierárquica, base de dados e hipertexto. Já os esquemas determinam quais características comuns serão utilizadas para agrupar logicamente os itens do conteúdo informacional e são divididos em exatos e ambíguos com suas respectivas subdivisões. </p>
+        <p>Além disso, <span class="ref"><span class="xref xrefblue"><a href="#B24_ref" data-ref="REBELO, I. B. IHC: interação homem-computador. Nova York, 2009. ">Rebelo (2009</a></span></span>) relata que é aconselhável inserir as informações de um <i>site</i> dentro de seus três primeiros níveis hierárquicos, pois quanto maior for a hierarquia, mais adversidades os usuários encontrarão na navegação. Por isso, a autora declara ser preferível que a estrutura seja ampla, com 16 links que redirecionam o usuário a outros links do que distribuir as informações em diferentes níveis hierárquicos. A autora considera que quando os <i>sites</i> necessitam de uma estrutura profunda, com quatro ou mais níveis, é aconselhável que os níveis superiores e inferiores sejam mais amplos e os intermediários sejam mais enxutos. Sendo assim, o usuário terá menos chances de se perder pois terá menos opções ao se deparar com os níveis intermediários menos numerosos e mais específicos.</p>
+        <p>3.2.2 Sistema de rotulação </p>
+        <p>Rotular é uma forma de representar informações. A projeção de rótulos é um dos processos mais complexos do esboço de uma arquitetura da informação. O sistema de rotulação conta com as barreiras linguísticas que lidam com ambiguidades, homonímias e sinonímias em diferentes contextos ( <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">ROSENFELD; MORVILLE; ARANGO, 2015</a></span></span>). Esse sistema pode ser dividido em duas partes: textual e iconográfica. Os rótulos são utilizados na forma de links para redirecionar o usuário a diferentes partes do <i>website</i>. Independentemente da forma com que sejam apresentados, seja por meio palavras ou ícones, os rótulos devem representar, de maneira sintetizada, o conteúdo das informações para que possa guiar um usuário de forma eficiente na navegação em um ambiente informacional digital.</p>
+        <p>O rótulo textual utiliza uma ou mais palavras enquanto o rótulo iconográfico utiliza ícones, símbolos ou imagens para representar informações. Esses rótulos podem se manifestar através de links contextuais, cabeçalhos, links do sistema de navegação e termos de indexação. Para <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>), a consistência é uma característica importante para um sistema de rotulação por gerar previsibilidade em um ambiente informacional. Além de se preocupar com os padrões a serem utilizados na rotulação, a consistência também depende de fatores como o estilo, apresentação, sintaxe, granularidade, completude e estar na linguagem do público-alvo a que se destina o conteúdo.</p>
+        <p>3.2.3 sistema de navegação</p>
+        <p>O sistema de navegação orienta o usuário no caminho que deve seguir para atingir seus objetivos informacionais. <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>) afirmam que quando um sistema de navegação é mal projetado, sentimentos de frustração, confusão e irritação são comuns e contribuem para a desistência da execução de uma atividade. Esse sistema é classificado em dois diferentes subsistemas: embutidos e suplementares. </p>
+        <p>Um sistema de navegação embutido é formado por elementos que são apresentados junto com o conteúdo da página e tem a função de fornecer a contextualização e a flexibilidade necessárias para a navegação em um <i>website</i>. A maior parte dos ambientes informacionais inclui os três principais tipos de sistemas de navegação embutidos, que são o global, local e contextual. Na <a href="" class="open-asset-modal" data-bs-toggle="modal" data-bs-target="#ModalFigf1"><span class="sci-ico-fileFigure"></span>figura 1</a> é esclarecida a utilização e posicionamento de cada um deles em um <i>website</i>.</p>
+        <p>
+          <div class="row fig" id="f1">
+<a name="f1"></a><div class="col-md-4 col-sm-4"><a data-bs-toggle="modal" data-bs-target="#ModalFigf1"><div class="thumbImg">
+<img src="https://minio.scielo.br/documentstore/1808-5245/HFd5GkJGmdwzhwVwV8jWYgL/3d777b7b1256d3fc41a6225427c64351f9d866b5.jpg" aria-describedby="descFigf1" alt="miniatura da Figura 1 -"><div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-md-8 col-sm-8">
+<strong><strong>Figura 1 -</strong></strong><br>
+              Sistemas de navegação embutidos.
+            <br>
+</div>
+</div>
+        </p>
+        <p>Um sistema de navegação suplementar possui elementos que são externos à hierarquia de um <i>site</i> e fornecem auxílio complementar à encontrabilidade de informação e à conclusão de tarefas. Os elementos suplementares incluem mapas do <i>site</i>, índices e guias que podem se tornar fatores críticos para garantir uma melhor usabilidade e localização em sítios informacionais amplos. Com uma abordagem centrada no usuário do sistema, o arquiteto da informação melhora a contextualização do conteúdo e elimina grande parte dos problemas relacionados à linguagem do público-alvo, personalização e apresentação adequada. </p>
+        <p>3.2.4 Sistema de busca</p>
+        <p>O sistema de busca define as formas com que o usuário pode encontrar as informações que deseja. <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>) definem esse sistema como amplo e desafiador, além de buscar esclarecer as mais diversas facetas relacionadas à sua constituição, projeção e implementação. Muitos ambientes informacionais digitais não são exaustivamente planejados no momento de sua criação e, por isso, não crescem de forma estruturada. Em sites maiores e com maior diversidade de conteúdo, esse cenário pode apresentar problemas severos na navegação e na encontrabilidade do conteúdo. </p>
+        <p>Recursos como a utilização de uma caixa de pesquisa alocada em uma região de fácil acesso, opção de busca avançada e o preenchimento automático são algumas funcionalidades que facilitam o processo de busca e recuperação de informações em sites. Quando um usuário realiza uma pesquisa, o que for recuperado pode ser ordenado de diversas formas, podendo ser exibido de acordo com a ordem alfabética, cronológica, relevância, popularidade, por classificação dos usuários e por pagamento. É importante que o usuário possa filtrar as informações recuperadas de modo que seja exibido apenas o conteúdo que for relevante às suas necessidades. </p>
+        <p><span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>) comentam que o sistema deve repetir a pesquisa feita na página de seus resultados, explicar de onde vieram os resultados e o que foi feito. Além disso, também é importante que o sistema de busca ofereça <i>feedback</i> quando nada for recuperado com a estratégia de busca utilizada pelo usuário do <i>site</i>. Os autores apontam também a existência de ferramentas que melhoram o desempenho de uma consulta em um ambiente digital. Alguns exemplos são os corretores ortográficos, tesauros e vocabulários controlados, ferramentas fonéticas, ferramentas de processamento de linguagem natural, entre outras. Esses instrumentos são invisíveis para o usuário e devem ser escolhidos pelo arquiteto da informação com base nas necessidades de seu público-alvo e na compatibilidade com o sistema de busca utilizado.</p>
+        <p>Mediante o entendimento do conceito de Arquitetura da Informação e da importância da presença e desenvolvimento de seus quatro sistemas distintos, independentes e interligados, sistematizamos no <a href="" class="open-asset-modal" data-bs-toggle="modal" data-bs-target="#ModalTablet3"><span class="sci-ico-fileTable"></span>quadro 3</a> questões cabíveis para análise de plataformas de dados que oferecem recursos visuais para seus usuários.</p>
+        <div>
+          <div class="row table" id="t3">
+<a name="t3"></a><div class="col-md-4 col-sm-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet3"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-md-8 col-sm-8">
+<strong><strong>Quadro 3 -</strong></strong><br>
+              Ficha de análise da variável Arquitetura da Informação.
+            <br>
+</div>
+</div>
+        </div>
+        <p>Numa perspectiva centrada em outras características da Arquitetura da Informação, percebemos o caráter interdisciplinar da área pois seus métodos, modelos e teorias procedem de diferentes áreas do conhecimento. A seguir comentaremos sobre a interdisciplinaridade da Arquitetura da informação e sua relação com a Usabilidade.</p>
+      
+      
+        <h3 class="h5">3.3 Usabilidade</h3>
+        <p>Neste trabalho consideramos que a disciplina Usabilidade consiste num complemento da Arquitetura da Informação, uma vez que a segunda possui enfoque na estrutura organizacional e a primeira possui relação entre essas estruturas e as necessidades do público-alvo. De acordo com o teórico e referência na área, <span class="ref"><span class="xref xrefblue"><a href="#B21_ref" data-ref="NIELSEN, J. Usability engineering. São Francisco: Morgan Kaufmann , 1993.">Nielsen (1993</a></span></span>), a usabilidade está atrelada, mas não somente, à interface do usuário e possui cinco atributos que estão estritamente associados à sua aplicação em sistemas informacionais: facilidade de aprendizagem no manuseio sistema; eficiência para que o sistema proporcione boa produtividade; facilidade de memorização para que o usuário não precise reaprender como utilizar o sistema todas as vezes que for manuseá-lo; baixa taxa de erros ou fácil recuperação quando alguma falha ocorrer; e satisfação quando o sistema é projetado para permitir uma navegação agradável. </p>
+        <p>Numa abordagem mais recente, <span class="ref"><span class="xref xrefblue"><a href="#B28_ref" data-ref="SHARP, H.; ROGERS, Y.; PREECE, J. Interaction Design: beyond human-computer Interaction. 5. ed. Indianapolis: John Wiley &amp; Sons, 2019.">Sharp, Rogers e Preece (2019</a></span></span>) afirmam que a Usabilidade consiste no desenvolvimento de produtos interativos que sejam fáceis de aprender, eficazes de usar e agradáveis no ponto de vista do usuário de modo a otimizar as interações. De maneira complementar a <span class="ref"><span class="xref xrefblue"><a href="#B21_ref" data-ref="NIELSEN, J. Usability engineering. São Francisco: Morgan Kaufmann , 1993.">Nielsen (1993</a></span></span>), as autoras dividem a Usabilidade em seis objetivos no uso dos sistemas que consistem em: eficácia, eficiência, segurança, utilidade, fácil aprendizado e fácil memorização. A partir desses objetivos, percebemos a importância dos estudos promovidos por Nielsen. Mesmo tendo proposto os atributos e outras pesquisas sobre Usabilidade no século passado, onde sistemas de computadores não eram uma realidade comum, seus estudos perpassam gerações e continuam sendo referência para a área da Usabilidade. </p>
+        <p>Ao ser aplicada a ambientes digitais, a usabilidade refere-se à qualidade da interação do usuário com o sistema computacional, tendo como metas a eficiência, facilidade, comodidade e segurança no uso, de modo que a navegação seja fácil e auxilie o usuário a se localizar no <i>site</i> respondendo a três perguntas fundamentais: Onde estou? Onde estive? Onde posso ir? ( <span class="ref"><span class="xref xrefblue"><a href="#B27_ref" data-ref="SANTANA, D. V. A. G. Análise da usabilidade da plataforma Brasil: uma abordagem ergonômica. 2017. 157 f. Dissertação (Mestrado em Ergonomia) - Centro de Artes e Comunicação, Universidade Federal de Pernambuco, Recife, 2017. ">SANTANA, 2017</a></span></span>; <span class="ref"><span class="xref xrefblue"><a href="#B20_ref" data-ref="NIELSEN, J. Projetando websites. Rio de Janeiro: Elsevier, 2000.">NIELSEN, 2000</a></span></span>).</p>
+        <p>Somando aos estudos sobre fatores que influenciam na usabilidade de um sistema, <span class="ref"><span class="xref xrefblue"><a href="#B18_ref" data-ref="NIELSEN, J; LORANGER, H. Prioritizing web usability. Berkeley: New Riders, 2006.">Nielsen e Loranger (2006</a></span></span>) afirmam é necessário que se tenha cuidado na escolha das fontes que comporão o sistema para que elas sejam compatíveis com diferentes computadores e navegadores e sejam visualizadas da maneira planejada. As fontes sem serifa não possuem adornos decorativos, seus contornos variam entre fino e grosso e proporcionam melhor leitura para as telas digitais que não oferecem qualidade tipográfica tal como o material impresso. Textos com fontes muito pequenas reduzem drasticamente a legibilidade do conteúdo até mesmo para pessoas sem problemas de visão. Os autores indicam o uso de fontes com no mínimo dez pontos de tamanho para o público geral e 12 pontos para idosos, pessoas com deficiência visual, crianças e leitores iniciantes. Não devem ser utilizadas mais do que quatro tipos de cores e três tipos de fontes. Sites muito poluídos dão a sensação de serem pouco estruturados e pouco profissionais.</p>
+        <p>Além disso, os autores apontam a importância que o contraste entre as cores tem para a legibilidade e visibilidade do conteúdo de um <i>site</i>. Textos com pequenos contrastes podem causar tensão e desconforto e cores muito vibrantes como o amarelo ou o roxo, apesar de serem cores com o contraste alto, proporcionam dificuldade na leitura quando somadas ao brilho de telas de computadores. No geral, cores escuras são melhores para textos enquanto as cores claras são melhores quando aplicadas no fundo. </p>
+        <p>Em seus estudos, <span class="ref"><span class="xref xrefblue"><a href="#B18_ref" data-ref="NIELSEN, J; LORANGER, H. Prioritizing web usability. Berkeley: New Riders, 2006.">Nielsen e Loranger (2006</a></span></span>) também classificaram os problemas de usabilidade de acordo com seu grau de severidade, utilizando a escala de alto, médio e baixo impacto para categorizar os erros encontrados. Segundo os pesquisadores, os erros mais graves consistem em: links que não mudam de cor quando são visitados; quando o botão de Voltar não funciona; abertura de novas janelas ao invés de mudar a página; abertura de <i>pop-ups;</i> elementos do design que parecem anúncios e são ignorados; violação dos padrões da <i>web</i>; conteúdo vago e modismo vazio que não é direto com as informações; e conteúdo denso e texto não escaneável que torna a leitura mais árdua.</p>
+        <p>Nessa mesma direção, <span class="ref"><span class="xref xrefblue"><a href="#B4_ref" data-ref="BRINCK, T.; GERGLE, D.; WOOD, S. D. Usability for the web: designing web sites that work. São Francisco: Morgan Kaufmann, 2002. ">Brinck, Gergle e Wood (2002</a></span></span>) propõem uma outra classificação para detectar que tipos de erros de usabilidade estão surgindo no sistema informacional. Segundo os autores, essa classificação ajuda a determinar quem deve ser o responsável pelas correções, qual é a gravidade do problema e qual é a prioridade na correção. Essa classificação possui quatro categorias:</p>
+        <div>
+          <ol type="a">
+<li>
+              <p>erros cosméticos - são problemas no carregamento de imagens, falhas de alinhamento, problemas de legibilidade, problemas de cores, erros de digitação e inconsistências no <i>layout</i> da página; </p>
+            </li>
+<li>
+              <p>erros estruturais - são problemas no projeto estrutural advindos de uma arquitetura da informação inadequada e no descaso com os caminhos percorridos pelo usuário em um <i>site</i>, tal como a falta de saída de uma página de um <i>site</i> que obriga o usuário a apertar o botão Voltar do navegador;</p>
+            </li>
+<li>
+              <p>erros de plataforma - são erros que aparecem em configurações específicas de <i>hardware</i>, sistema operacional ou navegador. Para localizar esse tipo de erro é necessário que o sistema seja testado em diversas plataformas diferentes;</p>
+            </li>
+<li>
+              <p>erros de codificação - são os erros mais difíceis de detectar e também são os mais devastadores que podem aparecer na forma de erros de cálculo e a sobrecarga de sistemas e usuários.</p>
+            </li>
+</ol>
+        </div>
+        <p>Com o passar dos anos, os estudos acerca da Usabilidade geraram princípios, heurísticas e métodos que tem como função o auxílio na construção de sistemas que proporcionem uma interação para seus usuários e diminuam a incidência de erros como os citados anteriormente. Neste trabalho nos ateremos às heurísticas de <span class="ref"><span class="xref xrefblue"><a href="#B19_ref" data-ref="NIELSEN, J. Enhancing the explanatory power of usability heuristics. In: PROCEEDINGS OF THE SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS, 94., Morristown. Proceedings [...]. Morristown, 1994. p. 152-158.">Nielsen (1994</a></span></span>) e nas regras de ouro de <span class="ref"><span class="xref xrefblue"><a href="#B29_ref" data-ref="SHNEIDERMAN, B. et al. Designing the user interface: strategies for effective human-computer interaction. 6. ed. Londres: Pearson Education, 2018.">Shneiderman descritas por Shneiderman <i>et al</i>. (2018</a></span></span>) para tratar dos critérios que devem ser levados em consideração durante a projeção de sistemas informacionais.</p>
+        <p>De acordo com <span class="ref"><span class="xref xrefblue"><a href="#B19_ref" data-ref="NIELSEN, J. Enhancing the explanatory power of usability heuristics. In: PROCEEDINGS OF THE SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS, 94., Morristown. Proceedings [...]. Morristown, 1994. p. 152-158.">Nielsen (1994</a></span></span>), as heurísticas de usabilidade consistem em princípios que devem ser seguidos por designers de interface para a construção de sistemas informacionais e servem como base para sua avaliação. O autor concebeu um conjunto de dez heurísticas que consistem em: visibilidade do status do sistema, correspondência entre o sistema e o mundo real, controle e liberdade do usuário, consistência e padrões, prevenção de erros, reconhecimento ao invés de memorização, flexibilidade e eficiência de uso, estética e design minimalista, ajuda para que os usuários reconheçam, diagnostiquem e se recuperem de erros e ajuda e documentação.</p>
+        <p>Segundo <span class="ref"><span class="xref xrefblue"><a href="#B28_ref" data-ref="SHARP, H.; ROGERS, Y.; PREECE, J. Interaction Design: beyond human-computer Interaction. 5. ed. Indianapolis: John Wiley &amp; Sons, 2019.">Sharp, Rogers e Preece (2019</a></span></span>), em meados da década de 1980, Ben Shneiderman também propôs diretrizes de design que são frequentemente usadas como heurísticas para avaliação da usabilidade. Essas diretrizes foram apelidadas de “regras de ouro” e foram revisadas numa recente publicação de Shneiderman <i>et al.</i> ( <span class="ref"><span class="xref xrefblue"><a href="#B29_ref" data-ref="SHNEIDERMAN, B. et al. Designing the user interface: strategies for effective human-computer interaction. 6. ed. Londres: Pearson Education, 2018.">2018</a></span></span>). As oito normas são: se esforce por consistência, procure utilizar usabilidade universal, ofereça <i>feedback</i> informativo, crie diálogos que indiquem a conclusão de ações, previna erros, permita fácil reversão de ações, mantenha os usuários no controle e reduza a carga de memória de curta duração.</p>
+        <p>Além dos citados, outros autores projetaram seus próprios princípios, heurísticas e considerações no que concerne às melhores práticas para a elaboração de sistemas que entreguem uma boa usabilidade para os usuários. Optamos por elencar e descrever de maneira geral apenas os princípios de <span class="ref"><span class="xref xrefblue"><a href="#B19_ref" data-ref="NIELSEN, J. Enhancing the explanatory power of usability heuristics. In: PROCEEDINGS OF THE SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS, 94., Morristown. Proceedings [...]. Morristown, 1994. p. 152-158.">Nielsen (1994</a></span></span>) e <span class="ref"><span class="xref xrefblue"><a href="#B29_ref" data-ref="SHNEIDERMAN, B. et al. Designing the user interface: strategies for effective human-computer interaction. 6. ed. Londres: Pearson Education, 2018.">Shneiderman <i>et al.</i> (2018</a></span></span>) por julgá-los suficientes para embasar os critérios de análise de usabilidade que serão aplicados nesta pesquisa.</p>
+        <p>A usabilidade consiste no delineamento de produtos eficazes, eficientes e satisfatórios. Incluindo o esboço da experiência do usuário, sem deixar de fora questões relacionadas à acessibilidade, que proporcionam uma utilização justa e democrática ao maior número de pessoas possível ( <span class="ref"><span class="xref xrefblue"><a href="#B32_ref" data-ref="W3C. Accessibility, Usability, and Inclusion. W3C, Cambridge, may 6, 2018. ">W3C, 2018</a></span></span>). Aqui nos aprofundaremos na temática da acessibilidade digital pois, as novas tecnologias carregam grande poder de inclusão e exclusão, o pode tornar os sistemas e plataformas inutilizáveis para uma parte da população, criando assim, uma barreira de exclusão digital ( <span class="ref"><span class="xref xrefblue"><a href="#B2_ref" data-ref="BARANAUSKAS, M. C. C.; MANTOAN, M. T. E. Acessibilidade em ambientes educacionais: para além das guidelines. ETD - Educação Temática Digital, Campinas, v. 2, n. 2, p. 13-23, fev. 2001. ">BARANAUSKAS; MANTOAN, 2001</a></span></span>; <span class="ref"><span class="xref xrefblue"><a href="#B15_ref" data-ref="LEMOS, A. et al. Cidade, tecnologia e interfaces. Análise de interfaces de portais governamentais brasileiros. Uma proposta metodológica. Fronteiras-estudos midiáticos, São Leopoldo, v. 6, n. 2, p. 117-136, 2004. ">LEMOS <i>et al.</i>, 2004</a></span></span>).</p>
+        <p>De acordo com <span class="ref"><span class="xref xrefblue"><a href="#B23_ref" data-ref="NOMISO, L. S. Análise, aplicação e otimização de metodologias para a elaboração de websites: o design ergonômico na busca da usabilidade e melhor interação humano-computador. 2010. 169 f. Dissertação (Mestrado em Design) - Faculdade de Arquitetura, Artes e Comunicação, Universidade Estadual Paulista Júlio de Mesquita Filho, Bauru, 2010. ">Nomiso (2010</a></span></span>), a acessibilidade na <i>web</i> engloba: sites e aplicações onde os usuários podem navegar e interagir; navegadores, <i>players</i> e <i>plug-ins</i> que auxiliam pessoas com deficiência; e ferramentas de autoria <i>web</i> que são utilizadas para a produção de conteúdo. É necessário que o arquiteto da informação projete alternativas que permitam a inclusão de todo o tipo de usuário que possa vir a acessar o ambiente digital e se atente a problemas que podem advir do acesso, tais como: o uso de telas reduzidas como a de celulares, o acesso sem som ou que ocorre em locais com muitos ruídos e o acesso em locais muito iluminados. </p>
+        <p>Os problemas mais comuns e severos em relação ao acesso de sites estão relacionados à visão. A baixa visão e o daltonismo são patologias prejudiciais ao consumo de informações em ambientes digitais ( <span class="ref"><span class="xref xrefblue"><a href="#B23_ref" data-ref="NOMISO, L. S. Análise, aplicação e otimização de metodologias para a elaboração de websites: o design ergonômico na busca da usabilidade e melhor interação humano-computador. 2010. 169 f. Dissertação (Mestrado em Design) - Faculdade de Arquitetura, Artes e Comunicação, Universidade Estadual Paulista Júlio de Mesquita Filho, Bauru, 2010. ">NOMISO, 2010</a></span></span>). <span class="ref"><span class="xref xrefblue"><a href="#B2_ref" data-ref="BARANAUSKAS, M. C. C.; MANTOAN, M. T. E. Acessibilidade em ambientes educacionais: para além das guidelines. ETD - Educação Temática Digital, Campinas, v. 2, n. 2, p. 13-23, fev. 2001. ">Baranauskas e Mantoan (2001</a></span></span>) contam que os equipamentos utilizados por pessoas com deficiência podem envolver <i>hardwares</i>, <i>softwares</i> e outros tipos de equipamento, podendo assumir a forma de sistemas amplificadores de tela, sistemas de saída de voz e sistemas de saída em braille, sistemas de reconhecimento de voz, entre outros. Apesar de serem os mais comuns, os problemas relacionados à visão não estão sozinhos no que tange a exclusão através do acesso a ambientes digitais. <span class="ref"><span class="xref xrefblue"><a href="#B23_ref" data-ref="NOMISO, L. S. Análise, aplicação e otimização de metodologias para a elaboração de websites: o design ergonômico na busca da usabilidade e melhor interação humano-computador. 2010. 169 f. Dissertação (Mestrado em Design) - Faculdade de Arquitetura, Artes e Comunicação, Universidade Estadual Paulista Júlio de Mesquita Filho, Bauru, 2010. ">Nomiso (2010</a></span></span>) afirma que fatores como outras deficiências, diferenças culturais, diferenças pessoais, limitações sensoriais, psicológicas e cognitivas, idade, e problemas de audição, entendimento e motores são questões que podem dificultar o acesso e o entendimento do conteúdo presente na <i>web</i>. </p>
+        <p>Segundo <span class="ref"><span class="xref xrefblue"><a href="#B6_ref" data-ref="CAMARGO, L. S. A.; VIDOTTI, S. A. B. G. Arquitetura da informação para ambientes informacionais digitais. In: ENCONTRO NACIONAL DE PESQUISA EM CIÊNCIA DA INFORMAÇÃO, 9., 2008, São Paulo. Anais [...]. São Paulo: USP, 2008. p. 1-13. ">Camargo e Vidotti (2008</a></span></span>), para que sites da internet sejam acessíveis é preciso que a informação seja apresentada de mais de uma maneira. Como exemplo, as autoras mencionam o uso de textos que descrevam áudios e imagens todas as vezes em que esses forem utilizados. <span class="ref"><span class="xref xrefblue"><a href="#B15_ref" data-ref="LEMOS, A. et al. Cidade, tecnologia e interfaces. Análise de interfaces de portais governamentais brasileiros. Uma proposta metodológica. Fronteiras-estudos midiáticos, São Leopoldo, v. 6, n. 2, p. 117-136, 2004. ">Lemos <i>et al</i>. (2004</a></span></span>) corrobora com esse ponto de vista e aponta a necessidade de se abordar a perspectiva da ampliação do acesso ao cidadão de língua estrangeira na acessibilidade. A apresentação do conteúdo informacional de plataformas em línguas como o inglês e o espanhol expande de maneira significativa a contemplação do acesso por imigrantes e eventuais usuários. </p>
+        <p>Uma das iniciativas que buscam desenvolver padrões inclusivos para que princípios da acessibilidade sejam aplicados a sites da <i>web</i> consiste no <i>World Wide Web Consortium</i> (W3C) cuja liderança é tida pelo inventor da internet, Tim Berners-Lee e por Jeffrey Jaffe. Essa comunidade tem como missão desenvolver todo o potencial da <i>web</i> ao gerar protocolos e diretrizes que garantirão seu crescimento de longo prazo.</p>
+        <p>Dentre o trabalho de proporcionar uma <i>web</i> acessível a todas as pessoas, o W3C concebeu a Iniciativa de Acessibilidade na <i>Web</i>, em inglês <i>Web Accessibility Initiative</i> (WAI), que tem como objetivo o desenvolvimento de padrões e materiais de suporte para auxiliar no entendimento e na implementação de recursos de acessibilidade em ambientes <i>web</i>. Como fruto da WAI, foram criados três guias, voltados para diferentes componentes, que tratam dos padrões a serem seguidos para alcançar a acessibilidade na <i>web</i>. </p>
+        <p>Aqui daremos enfoque ao Guia de Acessibilidade do Conteúdo da <i>Web</i>, do inglês <i>Web Content Accessibility Guidelines</i> (WCAG) cuja versão atual é a 2.1 atualizada em junho de 2018. As diretrizes do WCAG são estruturadas com base em quatro princípios de acessibilidade que devem ser seguidos para que o alcance da <i>web</i> seja expandido. No primeiro princípio a informação e os componentes da interface do usuário devem ser apresentados de maneira <b>perceptível</b> de modo a fornecer alternativas em texto para qualquer conteúdo não textual, alternativas para mídias com base no tempo, criar conteúdos que possam ser apresentados de diferentes maneiras sem perder informação ou estrutura e facilitar a audição e a visualização de conteúdos aos usuários, incluindo a separação do primeiro plano e do plano de fundo. No segundo princípio os componentes da interface e da navegação devem ser <b>operáveis</b>, fazendo com que toda a funcionalidade fique disponível a partir do teclado, fornecendo tempo suficiente aos usuários para lerem e utilizarem o conteúdo, não criando conteúdo de uma forma conhecida que possa causar ataques epilético e fornecendo formas de ajudar os usuários a navegar, localizar conteúdos e determinar o local onde estão. No terceiro princípio a informação e a operação da interface deve ser <b>compreensível</b> com vistas a tornar o conteúdo de texto legível e compreensível, fazer com que as páginas <i>web</i> surjam e funcionem de forma previsível e ajudar os usuários a evitar e corrigir erros. E por último, no quarto princípio o conteúdo deve ser <b>robusto</b> para maximizar a compatibilidade com atuais e futuros agentes de usuário, incluindo tecnologias assistivas.</p>
+        <p>Uma vez que compreendemos a relevância da discussão da usabilidade e da acessibilidade dos sites para que um maior número de pessoas possa acessar informações presentes no ambiente <i>web</i>, sistematizamos questões para análise de plataformas que disponibilizam dados no <a href="" class="open-asset-modal" data-bs-toggle="modal" data-bs-target="#ModalTablet4"><span class="sci-ico-fileTable"></span>quadro 4</a>, a seguir.</p>
+        <div>
+          <div class="row table" id="t4">
+<a name="t4"></a><div class="col-md-4 col-sm-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet4"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-md-8 col-sm-8">
+<strong><strong>Quadro 4 -</strong></strong><br>
+              Ficha de análise da variável Usabilidade.
+            <br>
+</div>
+</div>
+        </div>
+        <p>Esta seção teve como objetivo explorar e identificar elementos que servem como base para averiguar a manifestação da arquitetura da informação e usabilidade, no âmbito estrutural, e do oferecimento de recursos de visualização por plataformas que disponibilizam tanto dados abertos como DGA.</p>
+      
+    
+      <h2 class="h5">4 Considerações finais</h2>
+      <p>A presente pesquisa buscou estabelecer aportes para a análise de plataformas de dados abertos que possuem o recurso da visualização. Os critérios usados para essa investigação foram elencados em uma sistematização fragmentada a partir das principais áreas que foram observadas nos sites: a arquitetura da informação, a usabilidade e a visualização de dados.</p>
+      <p>O objetivo principal desta investigação foi estabelecer aportes com base nas três variáveis citadas anteriormente para realização de análises em plataformas que disponibilizam dados abertos e oferecem recursos para visualizá-los. A partir da aplicação da sistematização dotadas de questões elaboradas com base na literatura levantada, será possível identificar diferenças e particularidades na forma com que cada uma das plataformas lida com seus dados abertos, bem como os pontos fortes que emergem dessa multiplicidade estrutural. </p>
+      <p>Mediante a aplicação das sistematizações referentes à arquitetura da informação, usabilidade e visualização de dados, também será possível identificar problemas que influenciam no acesso e na interpretação dos dados publicados nas plataformas. Com a detecção dos pontos fracos, podem ser propostas melhorias em determinados aspectos dos sistemas, visando a adequação de sua interface à percepção de limitações humanas.</p>
+      <p>Esperamos que as descobertas realizadas a partir dessa investigação possam contribuir para o aperfeiçoamento de plataformas que se propõem a popularizar os dados. Ao buscar uma sociedade que democratize o acesso à informação para toda a comunidade, devem ser pensadas políticas públicas que garantam a acessibilidade em ambientes digitais para que o acesso seja garantido de maneira igualitária. </p>
+    </div>
+<div class="articleSection articleSection--referências" data-anchor="Referências">
+<a name="articleSection0"></a><h2 class="h5">Referências</h2>
+<div class="row"><div class="col ref-list"><ul class="refList articleFootnotes">
+<li>
+<a class="" name="B1_ref"></a>ARBEX, L. F. S. Visualização dos dados estatísticos da Uerj: proposta de dashboards baseados no trabalho de Jacques Bertin. 2013. 190 f. Dissertação (Mestrado em Design) - Escola superior de Desenho Industrial, Universidade do Estado do Rio de Janeiro, Rio de Janeiro, 2013. </li>
+<li>
+<a class="" name="B2_ref"></a>BARANAUSKAS, M. C. C.; MANTOAN, M. T. E. Acessibilidade em ambientes educacionais: para além das guidelines. ETD - Educação Temática Digital, Campinas, v. 2, n. 2, p. 13-23, fev. 2001. </li>
+<li>
+<a class="" name="B3_ref"></a>BERTIN, J. Semiology of graphics: diagrams, networks, maps. California: Esri Press, 2011.</li>
+<li>
+<a class="" name="B4_ref"></a>BRINCK, T.; GERGLE, D.; WOOD, S. D. Usability for the web: designing web sites that work. São Francisco: Morgan Kaufmann, 2002. </li>
+<li>
+<a class="" name="B5_ref"></a>CAIRO, A. The “me” layer in visualization. The functional art, Miami, 2019. </li>
+<li>
+<a class="" name="B6_ref"></a>CAMARGO, L. S. A.; VIDOTTI, S. A. B. G. Arquitetura da informação para ambientes informacionais digitais. <i>In</i>: ENCONTRO NACIONAL DE PESQUISA EM CIÊNCIA DA INFORMAÇÃO, 9., 2008, São Paulo. Anais [...]. São Paulo: USP, 2008. p. 1-13. </li>
+<li>
+<a class="" name="B7_ref"></a>CAMARGO, L. S. de A. Arquitetura da informação para biblioteca digital personalizável. 2004. 145 f. Dissertação (Mestrado em Ciência da Informação) - Faculdade de Filosofia e Ciências, Universidade Estadual Paulista, Marília, 2004. </li>
+<li>
+<a class="" name="B8_ref"></a>CARD, S.; MACKINLAY, J.; SHNEIDERMAN, B. Readings in information visualization: using vision to think. San Francisco: Morgan Kaufmann Publishers, 1999.</li>
+<li>
+<a class="" name="B9_ref"></a>DATAVIZCATALOGUE. The data visualization catalogue. Datavizproject, Copenhagen, [2021?]. Disponível em: Disponível em: https://datavizcatalogue.com/search.html  Acesso em: 30 nov. 2021.<br><a href="https://datavizcatalogue.com/search.html" target="_blank" aria-label="Acessar https://datavizcatalogue.com/search.html. Abre em nova aba. Recurso externo.">» https://datavizcatalogue.com/search.html</a>
+</li>
+<li>
+<a class="" name="B10_ref"></a>DVP. Collection of data visualizations to get inspired and finding the right type. Datavizproject, Copenhagen, [2021?]. Disponível em: Disponível em: https://datavizproject.com/#  Acesso em: 30 nov. 2021.<br><a href="https://datavizproject.com/#" target="_blank" aria-label="Acessar https://datavizproject.com/#. Abre em nova aba. Recurso externo.">» https://datavizproject.com/#</a>
+</li>
+<li>
+<a class="" name="B11_ref"></a>FRY, B. J. Computational information design. 2004. 169 f. Thesis (Doctoral degree in Philosophy) - Program in Media Arts and Sciences, Massachusetts Institute of Technology, Massachusetts, 2004. </li>
+<li>
+<a class="" name="B12_ref"></a>GIL, A. C. Métodos e técnicas de pesquisa social. São Paulo: Editora Atlas SA, 2008. </li>
+<li>
+<a class="" name="B13_ref"></a>GOMES, L. F. O.; TAVARES, J. M R. S. Percepção Humana na visualização de grandes volumes de dados. <i>In</i>: CONGRESSO IBEROAMERICANO DE ENGENHARIA MECÂNICA, CIBEM, 10., 2011, Porto. Anais […]. Porto, 2011. p. 1-20. </li>
+<li>
+<a class="" name="B14_ref"></a>KIRK, A. Data visualisation: a handbook for data driven design. Londres: Sage, 2016.</li>
+<li>
+<a class="" name="B15_ref"></a>LEMOS, A. <i>et al</i> Cidade, tecnologia e interfaces. Análise de interfaces de portais governamentais brasileiros. Uma proposta metodológica. Fronteiras-estudos midiáticos, São Leopoldo, v. 6, n. 2, p. 117-136, 2004. </li>
+<li>
+<a class="" name="B16_ref"></a>MENDES, J. M. J. A outra face dos modelos: técnicas de visualização para explorar modelos. 2013. 150 f. Dissertação (Mestrado em Engenharia Informática) - Centro de Ciências Exatas e da Engenharia, Universidade da Madeira, Funchal, 2013.</li>
+<li>
+<a class="" name="B17_ref"></a>NASCIMENTO, H. A. D.; FERREIRA, C. B. R. Visualização de informações: uma abordagem prática. <i>In</i>: CONGRESSO DA SOCIEDADE BRASILEIRA DE COMPUTAÇÃO, 25., 2005, São Leopoldo. Anais [...]. São Leopoldo: UNISINOS, 2005. p. 1262-1312. </li>
+<li>
+<a class="" name="B18_ref"></a>NIELSEN, J; LORANGER, H. Prioritizing web usability. Berkeley: New Riders, 2006.</li>
+<li>
+<a class="" name="B19_ref"></a>NIELSEN, J. Enhancing the explanatory power of usability heuristics. <i>In</i>: PROCEEDINGS OF THE SIGCHI CONFERENCE ON HUMAN FACTORS IN COMPUTING SYSTEMS, 94., Morristown. Proceedings [...]. Morristown, 1994. p. 152-158.</li>
+<li>
+<a class="" name="B20_ref"></a>NIELSEN, J. Projetando websites. Rio de Janeiro: Elsevier, 2000.</li>
+<li>
+<a class="" name="B21_ref"></a>NIELSEN, J. Usability engineering. São Francisco: Morgan Kaufmann , 1993.</li>
+<li>
+<a class="" name="B22_ref"></a>NOGUEIRA, D. M. Visualização de dados: o discurso persuasivo dos atributos visuais nos infográficos. 2014. 168 f. Dissertação (Mestrado em Design) - Departamento de Artes e Design, Pontifícia Universidade Católica do Rio de Janeiro, Rio de Janeiro, 2014. </li>
+<li>
+<a class="" name="B23_ref"></a>NOMISO, L. S. Análise, aplicação e otimização de metodologias para a elaboração de websites: o design ergonômico na busca da usabilidade e melhor interação humano-computador. 2010. 169 f. Dissertação (Mestrado em Design) - Faculdade de Arquitetura, Artes e Comunicação, Universidade Estadual Paulista Júlio de Mesquita Filho, Bauru, 2010. </li>
+<li>
+<a class="" name="B24_ref"></a>REBELO, I. B. IHC: interação homem-computador. Nova York, 2009. </li>
+<li>
+<a class="" name="B25_ref"></a>RODRIGUES, A. A.; SOUSA, M.; DIAS, G. A. Análise da arquitetura da informação na produção de visualização de dados em ambiência digital. Pesquisa Brasileira em Ciência da Informação e Biblioteconomia, João Pessoa, v. 13, n. 1, p. 139-151, 2018.</li>
+<li>
+<a class="" name="B26_ref"></a>ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.</li>
+<li>
+<a class="" name="B27_ref"></a>SANTANA, D. V. A. G. Análise da usabilidade da plataforma Brasil: uma abordagem ergonômica. 2017. 157 f. Dissertação (Mestrado em Ergonomia) - Centro de Artes e Comunicação, Universidade Federal de Pernambuco, Recife, 2017. </li>
+<li>
+<a class="" name="B28_ref"></a>SHARP, H.; ROGERS, Y.; PREECE, J. Interaction Design: beyond human-computer Interaction. 5. ed. Indianapolis: John Wiley &amp; Sons, 2019.</li>
+<li>
+<a class="" name="B29_ref"></a>SHNEIDERMAN, B. <i>et al</i> Designing the user interface: strategies for effective human-computer interaction. 6. ed. Londres: Pearson Education, 2018.</li>
+<li>
+<a class="" name="B30_ref"></a>SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information visualizations. <i>In</i>: SYMPOSIUM ON VISUAL LANGUAGENS, 1996, Boulder, Proceedings [...]. Boulder: IEEE, 1996. p. 364-371. </li>
+<li>
+<a class="" name="B31_ref"></a>SILVA, F. C. C. Visualização de dados: passado, presente e futuro. Liinc em revista, Rio de Janeiro, v. 15, n. 2, p. 205-223, 2019. </li>
+<li>
+<a class="" name="B32_ref"></a>W3C. Accessibility, Usability, and Inclusion. W3C, Cambridge, may 6, 2018. </li>
+<li>
+<a class="" name="B33_ref"></a>WARE, C. Information visualization: perception for design. São Francisco: Morgan Kaufmann , 2004.</li>
+<li>
+<a class="" name="B34_ref"></a>YAMAGUCHI, J. K. Diretrizes para a escolha de técnicas de visualização aplicadas no processo de extração do conhecimento. 2010. 182 f. Dissertação (Mestrado em Ciência da Computação) - Programa de Pós-Graduação em Ciência da Computação, Universidade Estadual de Maringá, Maringá, 2010. </li>
+</ul></div></div>
+</div>
+<div>
+<h2 class="h5"></h2>
+<span id="fn1"></span><div>
+<h2 class="h5"><sup><strong>1</strong></sup></h2>
+        
+        <div>“Overview first, zoom and filter, then details-on-demand” ( <span class="ref"><span class="xref xrefblue"><a href="#B30_ref" data-ref="SHNEIDERMAN, B. The eyes have it: a task by data type taxonomy for information visualizations. In: SYMPOSIUM ON VISUAL LANGUAGENS, 1996, Boulder, Proceedings [...]. Boulder: IEEE, 1996. p. 364-371. ">SHNEIDERMAN, 1996</a></span></span>, p. 337).</div>
+      </div>
+</div>
+<span id="c1"></span><div class="articleSection" data-anchor="Correspondência">
+<h2 class="h5">Correspondência</h2>
+          <a href="mailto:taina.regly@gmail.com">taina.regly@gmail.com</a>
+        </div>
+<span id="c2"></span><div class="articleSection" data-anchor="Correspondência">
+<h2 class="h5">Correspondência</h2>
+          <a href="mailto:rosalifs@gmail.com">rosalifs@gmail.com</a>
+        </div>
+<span id="fn2"></span><div class="articleSection" data-anchor="Declaração de autoria">
+<h2 class="h5"><strong>Declaração de autoria</strong></h2>
+          
+          <div>
+<b>Concepção e elaboração do estudo:</b> Tainá Regly de Moura Souza e Rosali Fernandez de Souza. <b>Coleta de dados:</b> Tainá Regly de Moura Souza. <b>Análise e interpretação de dados:</b> Tainá Regly de Moura Souza e Rosali Fernandez de Souza. <b>Redação:</b> Tainá Regly de Moura Souza. <b>Revisão crítica do manuscrito:</b> Tainá Regly de Moura Souza e Rosali Fernandez de Souza.</div>
+        </div>
+<div class="articleSection articleSection--datas-de-publicação-" data-anchor="Datas de Publicação ">
+<a name="articleSection0"></a><h2 class="h5">Datas de Publicação </h2>
+<div class="row"><div class="col-md-12 col-sm-12"><ul class="articleTimeline">
+<li>
+<strong>Publicação nesta coleção</strong><br>16 Jun 2023</li>
+<li>
+<strong>Data do Fascículo</strong><br>2023</li>
+</ul></div></div>
+</div>
+<div class="articleSection articleSection--histórico" data-anchor="Histórico">
+<a name="articleSection0"></a><h2 class="h5">Histórico</h2>
+<div class="row"><div class="col-md-12 col-sm-12"><ul class="articleTimeline">
+<li>
+<strong>Recebido</strong><br>27 Dez 2021</li>
+<li>
+<strong>Aceito</strong><br>05 Ago 2022</li>
+</ul></div></div>
+</div>
+<section class="documentLicense"><div class="container-license"><div class="row">
+<div class="col-sm-3 col-md-2"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" aria-label="Acessar informações da licença Creative Common - by 4.0 . Abre em nova aba. Recurso externo."><img src="https://licensebuttons.net/l/by/4.0//88x31.png" alt="Creative Common - by 4.0 "></a></div>
+<div class="col-sm-9 col-md-10"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" aria-label="Acessar informações da licença Creative Common - by 4.0 . Abre em nova aba. Recurso externo.">Este é um artigo publicado em acesso aberto sob uma licença Creative Commons</a></div>
+</div></div></section></article></div>
+</div>
+</div></div></section><div class="modal fade ModalDefault ModalTutors" id="authorModal--1" tabindex="-1" role="dialog" aria-labelledby="authorModalLabel--1" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="h4 modal-title" id="authorModalLabel--1">Sobre os autores</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="author-card">
+<div class="author-grid-row">
+<span class="material-icons-outlined" aria-hidden="true">person</span><div class="author-name"><span class="author-name-text"> Tainá Regly </span></div>
+</div>
+<div class="author-roles author-subrow mb-2">conceitualização · curadoria de dados · análise de dados · redação do manuscrito original · redação - revisão e edição</div>
+<div class="author-grid-row author-subrow mb-2">
+<span class="material-icons-outlined" aria-hidden="true">school</span><div class="author-institution">Instituto Brasileiro de Informação em Ciência e Tecnologia, Rio de Janeiro, RJ, Brasil; </div>
+</div>
+<div class="orcid-button-wrap ms-4"><a target="_blank" rel="noopener noreferrer" class="btn btn-secondary orcid-button" href="https://orcid.org/0000-0002-5127-7013" aria-label="Acessar perfil do contribuidor 0000-0002-5127-7013.
+                 Abre em nova aba. Recurso externo.">0000-0002-5127-7013</a></div>
+</div></div>
+</div></div></div>
+<div class="modal fade ModalDefault ModalTutors" id="authorModal--2" tabindex="-1" role="dialog" aria-labelledby="authorModalLabel--2" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="h4 modal-title" id="authorModalLabel--2">Sobre os autores</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="author-card">
+<div class="author-grid-row">
+<span class="material-icons-outlined" aria-hidden="true">person</span><div class="author-name"><span class="author-name-text"> Rosali Fernandez de Souza </span></div>
+</div>
+<div class="author-roles author-subrow mb-2">conceitualização · análise de dados · redação - revisão e edição</div>
+<div class="author-grid-row author-subrow mb-2">
+<span class="material-icons-outlined" aria-hidden="true">school</span><div class="author-institution">Instituto Brasileiro de Informação em Ciência e Tecnologia, Rio de Janeiro, RJ, Brasil; </div>
+</div>
+<div class="orcid-button-wrap ms-4"><a target="_blank" rel="noopener noreferrer" class="btn btn-secondary orcid-button" href="https://orcid.org/0000-0002-0890-7999" aria-label="Acessar perfil do contribuidor 0000-0002-0890-7999.
+                 Abre em nova aba. Recurso externo.">0000-0002-0890-7999</a></div>
+</div></div>
+</div></div></div>
+<div class="modal fade ModalDefault ModalTutors" id="ModalScimago" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+                            SCImago Institutions Rankings
+                        </h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="info"><div>
+<span data-aff-display="aff1">Instituto Brasileiro de Informação em Ciência e Tecnologia, Rio de Janeiro, RJ, Brasil; </span><span data-aff-orgname="aff1" hidden="">Instituto Brasileiro de Informação em Ciência e Tecnologia</span><span data-aff-country="aff1" hidden="">Brasil</span><span data-aff-country-code="aff1" hidden="" country="BR"></span><span data-aff-location="aff1" hidden="">Rio de Janeiro, RJ, Brasil</span><span data-aff-full="aff1" hidden="">Instituto Brasileiro de Informação em Ciência e Tecnologia, Rio de Janeiro, RJ, Brasil; </span><a href="" class="scimago-link" data-scimago-link="aff1"></a><br>
+</div></div></div>
+</div></div></div>
+<div class="modal fade ModalDefault" id="ModalTablesFigures" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Figuras | Tabelas</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body">
+<ul class="nav nav-tabs" role="tablist">
+<li role="presentation" class="nav-item"><a href="#figures" class="nav-link active" data-bs-toggle="tab">Figuras
+                    (1)
+                </a></li>
+<li role="presentation" class="nav-item"><a href="#tables" class="nav-link" data-bs-toggle="tab">Tabelas
+                    (4)
+                </a></li>
+</ul>
+<div class="clearfix"></div>
+<div class="tab-content">
+<div class="tab-pane fade show active" id="figures" role="tabpanel" aria-labelledby="figures"><div class="row fig">
+<div class="col-4"><a data-bs-toggle="modal" data-bs-target="#ModalFigf1"><div class="thumbImg">
+<img src="https://minio.scielo.br/documentstore/1808-5245/HFd5GkJGmdwzhwVwV8jWYgL/3d777b7b1256d3fc41a6225427c64351f9d866b5.jpg">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-12"><caption class="sr-only">
+<strong><strong>Figura 1 -</strong></strong>
+              Sistemas de navegação embutidos.
+            </caption></div>
+</div></div>
+<div class="tab-pane fade show" id="tables" role="tabpanel" aria-labelledby="tables">
+<div class="row table">
+<div class="col-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet1"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-12"><caption class="sr-only">
+<strong><strong>Quadro 1 -</strong></strong>
+              Ficha de análise da variável Visualização de dados.
+            </caption></div>
+</div>
+<div class="row table">
+<div class="col-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet2"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-12"><caption class="sr-only">
+<strong><strong>Quadro 2 -</strong></strong>
+              Elementos de um sistema de organização.
+            </caption></div>
+</div>
+<div class="row table">
+<div class="col-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet3"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-12"><caption class="sr-only">
+<strong><strong>Quadro 3 -</strong></strong>
+              Ficha de análise da variável Arquitetura da Informação.
+            </caption></div>
+</div>
+<div class="row table">
+<div class="col-4"><a data-bs-toggle="modal" data-bs-target="#ModalTablet4"><div class="thumbOff">
+                        Thumbnail
+                        <div class="zoom"><span class="sci-ico-zoom"></span></div>
+</div></a></div>
+<div class="col-12"><caption class="sr-only">
+<strong><strong>Quadro 4 -</strong></strong>
+              Ficha de análise da variável Usabilidade.
+            </caption></div>
+</div>
+</div>
+</div>
+</div>
+</div></div></div>
+<div class="modal fade ModalFigs" id="ModalFigf1" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+<span class="material-icons-outlined">image</span><strong>Figura 1 -</strong>   
+              Sistemas de navegação embutidos.
+            <a class="link-newWindow showTooltip" target="_blank" data-placement="left" title="Abrir em nova janela" href="https://minio.scielo.br/documentstore/1808-5245/HFd5GkJGmdwzhwVwV8jWYgL/01b9989d064f50c021b11740c1d952c6050be1e6.jpg"><span class="material-icons-outlined">open_in_new</span></a>
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body">
+<img style="max-width:100%" src="https://minio.scielo.br/documentstore/1808-5245/HFd5GkJGmdwzhwVwV8jWYgL/01b9989d064f50c021b11740c1d952c6050be1e6.jpg"><small class="d-block">Fonte: Adaptado de <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>).</small>
+</div>
+</div></div></div>
+<div class="modal fade ModalTables" id="ModalTablet1" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+<span class="material-icons-outlined">table_chart</span><strong><strong>Quadro 1 -</strong></strong>    
+              Ficha de análise da variável Visualização de dados.
+            <br>
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="table table-hover"><table>
+              <colgroup>
+                <col span="2">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th align="center" colspan="2" style="background-color:rgb(150,214,242);">VISUALIZAÇÃO DE DADOS </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Quais são os tipos de visualizações disponibilizadas?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Gráfico de barras ( ) Gráfico de pizza ( ) Gráfico de linhas ( ) Mapas ( ) Grafos ( ) Outros</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">As visualizações são interativas?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">A plataforma permite a inserção de dados próprios para a criação de visualizações?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Quais são as variáveis visuais utilizadas?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Forma ( ) Cor ( ) Tamanho ( ) Orientação ( ) Textura ( ) Valor</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Quais são as funcionalidades apresentadas pelas visualizações?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Comparação ( ) Correlação ( ) Localização ( ) Conceituação ( ) Parte-todo ( ) Distribuição ( ) Fluxo ( ) Análise de texto ( ) Tendência ao longo do tempo</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">As visualizações possuem camadas de andaimes e anotações para torná-las mais compreensíveis?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">A visualização oferece visão geral primeiro, zoom e filtro, depois detalhes sob demanda?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">As visualizações são passíveis de serem exportadas?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os títulos das visualizações abrangem seu conteúdo?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">O acesso à visualização dos dados é fácil e intuitivo?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os dados são passíveis de manipulação para gerarem diferentes visualizações?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+              </tbody>
+            </table></div></div>
+<div class="modal-footer"><div class="ref-list"><ul class="refList footnote"><li id="TFN1">
+                <div>Fonte: Elaborado pelas autoras.</div>
+              </li></ul></div></div>
+</div></div></div>
+<div class="modal fade ModalTables" id="ModalTablet2" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+<span class="material-icons-outlined">table_chart</span><strong><strong>Quadro 2 -</strong></strong>    
+              Elementos de um sistema de organização.
+            <br>
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="table table-hover"><table>
+              <colgroup>
+                <col>
+                <col>
+                <col span="2">
+                <col>
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td align="center" rowspan="11" style="background-color:rgb(255,235,205);"> Sistema de Organização</td>
+                  <td align="center" rowspan="3" style="background-color:rgb(150,214,242);"> Estrutura</td>
+                  <td align="left" colspan="2" style="background-color:rgb(255,235,205);"> Hierárquica</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São estruturas mutuamente exclusivas que alocam em categorias os itens informacionais onde são identificados a largura e a profundidade da hierarquia do <i>website</i>.</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(255,235,205);"> Base de dados</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São coleções de dados organizados a partir de metadados visando sua busca e recuperação.</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(255,235,205);"> Hipertexto</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">Maneira não linear de organizar as informações. Conectam o conteúdo através de links de maneira hierárquica, não hierárquica ou ambas.</td>
+                </tr>
+                <tr>
+                  <td align="center" rowspan="8" style="background-color:rgb(150,214,242);"> Esquemas</td>
+                  <td align="center" rowspan="3" style="background-color:rgb(255,235,205);"> Exatos</td>
+                  <td align="left" style="background-color:rgb(255,235,205);">Alfabético</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São informações organizadas alfabeticamente.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Cronológico</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São informações organizadas a partir da data cronológica.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Geográfico</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São informações organizadas de acordo com a localização geográfica.</td>
+                </tr>
+                <tr>
+                  <td align="center" rowspan="5" style="background-color:rgb(255,235,205);"> Ambíguos</td>
+                  <td align="left" style="background-color:rgb(255,235,205);">Tópico</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São informações organizadas por assunto.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Orientado a tarefas</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">Organizam o conteúdo e aplicativos em coleções de processos, funções ou tarefas que podem ser realizadas pelos usuários.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Específico ao público</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">Organiza as informações de maneira específica e personalizada de acordo com seu público-alvo.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Orientado por metáforas</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">São informações organizadas a partir de metáforas para auxiliar os usuários a entender o conteúdo de maneira intuitiva.</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(255,235,205);">Híbrido</td>
+                  <td align="left" style="background-color:rgb(150,214,242);">Consiste no uso simultâneo dos esquemas ambíguos.</td>
+                </tr>
+              </tbody>
+            </table></div></div>
+<div class="modal-footer"><div class="ref-list"><ul class="refList footnote"><li id="TFN2">
+                <div>Fonte: <span class="ref"><span class="xref xrefblue"><a href="#B26_ref" data-ref="ROSENFELD, L.; MORVILLE, P.; ARANGO, J. Information architecture: for the web and beyond. Sebastopol: O’Reilly Media, 2015.">Rosenfeld, Morville e Arango (2015</a></span></span>).</div>
+              </li></ul></div></div>
+</div></div></div>
+<div class="modal fade ModalTables" id="ModalTablet3" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+<span class="material-icons-outlined">table_chart</span><strong><strong>Quadro 3 -</strong></strong>    
+              Ficha de análise da variável Arquitetura da Informação.
+            <br>
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="table table-hover"><table>
+              <colgroup>
+                <col span="3">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th align="center" colspan="3" style="background-color:rgb(150,214,242);">ARQUITETURA DA INFORMAÇÃO </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td align="center" rowspan="3" style="background-color:rgb(255,235,205);"> Sistema de Organização</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">Qual é o esquema de organização da plataforma?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Alfabético ( ) Cronológico ( ) Geográfico ( ) Tópicos ( ) Orientado a tarefas ( ) Específico a um público ( ) Dirigido a metáforas ( ) Híbrido</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Qual é o tipo de estrutura da plataforma?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Hierárquica ( ) Hipertexto ( ) Base de dados</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">A plataforma é rasa com no máximo três níveis e ampla com no máximo 16 opções? Quantos são eles?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não ( ) + três níveis ( ) - três níveis ( ) + 16 opções ( ) - 16 opções</td>
+                </tr>
+                <tr>
+                  <td align="center" rowspan="3" style="background-color:rgb(255,235,205);"> Sistema de Rotulação</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">Que tipos de rótulos a plataforma utiliza?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Textual ( ) Iconográfico</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Quais rótulos são utilizados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Página inicial ( ) Pesquisar ( ) Mapa do <i>site</i> ( ) Índice ( ) Contato ( ) Ajuda ( ) FAQ ( ) Notícias ( ) Quem somos ( ) Sobre</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os rótulos são claros e adequados ao que representam?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="center" rowspan="5" style="background-color:rgb(255,235,205);"> Sistema de Navegação</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">Que tipo de navegação a plataforma apresenta?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Global ( ) Local ( ) Contextual</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">É usado um mapa do <i>site</i> ou índice para exemplificar o relacionamento entre as páginas?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Não ( ) Mapa do <i>site</i> ( ) Índice</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">São disponibilizados menus para facilitar a escolha de opções?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">São disponibilizados tutoriais ou orientações para auxiliar a navegação e o entendimento do conteúdo e do sistema? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">A barra de navegação indica onde o usuário está localizado?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="center" rowspan="8" style="background-color:rgb(255,235,205);"> Sistema de Busca</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">É disponibilizada opção de busca para os dados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Não ( ) Simples ( ) Avançada ( ) Índice ( ) Catálogo ( ) Metabuscador</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os resultados são apresentados a partir de que ordem?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Alfabética ( ) Cronológica ( ) Relevância ( ) Popularidade </td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Existe <i>feedback</i> quando a busca não retorna resultados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">É disponibilizada opção de filtragem dos resultados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os resultados da pesquisa indicam o número de correspondência ou o total de registros ou documentos?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Os resultados da pesquisa fornecem contexto ou descrição do que foi recuperado?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">É disponibilizada opção de <i>download</i> dos dados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Em qual formato os dados são disponibilizados?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Json ( ) CSV ( ) XML ( ) PDF ( ) HTML ( ) Outros </td>
+                </tr>
+              </tbody>
+            </table></div></div>
+<div class="modal-footer"><div class="ref-list"><ul class="refList footnote"><li id="TFN3">
+                <div>Fonte: Elaborado pelas autoras.</div>
+              </li></ul></div></div>
+</div></div></div>
+<div class="modal fade ModalTables" id="ModalTablet4" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">
+<span class="material-icons-outlined">table_chart</span><strong><strong>Quadro 4 -</strong></strong>    
+              Ficha de análise da variável Usabilidade.
+            <br>
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body"><div class="table table-hover"><table>
+              <colgroup>
+                <col span="3">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th align="center" colspan="3" style="background-color:rgb(150,214,242);">USABILIDADE </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td align="center" rowspan="6" style="background-color:rgb(255,235,205);"> Acessibilidade</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">A plataforma disponibiliza acesso em língua estrangeira? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Não ( ) Inglês ( ) Espanhol ( ) Outros</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">O conteúdo é acessível em libras?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Existe opção de alto contraste na plataforma?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">Majoritariamente, a cor da fonte e do fundo produzem contraste apropriado?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não </td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">O tamanho da fonte é modificável para pessoas com baixa visão?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não </td>
+                </tr>
+                <tr>
+                  <td align="left" style="background-color:rgb(211,211,211);">São disponibilizados textos alternativos para as imagens?</td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(211,211,211);">A plataforma apresenta erros estruturais como páginas sem saída ou links que não mudam de cor depois de visitados? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(211,211,211);">São apresentados erros de plataforma quando testado em diferentes navegadores? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(211,211,211);">A plataforma apresenta erros cosméticos como problemas no carregamento de imagens, problemas de legibilidade, erros de digitação e falhas de alinhamento? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(211,211,211);">As ações realizadas são reversíveis ou existe uma saída de emergência para o caso de o usuário ter realizado uma ação por engano? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+                <tr>
+                  <td align="left" colspan="2" style="background-color:rgb(211,211,211);">A plataforma utiliza linguagem natural e intuitiva em detrimento de termos técnicos? </td>
+                  <td align="left" style="background-color:rgb(211,211,211);">( ) Sim ( ) Não</td>
+                </tr>
+              </tbody>
+            </table></div></div>
+<div class="modal-footer"><div class="ref-list"><ul class="refList footnote"><li id="TFN4">
+                <div>Fonte: Elaborado pelas autoras.</div>
+              </li></ul></div></div>
+</div></div></div>
+<div class="modal fade ModalDefault" id="ModalArticles" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Como citar</h5>
+<button class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+</div>
+<div class="modal-body">
+<p id="citation"></p>
+<input id="citationCut" type="text" value=""><a class="btn btn-secondary btn-sm scielo__btn-with-icon--left copyLink" data-clipboard-target="#citationCut"><span class="material-icons-outlined">link</span>copiar</a>
+</div>
+</div></div></div>
+<script type="text/javascript">
+            function currentDate() {
+            var today = new Date();
+            var months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
+            today.setTime(today.getTime());
+            return today.getDate() + " " + months[today.getMonth()] + " " + today.getFullYear();
+            }
+            var citation = 'Regly, Tainá e Souza, Rosali Fernandez de. Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade. Em Questão [online]. 2023, v. 29 [Acessado CURRENTDATE], e-121110. Disponível em: &lt;https://doi.org/10.19132/1808-5245.29.121110&gt;. Epub 16 Jun 2023. ISSN 1808-5245. https://doi.org/10.19132/1808-5245.29.121110.'.replace('CURRENTDATE', currentDate());
+            document.getElementById('citation').innerHTML = citation;
+            document.getElementById('citationCut').value = citation.replace('&lt;', '<').replace('&gt;', ">");
+        </script>
+</div>
+
+        
+      
+
+      
+
+<div class="container scielo--floatBar">
+  <div class="row">
+    <div class="col">
+
+      <!-- Botão fixo para abrir o modal -->
+      <button
+        type="button"
+        class="btn btn-primary btn-float-menu"
+        data-bs-toggle="modal"
+        data-bs-target="#menuModal"
+        aria-controls="menuModal"
+        aria-label="Abrir menu de ferramentas do artigo">
+        <span class="material-icons-outlined mt-1" aria-hidden="true">more_horiz</span>
+      </button>
+
+
+      <!-- Modal estreito -->
+      <div class="modal fade" id="menuModal" tabindex="-1"
+           role="dialog"
+           aria-modal="true"
+           aria-labelledby="menuModalLabel">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 280px;margin: 0 auto;">
+          <div class="modal-content" role="document">
+
+            <h2 id="menuModalLabel" class="visually-hidden">Ferramentas do artigo</h2>
+
+            <div class="modal-body p-0">
+              <ul class="list-group list-group-flush">
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="PDFs"
+                     data-bs-toggle="modal"
+                     data-bs-target="#ModalDownloads"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">file_download</span>
+                    PDFs
+                  </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="Métricas"
+                     data-bs-toggle="modal"
+                     data-bs-target="#metric_modal_id"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">show_chart</span>
+                    Métricas
+                  </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="Figuras e tabelas"
+                     data-bs-toggle="modal"
+                     data-bs-target="#ModalTablesFigures"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">image</span>
+                    Figuras e tabelas
+                  </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="Versões e traduções"
+                     data-bs-toggle="modal"
+                     data-bs-target="#ModalVersionsTranslations"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">translate</span>
+                    Versões e traduções
+                  </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="Como citar este artigo"
+                     data-bs-toggle="modal"
+                     data-bs-target="#ModalHowcite"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">link</span>
+                    Como citar este artigo
+                  </a>
+                </li>
+
+                <li class="list-group-item p-0">
+                  <a href="#" class="px-3 py-2 text-decoration-none d-block"
+                     data-mobile-tooltip="Artigos relacionados"
+                     data-bs-toggle="modal"
+                     data-bs-target="#ModalRelatedArticles"
+                     data-bs-dismiss="modal">
+                    <span class="material-icons-outlined" aria-hidden="true">article</span>
+                    Artigos relacionados
+                  </a>
+                </li>
+
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+      <section class="journalContacts" id="contact">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-sm-8 text-center text-sm-start">
+        <div class="row">
+          <div class="col-md-1 col-sm-2">
+            <span class="material-icons-outlined">location_on</span>
+          </div>
+          <div class="col-md-10 col-sm-9">
+            <strong class="d-block">Universidade Federal do Rio Grande do Sul</strong>
+            
+              <span>Rua Ramiro Barcelos, 2705, sala 519 , CEP: 90040-285., Fone: +55 (51) 3308- 2141</span> - 
+            
+            
+            <span>Porto Alegre</span> -
+            
+            
+            <span>RS</span> -
+            
+            
+            <span>Brazil</span> <br/>
+            
+            
+            
+              <strong>E-mail:</strong> emquestao@ufrgs.br
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-4 text-center text-sm-start pt-4 pt-sm-0">
+        <a href="/journal/emquestao/feed/?ilang=pt_BR" data-toggle="tooltip" title="RSS do número mais recente do periódico" target="_blank"><span class="material-icons-outlined">rss_feed</span></a>
+        <span>
+          Acompanhe os números deste periódico no seu leitor de RSS
+        </span>
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+      
+
+
+
+    <div class="modal fade ModalDefault"
+     id="ModalDownloads"
+     tabindex="-1"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="ModalDownloadsLabel"
+     aria-hidden="true">
+
+  <div class="modal-dialog">
+    <div class="modal-content"> 
+
+      <div class="modal-header">
+        <h2 class="h4 modal-title" id="ModalDownloadsLabel">
+          Versão para download de PDF
+        </h2>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fechar">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row modal-center">
+
+          <div class="col-md-12">
+            <span class="sci-ico-filePDF mb-3" aria-hidden="true"></span>
+            <br/>
+            <h3 class="h6 fw-bold">PDF</h3>
+
+            <ul class="md-list">
+            
+              
+                <li>
+                  <a target="_blank"
+                     rel="noopener noreferrer"
+                     aria-label="Baixar PDF em Português (abre em nova janela)"
+                     href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?lang=pt&amp;format=pdf&amp;ilang=pt_BR">
+
+                    
+                      Português
+                    
+
+                  </a>
+                </li>
+              
+            
+            </ul>
+          </div>
+
+          
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div
+  class="modal fade ModalDefault"
+  id="ModalRelatedArticles"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ModalRelatedArticlesTitle"
+  aria-describedby="ModalRelatedArticlesDesc">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="h4 modal-title" id="ModalRelatedArticlesTitle">
+          Artigos relacionados
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fechar">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="ModalRelatedArticlesDesc" class="visually-hidden">
+          Lista de links para artigos relacionados. Os links abrem em nova aba.
+        </p>
+
+        <div class="modal-center">
+          <ul class="md-list inline mt-4">
+            
+              <li>
+                <a href="https://www.google.com/search?q=&#34;Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade&#34; &#34;Regly, Tainá&#34; &#34;Souza, Rosali Fernandez de&#34; &#34;2023&#34; &#34;Em Questão&#34;" target="_blank" rel="noopener noreferrer">
+                  Google
+                  <span class="visually-hidden">
+                    (abre em nova aba)
+                  </span>
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://scholar.google.com/scholar?q=&#34;Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade&#34; &#34;Regly, Tainá&#34; &#34;Souza, Rosali Fernandez de&#34; &#34;2023&#34; &#34;Em Questão&#34;" target="_blank" rel="noopener noreferrer">
+                  Google Scholar
+                  <span class="visually-hidden">
+                    (abre em nova aba)
+                  </span>
+                </a>
+              </li>
+            
+          </ul>
+
+          <div class="clearfix"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <div
+  class="modal fade ModalDefault"
+  id="ModalVersionsTranslations"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ModalVersionsTranslationsTitle"
+  aria-describedby="ModalVersionsTranslationsDesc">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="h4 modal-title" id="ModalVersionsTranslationsTitle">
+          Versões e tradução automática
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fechar">
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <p id="ModalVersionsTranslationsDesc" class="visually-hidden">
+          Escolha a versão original do texto ou utilize um serviço de tradução automática.
+        </p>
+
+        <div class="row modal-center">
+
+          <!-- Versão original -->
+          <div class="col-md-4 col-md-offset-1">
+            <h3 class="h6 fw-bold">
+              Versão original do texto
+            </h3>
+
+            
+              <ul class="md-list">
+                
+                  <li>
+                    <a href="/j/emquestao/a/HFd5GkJGmdwzhwVwV8jWYgL/?lang=pt">Português</a>
+                  </li>
+                
+              </ul>
+            
+          </div>
+
+          <div class="col-md-2 md-body-dashVertical" aria-hidden="true"></div>
+
+          <!-- Tradução automática -->
+          <div class="col-md-4">
+            <h3 class="h6 fw-bold">
+              Tradução automática
+            </h3>
+
+            <ul class="md-list">
+              <li>
+                <a href="#">
+                  Google Translator
+                  <span class="visually-hidden">
+                    (abre serviço externo de tradução)
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href="#">
+                  Microsoft Translator
+                  <span class="visually-hidden">
+                    (abre serviço externo de tradução)
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <style>
+  pre {
+    display: block;
+    padding: 9.5px;
+    margin: 0 0 10px;
+    font-size: 11px;
+    line-height: 1;
+    word-break: break-all;
+    word-wrap: break-word;
+    background-color: #f5f5f5;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-break: break-word; 
+}
+</style>
+<div
+  class="modal fade ModalDefault"
+  id="ModalHowcite"
+  tabindex="-1"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ModalHowciteTitle"
+  aria-describedby="ModalHowciteDesc">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h2 class="h4 modal-title" id="ModalHowciteTitle">
+          Como citar
+        </h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fechar">
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Descrição curta para leitores de tela -->
+        <p id="ModalHowciteDesc" class="visually-hidden">
+          Escolha um formato para exportar ou selecione um estilo de citação. O conteúdo abaixo pode ser atualizado após a seleção.
+        </p>
+
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-3" style="text-align: center;">
+              <a
+                href="/citation/export/HFd5GkJGmdwzhwVwV8jWYgL/?format=ris&amp;ilang=pt_BR"
+                class="btn hidden-sm">
+                <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+                <span class="visually-hidden">Baixar em</span> RIS
+              </a>
+            </div>
+
+            <div class="col-sm-3" style="text-align: center;">
+              <a
+                href="/citation/export/HFd5GkJGmdwzhwVwV8jWYgL/?format=bib&amp;ilang=pt_BR">
+                <span class="glyphicon glyphicon-download" aria-hidden="true"></span>
+                <span class="visually-hidden">Baixar em</span> BIBTEX
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <br>
+
+        <div id="initial_csl"></div>
+
+        <label id="select_label" for="select_csl">
+          Outros formatos de citação e exportação:
+        </label>
+
+        <select
+          id="select_csl"
+          class="js-data-example-ajax"
+          style="width: 100%">
+          <option value="" selected="selected">
+            Enter references manager format or citation style (e.g., "APA", "AMA", "MLA", "Vancouver")
+          </option>
+        </select>
+
+        <br>
+        <br>
+
+        <pre
+          id="citation_text"
+          style="display:none;"
+          tabindex="0"
+          aria-live="polite"
+          aria-atomic="true">
+        </pre>
+
+      </div>
+    </div>
+  </div>
+</div>
+  
+  </main>
+
+  <a id="btnTop"
+   class="btn btn-primary btn-float-gotop"
+   href="#top"
+   aria-label="Ir para o topo"
+   style="opacity: 1;">
+    <span class="material-icons-outlined mt-2" aria-hidden="true">
+        vertical_align_top
+    </span>
+    <span class="visually-hidden">Ir para o topo</span>
+</a>
+
+<script>
+    
+    // Mostrar o botão ao rolar
+    const btnTop = document.getElementById("btnTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        btnTop.style.display = "block";
+      } else {
+        btnTop.style.display = "none";
+      }
+    });
+
+    // Rolar suavemente até o topo ao clicar
+    btnTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+  
+
+<style>
+	.scielo__logo-partner{
+      max-height: 50px;
+      max-width: 170px;
+    }
+    .scielo__logo-partner--dark{
+      display:none;
+    }
+    .scielo__theme--dark .scielo__logo-partner--light{
+      display:none;
+    }
+	.scielo__theme--dark .scielo__logo-partner--dark{
+      display:inline-block;
+    }
+</style>
+
+<footer>
+	<section class="address-scielo pt-4 pb-4">
+		<div class="container">
+			<div class="row">
+				<div class="col col-12 col-sm-2 text-center"><a href="/?ilang=pt_BR" aria-label="Página inicial da coleção Brasil"><div class="scielo__logo-scielo--small" aria-hidden="true"></div></a></div>
+				<div class="col col-12 col-sm-8 text-center text-sm-start">
+					<p><small><strong>Brasil</strong></small></p>
+					<p><small>Rua Dr. Diogo de Faria, 1087 – 9º andar – Vila Clementino 04037-003 São Paulo/SP - Brasil<br/>
+						E-mail: scielo@scielo.org </small></p>
+						<div>
+							<!-- 
+								Fix me:
+								
+								Criar configuração para verificar se deve ou não ser exibido 
+								o ícone da rede social e url correta de cada rede.
+								
+							-->
+							<ul class="list-unstyled justify-content-center justify-content-sm-start d-flex mt-3 mb-0 scielo__social-network-links">
+								<li class="me-2">
+									<a href="https://bsky.app/profile/scielo.org" target="_blank" aria-label="BlueSky">
+										<i class="icon-bluesky"></i>
+									</a>
+								</li>
+								<li class="me-2">
+									<a href="https://openbiblio.social/@scielo" target="_blank" aria-label="Mastodon">
+										<i class="icon-mastodon"></i>
+									</a>
+								</li>
+								<li class="me-2">
+									<a href="https://www.linkedin.com/company/scielo---scientific-electronic-library-online/?originalSubdomain=br" target="_blank" aria-label="LinkedIn">
+										<i class="icon-linkedin"></i>
+									</a>
+								</li>
+								<li class="me-2">
+									<a href="https://www.facebook.com/SciELONetwork" target="_blank" aria-label="Facebook">
+										<i class="icon-facebook"></i>
+									</a>
+								</li>
+								<li>
+									<a href="https://www.youtube.com/c/SciELONetwork" target="_blank" aria-label="Youtube">
+										<i class="icon-youtube"></i>
+									</a>
+								</li>
+							</ul>
+						</div>
+				</div>
+				<div class="col col-12 col-sm-2 text-center">
+					
+					<div class="container-license">
+						<div class="row g-0 mx-0">
+							<div class="col-12 px-0">
+								<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" title="" rel="license"><img
+										src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="Creative Common - by 4.0">
+								</a>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="article-bg-white">
+		<div class="container">
+			<div class="row">
+				
+					<div class="col text-center mt-4 mb-4">
+						
+							
+								<a href="http://www.capes.gov.br/" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/CAPES.png" alt="CAPES" class="scielo__logo-partner">
+								</a>
+							
+						
+							
+								<a href="http://www.cnpq.br/" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/CNPq.png" alt="CNPq" class="scielo__logo-partner">
+								</a>
+							
+						
+							
+								<a href="http://www.fapesp.br/" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/FAPESP.png" alt="FAPESP" class="scielo__logo-partner">
+								</a>
+							
+						
+							
+								<a href="http://bvsalud.org/" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/BVS.png" alt="BVS" class="scielo__logo-partner">
+								</a>
+							
+						
+							
+								<a href="http://regional.bvsalud.org/bvs/bireme/homepage.htm" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/BIREME.png" alt="BIREME" class="scielo__logo-partner">
+								</a>
+							
+						
+							
+								<a href="https://www.fapunifesp.edu.br/" target="_blank" class="mx-4 my-2 d-inline-block">
+									<img src="https://www.scielo.br/media/images/FAP-UNIFESP.png" alt="FAP-UNIFESP" class="scielo__logo-partner">
+								</a>
+							
+						
+					</div>
+				
+			</div>
+			</div>
+		</div>
+	</section> 
+	<section class="article-bg-white">
+		<div class="container">
+			<div class="row">
+				<div class="col">
+					<p class="text-center"><a href="/about/?ilang=pt_BR"><img src="https://www.scielo.br/static/img/logo-open-access.svg" alt="Open Access" class="me-1 logo-open-access">Leia</a> a Declaração de Acesso Aberto</p>
+				</div>
+			</div>
+		</div> 
+	</section>	
+</footer>
+
+  
+  <div class="modal fade ModalDefault" id="metric_modal_id" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" style="width: 673px;">
+        <div class="modal-header">
+            <h2 class="h4 modal-title">
+                Métricas
+            </h2>
+            <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+        <div class="modal-body row" style="margin-left: 30px;">
+            
+
+                
+                    <div class="col-md-4">
+                        <div class="badge-link col-center">
+                            <a target="_blank"
+                                href="http://analytics.scielo.org/w/accesses?document=S1808-52452023000100302&amp;collection=scl">
+                                <div class="logo-statistc logo-statistc-scielo"></div>
+                                <div>SciELO Analytics</div>
+                            </a>
+                        </div>
+                    </div>
+                
+
+                
+                    
+                    <div class="col-md-4">
+                        <div class="badge-link col-center">
+                            <div class="logo-statistc logo-statistc-dimension">
+                                <div class="badge-logo">
+                                    <span class="__dimensions_badge_embed__" data-doi="10.19132/1808-5245.29.121110" data-legend="never"
+                                        data-style="small_circle">
+                                    </span>
+                                </div>
+                            </div>
+                            <a target="_blank" href="https://badge.dimensions.ai/details/doi/10.19132/1808-5245.29.121110">
+                                <div>Dimensions</div>
+                            </a>
+                        </div>
+                    </div>
+                    
+                
+
+                
+                    <div class="col-md-4">
+                        <div class="badge-link col-center">
+                            <div class="logo-statistc logo-statistc-altmetric">
+                                <div class="badge-logo">
+                                    <div class='altmetric-embed' data-badge-type='donut' data-doi="10.19132/1808-5245.29.121110" data-link-target='_blank'>
+                                    </div>
+                                </div>
+                            </div>
+                            <a target="_blank" href="https://www.altmetric.com/details.php?&doi=10.19132/1808-5245.29.121110">
+                                <div>Altmetric</div>
+                            </a>
+                        </div>
+                    </div>
+                
+
+                
+                <div class="col-md-4" style="margin-top: 50px;">
+                    <div class="badge-link col-center">
+                        <div id="scienceopen" data-doi="10.19132/1808-5245.29.121110"></div>
+                    </div>
+                </div>
+                
+
+                
+                <div class="col-md-4" style="margin-top: 18px;">
+                    <div class="badge-link col-center">
+                        <div class="scite-badge" data-doi="10.19132/1808-5245.29.121110" data-layout="vertical" data-tooltip-placement="right"
+                            data-show-zero="false" data-show-labels="false">
+                        </div>
+                        <a target="_blank" href="https://scite.ai/reports/10.19132/1808-5245.29.121110">
+                            <div>Scite_</div>
+                        </a>
+                    </div>
+                </div>
+                
+
+                
+                <div class="col-md-4" style="margin-top: 50px;">
+                    <div class="badge-link col-center">
+                        <div class="logo-statistc logo-statistc-plumx">
+                            <div class="badge-logo">
+                                <a href="https://plu.mx/scielo/a/?doi=10.19132/1808-5245.29.121110" data-popup="right" data-size="large"
+                                    class="plumx-plum-print-popup plum-liberty-theme" data-site="plum" data-hide-when-empty="true"
+                                    data-no-link="true" target="_blank">Aportes para análise de plataformas de dados abertos dotadas de recursos visuais: requisitos fundamentados nos campos da Visualização, Arquitetura da Informação e Usabilidade</a>
+                            </div>
+                        </div>
+                        <a target="_blank" href="https://plu.mx/scielo/a/?doi=10.19132/1808-5245.29.121110">
+                            <div>PlumX</div>
+                        </a>
+                    </div>
+                </div>
+                
+
+            
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- share modal -->
+    <div class="modal fade" id="share_modal_id" tabindex="-1" role="dialog" aria-hidden="true"></div>
+
+    <div class="modal fade in" id="share_modal_confirm_id" tabindex="-1" role="dialog" aria-hidden="false">
+      <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span><span class="visually-hidden">Close</span></button>
+                  <h2 class="h4 modal-title">Mensagem</h2>
+              </div>
+              <div class="modal-body">
+                  <div class="midGlyph">
+
+                      <br><br>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+    <!-- share modal -->
+
+    <!-- error modal -->
+    <div class="modal fade" id="error_modal_id" data-url="/error_mail/?ilang=pt_BR" tabindex="-1" role="dialog" aria-labelledby="errorModalTitle" aria-hidden="true"></div>
+
+    <div class="modal fade" id="error_modal_confirm_id" tabindex="-1" role="dialog" aria-labelledby="errorConfirmModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h2 class="h4 modal-title text-break" id="errorConfirmModalTitle">Mensagem</h2>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+              </div>
+              <div class="modal-body">
+                  <div class="midGlyph text-break">
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Error modal -->
+    <button type="button" class="floatingBtnError btn btn-secondary" id="#floatingBtnError">Reportar erro</button>
+
+    <script>
+      // Variáveis para tradução da barra de acessibilidade      
+      window.accessibilityTranslations = {
+        darkMode: "Modo escuro",
+        increaseText: "Aumentar texto",
+        decreaseText: "Diminuir texto",
+        originalText: "Texto original",
+        markerLine: "Marcador",
+        readingLine: "Linha guia",
+        reset: "Redefinir",
+        accessibilityMenu: "Menu de acessibilidade",
+        close: "Fechar",
+        skipLinkText: "Ir para o conteúdo principal"
+      };
+    </script>
+    
+    <!-- Scielo Bundle min -->
+    <script src="/static/js/scielo-bundle-min.js"></script>
+
+    <script>
+
+      $(document).ready(function() {
+
+        // Add rows article search
+        let addRowBtn = $('.addRowBtn');
+        let placeRow = $('.scielo__dinamic-row');
+        let newFormRow = '<div class="row"><div class="col-12"><hr></div><div class="col-2 col-lg-1 text-end"><button type="button" class="btn btn-danger scielo__btn-with-icon--only" aria-label="Remover campo de busca"><i class="material-icons-outlined" aria-hidden="true">clear</i></button></div><div class="col-10 col-lg-11"><div class="input-group"><div class="input-group-preppend"><select class="form-select" name="bool[]" aria-label="Operador lógico da busca"><option selected>AND</option><option>OR</option><option>AND NOT</option></select></div><textarea name="q[]" class="form-control" aria-label="Entre uma ou mais palavras" placeholder="Entre uma ou mais palavras"></textarea><div class="input-group-append"><select name="index[]" class="form-select" aria-label="Índice de busca"><option selected value="">Todos os índices</option><option value="year_cluster">Ano</option><option value="au">Autor</option><option value="sponsor">Financiador</option><option value="ta">Periódico</option><option value="ab">Resumo</option><option value="ti">Título</option></select></div></div></div></div>';
+
+        let btnRemoveRow = $('.btn-danger');
+
+        addRowBtn.on( "click", function() {
+            const newRow = $(newFormRow);
+            placeRow.append(newRow);
+            newRow.find('textarea[name="q[]"]').trigger('focus');
+        })
+
+        // Remove as linhas inseridas dinamicamente e as que já estavam lá.
+        placeRow.on( "click", ".btn-danger", function() {
+            addRowBtn.trigger('focus');
+            $(this).closest('.row').remove();
+        })
+
+      });
+    </script>
+
+    
+      <script src="https://static.scielo.org/js/cookiePolicy.min.js"></script>
+    
+
+    <script src="//www.google.com/recaptcha/api.js"></script>
+
+    
+<script type="text/javascript" src="/static/js/scielo-article-min.js"></script>
+
+
+<script type="text/javascript" src="//cdn.plu.mx/widget-popup.js"></script>
+
+
+
+<script type="text/javascript" src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+
+
+<script id="9cf9cf8f-3a99-fe86-4013-f630edbf80ac" src="https://www.scienceopen.com/script/badge2.js" async
+  defer></script>
+<script type="text/javascript" src="/static/js/scienceopen.js"></script>
+
+
+
+<script async type="application/javascript" src="//cdn.scite.ai/badge/scite-badge-latest.min.js"></script>
+
+
+
+<script sync src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_SVG" charset="utf-8"></script>
+
+<!-- <script>
+      var insertScript = function(url, callback, parentNode) {
+        var scriptNode = document.createElement("script");
+        scriptNode.src = url;
+        scriptNode.onload = callback;
+        parentNode.appendChild(scriptNode)
+      }
+      var headNode = document.getElementsByTagName("head")[0];
+      setTimeout(MathJax.Callback([insertScript, "//badge.dimensions.ai/badge.js", console.log, headNode]), 1500);
+    </script>
+    -->
+
+
+
+<script type="text/javascript" src="//badge.dimensions.ai/badge.js" charset="utf-8" async></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<!-- xxx Verifica se o artigo contém artigos relacionados -->
+
+
+<!-- Verifica se o artigo contém suplemento -->
+
+
+<script>
+
+  affiliations = {};
+
+  function add_scimago_image(selector, remove_br=true, add_br_after=true, find_div=false){
+    $(selector).each(
+
+    function () {
+
+      if (remove_br){
+        $(this).find("br").remove()
+      }
+      
+      internal_items = find_div ? $(this).find('div').not(".clearfix") : $(this).not(".clearfix")
+
+      internal_items.each(function () { 
+        self = $(this);
+
+        affiliation_name = $('span:first', self).text();
+        if (affiliation_name){
+            scimago_link = ' <a href="#" target="_blank" class="scimago_link" data-affiliation="' + affiliation_name + '" ><img src="/static/img/scimago.svg" alt=" SCImago image" height="12" data-toggle="tooltip" data-placement="top" title="Link to SCImago Institutions Rankings"></a>';
+            self.append(scimago_link);
+        }
+      });
+
+      if (add_br_after){
+        $(this).after("<br />")
+      }
+
+    });
+
+  }
+
+  add_scimago_image('#ModalScimago .info div')
+  add_scimago_image('.tutors', remove_br=false, add_br_after=false, find_div=true) 
+
+  $(".scimago_link").click(function(e){
+    e.preventDefault();
+
+    affiliation_name = $(this).data("affiliation");
+
+    if (affiliation_name){
+      if (affiliations[affiliation_name]) {
+        window.open(affiliations[affiliation_name], '_blank');
+      } else {
+        $.ajax({
+          type: "GET",
+          async: false,
+          url: "/scimago/query?ilang=pt_BR",
+          data: 'q=' + encodeURI(affiliation_name),
+          success: function (data) {
+            if (data) {
+              affiliations[affiliation_name] = 'https://www.scimagoir.com/' + data
+              window.open(affiliations[affiliation_name], '_blank');
+            }else{
+              toastr.options = {
+                positionClass: 'toast-top-center'
+              };
+              toastr.error('Link temporariamente indisponível');
+            }
+          }
+        });
+      }
+    }    
+  });
+
+
+  var howcite_initialized = false;
+
+  var citeCslBase = "/citation/HFd5GkJGmdwzhwVwV8jWYgL/?ilang=pt_BR";
+
+  $('#ModalHowcite').on('shown.bs.modal', function () {
+
+    if (!howcite_initialized) {
+      initial = {
+        "American Psychological Association": "apa", "Vancouver": "vancouver"
+      }
+
+      $.each(initial, function (key, value) {
+        $.ajax({
+          url: citeCslBase + (citeCslBase.indexOf('?') >= 0 ? '&' : '?') + 'style=' + value,
+          dataType: 'html',
+          delay: 250,
+          async: true
+        })
+          .done(function (html) {
+            $("<span><b>" + key + "</b></span>" + "<pre>" + html + "</pre>").insertBefore($("#select_label"));
+          })
+      });
+      howcite_initialized = true;
+    }
+
+    $(".js-data-example-ajax").select2({
+      ajax: {
+        url: "/citation/list?ilang=pt_BR",
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+          return {
+            q: params.term, // search term
+          };
+        },
+        processResults: function (data, params) {
+          return {
+            results: data.results
+          };
+        },
+        cache: true
+      },
+      escapeMarkup: function (markup) { return markup; },
+      minimumInputLength: 1,
+      dropdownParent: $('#ModalHowcite')
+    });
+
+    $(document).on('select2:open', () => {
+      document.querySelector('.select2-search__field').focus();
+    });
+
+    $(".js-data-example-ajax").on('select2:select', function (e) {
+      var data = e.params.data;
+
+      $.ajax({
+        url: citeCslBase + (citeCslBase.indexOf('?') >= 0 ? '&' : '?') + 'style=' + data.id,
+        dataType: 'html',
+        delay: 250
+      })
+        .done(function (html) {
+
+          if ($('#citation_text').css('display') == 'none') {
+            $('#citation_text').show()
+          }
+
+          $("#citation_text").html(html);
+
+        })
+        .fail(function () {
+          alert("Erro ao tentar obter esse estilo de citação");
+        })
+
+    });
+  });
+
+</script>
+
+
+
+
+    <script>
+
+      // Garante que o valor do campo share_url é a URL corrente.
+      $('#share_url').val(window.location.href);
+
+      //moment.locale('pt_BR');
+
+      //$("#date").text(moment().format("L HH:mm:ss ZZ"));
+
+    </script>
+
+    
+    
+
+
+   
+
+  </body>
+</html>
