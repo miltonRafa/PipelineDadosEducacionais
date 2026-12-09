@@ -35,36 +35,14 @@ Essas transformacoes pertencem as camadas posteriores.
 A camada Raw contem os arquivos obtidos das fontes oficiais e utilizados como
 insumos do pipeline.
 
-A preparacao da Raw e automatizada por `python scripts/baixar_raw.py`, antes
-da Bronze. O script obtem os arquivos nas fontes oficiais, extrai somente os
-insumos inventariados, aplica os nomes locais e valida SHA-256. Pacotes e
-candidatos temporarios sao removidos dentro da propria Raw. O procedimento e
-documentado em `docs/automacao_raw.md`; a verificacao final e feita com
-`python scripts/gerar_manifesto_raw.py --check`.
-
-Antes da Bronze, um novo download com hash diferente pode substituir a fonte
-somente apos comparacao integral do conteudo protegido com a copia anterior
-validada. A atualizacao registra backup, evidencia e novo hash no manifesto.
-No IDEB, o historico protegido vai ate 2023; novas colunas anuais nao ampliam
-o recorte analitico. Os demais insumos preservam o conteudo das abas usadas e
-os arquivos de apoio completos. Falhas ou diferencas mantem a versao anterior.
-Durante a execucao da Bronze/Silver/Gold, a Raw continua imutavel.
-
-Os nomes locais sao aplicados automaticamente pelo script de aquisicao,
-conforme o manifesto, incluindo o ano quando necessario para identificar a
-edicao. Essa padronizacao nao altera o conteudo, a estrutura ou os valores.
-
-Uma vez incorporado a pasta `data/raw`, o arquivo e considerado imutavel
-durante as transformacoes. A atualizacao controlada pelo script de aquisicao
-ocorre antes delas, com comparacao, backup e sincronizacao do manifesto.
+A [automação da Raw](automacao_raw.md#procedimento-de-reprodução) documenta a
+aquisição, a verificação dos hashes e a atualização dos insumos antes da Bronze.
+O [inventário das fontes](fontes_dados.md) descreve os arquivos e a nomenclatura local.
 
 O pipeline pode ler os arquivos da camada Raw, mas nao deve sobrescreve-los,
 renomea-los, exclui-los ou modificar seu conteudo. As transformacoes realizadas
 pelo pipeline devem gerar novos artefatos nas camadas subsequentes, comecando
 pela Bronze.
-
-A convencao de nomenclatura e o inventario canonico dos arquivos utilizados
-estao documentados em `docs/fontes_dados.md`.
 
 ### Bronze
 

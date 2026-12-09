@@ -7,8 +7,10 @@ em `docs/fontes_dados.csv`. O destino padrão é `data/raw`.
 
 ## Procedimento de reprodução
 
+Prepare o [ambiente Python](reproducibilidade_ambiente.md#referência-atual)
+antes de executar os comandos:
+
 ```powershell
-python -m pip install -r requirements.lock
 python scripts/baixar_raw.py --estrito
 python scripts/gerar_manifesto_raw.py --check
 python src/pipeline.py full
@@ -31,8 +33,8 @@ Para ler pacotes RAR, o script procura `bsdtar` antes de `tar` e verifica se
 a versão informa `bsdtar` ou libarchive antes de listar o pacote. Isso também
 permite o `tar.exe` do Windows quando ele usa libarchive. GNU tar sem esse
 suporte é rejeitado; instale `bsdtar`/libarchive e disponibilize-o no PATH.
-Use CPython 3.12.10 e instale as dependencias fixadas por
-`requirements.lock`; a integracao continua testa Windows e Linux nessa versao.
+
+O [inventário dos insumos](fontes_dados.md) reúne as fontes, os arquivos e os hashes.
 
 ## Opções
 

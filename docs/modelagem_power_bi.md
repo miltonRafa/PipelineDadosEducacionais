@@ -695,10 +695,9 @@ disponíveis no intervalo selecionado. Seu formato personalizado
 `0.0" p.p."` identifica pontos percentuais, não uma variação percentual
 relativa.
 
-Esses formatos correspondem à exportação direta mais recente das medidas do
-PBIX em [`medidas_pbix_atual.csv`](../powerbi/medidas_pbix_atual.csv). As
-expressões dessa exportação foram conferidas com
-[`medidas_power_bi.dax`](../powerbi/medidas_power_bi.dax).
+Esses formatos foram observados na exportação direta das medidas do PBIX. A
+[evidência do fechamento](evidencias_pos_banca/fechamento_power_bi.json) registra
+a conferência das expressões contra [`medidas_power_bi.dax`](../powerbi/medidas_power_bi.dax).
 
 As medidas abaixo são razões entre 0 e 1 e devem ser formatadas no Power BI como
 percentual padrão:
@@ -758,8 +757,9 @@ Desempenho por UF e os diagramas de dispersão usam um ano específico. Na
 página de Aprendizagem e Fluxo, o seletor de ano afeta os diagramas, enquanto
 os gráficos superiores mantêm a série histórica. Variação e TDI usam
 intervalos. Na TDI, a segmentação de etapa afeta os cartões e os gráficos
-históricos e por UF. O gráfico comparativo de médias por etapa conserva as
-duas etapas e responde aos demais filtros pertinentes.
+históricos e por UF. A interação com o gráfico comparativo de médias por etapa
+está configurada como `NoFilter`. O gráfico conserva as duas etapas e responde
+aos demais filtros pertinentes.
 
 O pacote DataModel do PBIX final é idêntico ao da revisão anterior. A inspeção
 da apresentação salva, as novas consultas do modelo e os recálculos sobre a

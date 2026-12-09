@@ -241,6 +241,8 @@ completo.
 - [Fontes LaTeX do TCC](tcc/README.md)
 - [Apresentação e roteiro da defesa](tcc/apresentacao/README.md)
 - [Referências acadêmicas](referencias/README.md)
+- [Relatório técnico pós-banca e matriz de correções](docs/RELATORIO_TECNICO_CORRECOES_POS_BANCA.md)
+- [Auditoria bibliográfica e registros de acesso](referencias/pos_banca/auditoria_bibliografica.md)
 - [Notas históricas das versões](docs/release_v1.2.0.md)
 
 ## Licença e citação

@@ -500,52 +500,10 @@ A unicidade e rastreabilidade fisica continuam disponiveis na Silver por `LINHA_
 
 ## 7. Relacionamentos previstos no Power BI
 
-### `DIM_UF`
-
-```text
-DIM_UF[UF] 1 ─── * FATO_RENDIMENTO[UF]
-DIM_UF[UF] 1 ─── * FATO_TDI[UF]
-DIM_UF[UF] 1 ─── * FATO_IDEB[UF]
-DIM_UF[UF] 1 ─── * FATO_SAEB[UF]
-DIM_UF[UF] 1 ─── * FATO_PND[UF_PROVA]
-```
-
-### `DIM_TEMPO`
-
-```text
-DIM_TEMPO[ANO] 1 ─── * FATO_RENDIMENTO[ANO]
-DIM_TEMPO[ANO] 1 ─── * FATO_TDI[ANO]
-DIM_TEMPO[ANO] 1 ─── * FATO_IDEB[ANO]
-DIM_TEMPO[ANO] 1 ─── * FATO_SAEB[ANO]
-DIM_TEMPO[ANO] 1 ─── * FATO_PND[ANO]
-```
-
-### `DIM_ETAPA`
-
-```text
-DIM_ETAPA[ETAPA] 1 ─── * FATO_RENDIMENTO[ETAPA]
-DIM_ETAPA[ETAPA] 1 ─── * FATO_TDI[ETAPA]
-DIM_ETAPA[ETAPA] 1 ─── * FATO_IDEB[ETAPA]
-DIM_ETAPA[ETAPA] 1 ─── * FATO_SAEB[ETAPA]
-```
-
-### PND
-
-```text
-DIM_AREA_PND[CO_GRUPO] 1 ─── * FATO_PND[CO_GRUPO]
-
-DIM_MUNICIPIO[CO_MUNICIPIO] 1 ─── * FATO_PND[CO_MUNICIPIO_PROVA]
-```
-
-### Direcao de filtro
-
-A direcao padrao sera:
-
-`dimensao → fato`
-
-Nao serao criados filtros bidirecionais por padrao.
-
-Qualquer excecao futura devera ser justificada pelo caso analitico especifico.
+Cardinalidades, colunas e direção de filtro são descritas no
+[guia de modelagem do Power BI](modelagem_power_bi.md#3-relacionamentos-do-modelo).
+Os controles sobre as chaves da Gold constam na seção de
+[validações da Gold](#10-validacoes-da-gold).
 
 ---
 
@@ -1280,37 +1238,10 @@ Essa regra evita dimensoes com categorias artificiais, registros sem uso ou anos
 
 ### Relacoes previstas no Power BI
 
-A validacao global confirma os dados necessarios para as seguintes relacoes `1:*`:
-
-```text
-DIM_UF[UF]
-    → FATO_RENDIMENTO[UF]
-    → FATO_TDI[UF]
-    → FATO_IDEB[UF]
-    → FATO_SAEB[UF]
-    → FATO_PND[UF_PROVA]
-
-DIM_TEMPO[ANO]
-    → todas as fatos
-
-DIM_ETAPA[ETAPA]
-    → FATO_RENDIMENTO[ETAPA]
-    → FATO_TDI[ETAPA]
-    → FATO_IDEB[ETAPA]
-    → FATO_SAEB[ETAPA]
-
-DIM_AREA_PND[CO_GRUPO]
-    → FATO_PND[CO_GRUPO]
-
-DIM_MUNICIPIO[CO_MUNICIPIO]
-    → FATO_PND[CO_MUNICIPIO_PROVA]
-```
-
-A direcao de filtro recomendada permanece:
-
-`dimensao → fato`
-
-Nao sera criada relacao direta `DIM_MUNICIPIO → DIM_UF`, pois a FATO_PND ja possui relacionamento direto com ambas e a relacao adicional criaria um segundo caminho geografico de filtragem.
+A validação global confirma que as chaves Gold sustentam as
+[relações entre dimensões e fatos do modelo](modelagem_power_bi.md#3-relacionamentos-do-modelo).
+A [decisão sobre UF e município](modelagem_power_bi.md#4-decisão-sobre-dim_uf-e-dim_municipio)
+documenta os caminhos de filtragem no PBIX.
 
 ### Regra de fechamento
 

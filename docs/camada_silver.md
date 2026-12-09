@@ -35,15 +35,9 @@ Mudancas estruturais entre anos deverao ser configuradas explicitamente.
 
 ## 3. Relacao entre Bronze e Silver
 
-A Bronze preserva:
-
-- estrutura de origem;
-- linhas fisicas necessarias a rastreabilidade;
-- cabecalhos originais;
-- categorias textuais;
-- granularidade publicada;
-- metadados tecnicos;
-- SHA-256 do arquivo RAW.
+A Silver parte da representação rastreável publicada pela
+[Bronze](camada_bronze.md#bronze), com os
+[metadados de origem](camada_bronze.md#4-metadados-de-rastreabilidade).
 
 A Silver podera:
 
