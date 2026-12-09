@@ -94,10 +94,8 @@ registros (64,97%). Essa classificação não representa aprovação em concurso
 Esses controles apoiam a análise e a rastreabilidade, mas não substituem a
 avaliação metodológica nem eliminam toda possibilidade de erro.
 
-O modelo contém **16 relacionamentos** e **27 medidas DAX**. O painel tem sete
-páginas. As 27 expressões extraídas diretamente do PBIX foram comparadas com
-[`powerbi/medidas_power_bi.dax`](powerbi/medidas_power_bi.dax). O PBIX é o único
-artefato oficial do painel; o projeto PBIP foi removido.
+O painel tem sete páginas. O PBIX é o artefato oficial do painel. A revisão
+pós-banca documenta **30 medidas DAX** no [arquivo DAX](powerbi/medidas_power_bi.dax).
 
 ## Painel Power BI
 

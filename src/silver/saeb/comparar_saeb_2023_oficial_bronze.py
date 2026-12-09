@@ -246,14 +246,14 @@ def carregar_oficial():
     ).reset_index(drop=True)
 
 
-def carregar_bronze():
-    if not BRONZE_2023.exists():
+def carregar_bronze(caminho=BRONZE_2023):
+    if not caminho.exists():
         raise FileNotFoundError(
-            f"Bronze 2023 não encontrada: {BRONZE_2023}"
+            f"Bronze 2023 não encontrada: {caminho}"
         )
 
     df = pd.read_parquet(
-        BRONZE_2023
+        caminho
     )
 
     obrigatorias = {

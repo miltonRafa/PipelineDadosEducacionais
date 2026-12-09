@@ -293,11 +293,8 @@ apresentar o tipo correto.
 
 ## 6. Medidas DAX implementadas
 
-A fonte de verdade das medidas é
+O PBIX é o artefato oficial. A transcrição das 30 medidas para revisão está em
 [powerbi/medidas_power_bi.dax](../powerbi/medidas_power_bi.dax).
-
-O modelo possui 27 medidas. Os nomes, referências entre medidas e fórmulas
-abaixo reproduzem a implementação atual.
 
 ### 6.1 Rendimento Escolar
 
@@ -345,26 +342,16 @@ AVERAGE(FATO_IDEB[IDEB])
 
 ### 6.4 SAEB
 
-```DAX
-Proficiência Média SAEB =
-AVERAGE(FATO_SAEB[PROFICIENCIA])
-```
+- `Proficiência LP — Anos Finais`
+- `Proficiência LP — Anos Iniciais`
+- `Proficiência Média SAEB`
+- `Proficiência MT — Anos Finais`
+- `Proficiência MT — Anos Iniciais`
+- `Proficiência SAEB Comparável`
 
-```DAX
-Proficiência Média LP =
-CALCULATE(
-    AVERAGE(FATO_SAEB[PROFICIENCIA]),
-    FATO_SAEB[DISCIPLINA] = "LP"
-)
-```
-
-```DAX
-Proficiência Média MT =
-CALCULATE(
-    AVERAGE(FATO_SAEB[PROFICIENCIA]),
-    FATO_SAEB[DISCIPLINA] = "MT"
-)
-```
+As quatro medidas por disciplina e etapa preservam a seleção de etapa com
+KEEPFILTERS. A medida comparável requer uma única etapa e uma única disciplina.
+A média geral é usada pela medida de apoio Ano de Avaliação Disponível.
 
 ### 6.5 PND 2025
 
@@ -389,9 +376,7 @@ versionado na main é a referência definitiva e o único artefato oficial do
 painel, incluindo as alterações manuais feitas no Power BI Desktop. Abra
 diretamente [o PBIX oficial](../powerbi/pbix/analise_indicadores_PND_oficial.pbix)
 no Desktop. O arquivo [medidas_power_bi.dax](../powerbi/medidas_power_bi.dax)
-registra as expressões revisadas das medidas. As 27 expressões foram
-comparadas com a exportação direta do PBIX e são equivalentes. A auditoria
-reproduziu os cálculos do DAX sobre os dados importados.
+registra as expressões revisadas das medidas. A auditoria de novembro comparou 27 expressões na versão então examinada.
 
 ```DAX
 Registros analisados — PND =
@@ -471,7 +456,7 @@ Os percentuais mostram a composição do recorte de ano, UF, município e área.
 Cada numerador seleciona o próprio nível e o denominador inclui todos os níveis
 ao remover exclusivamente o filtro de `FATO_PND[PADRAO_DESEMPENHO]`.
 O cartão de registros mantém os filtros ativos na sua contagem. A exportação
-direta do PBIX confirmou a equivalência das 27 expressões DAX e os formatos de
+direta da auditoria anterior confirmou a equivalência das 27 expressões DAX e os formatos de
 exibição das medidas. O PBIX versionado na main permanece a referência
 definitiva do painel.
 
@@ -577,7 +562,12 @@ Variação SAEB Matemática =
 VAR AnosComDados =
     FILTER(
         ALLSELECTED(DIM_TEMPO[ANO]),
-        NOT ISBLANK(CALCULATE([Proficiência Média MT]))
+        NOT ISBLANK(
+            CALCULATE(
+                [Proficiência SAEB Comparável],
+                FATO_SAEB[DISCIPLINA] = "MT"
+            )
+        )
     )
 VAR PrimeiroAno =
     MINX(AnosComDados, DIM_TEMPO[ANO])
@@ -585,19 +575,22 @@ VAR UltimoAno =
     MAXX(AnosComDados, DIM_TEMPO[ANO])
 VAR ValorInicial =
     CALCULATE(
-        [Proficiência Média MT],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "MT",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = PrimeiroAno
     )
 VAR ValorFinal =
     CALCULATE(
-        [Proficiência Média MT],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "MT",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = UltimoAno
     )
 RETURN
     IF(
-        ISBLANK(PrimeiroAno)
+        NOT HASONEVALUE(DIM_ETAPA[ETAPA])
+            || ISBLANK(PrimeiroAno)
             || ISBLANK(UltimoAno)
             || PrimeiroAno = UltimoAno,
         BLANK(),
@@ -610,7 +603,12 @@ Variação SAEB Português =
 VAR AnosComDados =
     FILTER(
         ALLSELECTED(DIM_TEMPO[ANO]),
-        NOT ISBLANK(CALCULATE([Proficiência Média LP]))
+        NOT ISBLANK(
+            CALCULATE(
+                [Proficiência SAEB Comparável],
+                FATO_SAEB[DISCIPLINA] = "LP"
+            )
+        )
     )
 VAR PrimeiroAno =
     MINX(AnosComDados, DIM_TEMPO[ANO])
@@ -618,19 +616,22 @@ VAR UltimoAno =
     MAXX(AnosComDados, DIM_TEMPO[ANO])
 VAR ValorInicial =
     CALCULATE(
-        [Proficiência Média LP],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "LP",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = PrimeiroAno
     )
 VAR ValorFinal =
     CALCULATE(
-        [Proficiência Média LP],
+        [Proficiência SAEB Comparável],
+        FATO_SAEB[DISCIPLINA] = "LP",
         REMOVEFILTERS(DIM_TEMPO[ANO]),
         DIM_TEMPO[ANO] = UltimoAno
     )
 RETURN
     IF(
-        ISBLANK(PrimeiroAno)
+        NOT HASONEVALUE(DIM_ETAPA[ETAPA])
+            || ISBLANK(PrimeiroAno)
             || ISBLANK(UltimoAno)
             || PrimeiroAno = UltimoAno,
         BLANK(),

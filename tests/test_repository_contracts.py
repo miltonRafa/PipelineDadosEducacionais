@@ -118,7 +118,7 @@ class ManifestContractsTest(unittest.TestCase):
 
 class PowerBiDocumentationContractsTest(unittest.TestCase):
     def test_dax_measure_count(self) -> None:
-        self.assertEqual(len(measure_names()), 27)
+        self.assertEqual(len(measure_names()), 30)
 
     def test_dax_measures_are_documented_exactly(self) -> None:
         documentation = (ROOT / "docs" / "modelagem_power_bi.md").read_text(
