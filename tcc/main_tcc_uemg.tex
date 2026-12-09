@@ -48,7 +48,22 @@
 
 % NBR 10520:2023: usa a grafia dos nomes da citação narrativa na forma parentética.
 \let\abntrefinfooriginal\abntrefinfo
-\renewcommand{\abntrefinfo}[3]{\abntrefinfooriginal{#1}{#1}{#3}}
+\ExplSyntaxOn
+\RenewDocumentCommand{\abntrefinfo}{mmm}
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_replace_all:Nnn \l_tmpa_tl {et~al.} {\textit{et~al.}}
+    \tl_set_eq:NN \l_tmpb_tl \l_tmpa_tl
+    \tl_replace_all:Nnn \l_tmpb_tl {~e~} {;~}
+    \tl_replace_all:Nnn \l_tmpb_tl {,~} {;~}
+    \exp_args:NVV \abntrefinfooriginal \l_tmpa_tl \l_tmpb_tl {#3}
+  }
+\ExplSyntaxOff
+
+% Reserva espaço para os números de três algarismos nas listas e no sumário.
+\setpnumwidth{2.1em}
+\setrmarg{3em}
+\citeoption{abnt-etal-list=99}
 
 % ---
 

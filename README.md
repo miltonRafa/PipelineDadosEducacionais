@@ -107,12 +107,12 @@ pasta `data/gold` local, conforme o
 [guia de configuração do PBIX](docs/modelagem_power_bi.md).
 
 <p>
-  <img src="prints/Panorama%20da%20Educação%20Básica%20Brasileira.png" width="48%" alt="Panorama da Educação Básica Brasileira">
-  <img src="prints/Aprendizagem%20x%20Fluxo%20Escolar.png" width="48%" alt="Aprendizagem x Fluxo Escolar">
+  <img src="tcc/figs/dashboard-panorama.png" width="48%" alt="Panorama da Educação Básica Brasileira">
+  <img src="tcc/figs/dashboard-aprendizagem-fluxo.png" width="48%" alt="Aprendizagem x Fluxo Escolar">
 </p>
 <p>
-  <img src="prints/PND%202025.png" width="48%" alt="PND 2025 — níveis por nota geral">
-  <img src="prints/Metodologia%20e%20Dados.png" width="48%" alt="Metodologia e Dados">
+  <img src="tcc/figs/dashboard-pnd-medias.png" width="48%" alt="PND 2025 — níveis por nota geral">
+  <img src="tcc/figs/dashboard-metodologia.png" width="48%" alt="Metodologia e Dados">
 </p>
 
 As capturas documentam páginas e recortes específicos; não certificam todas as

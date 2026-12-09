@@ -204,9 +204,9 @@ Os relacionamentos são de um para muitos (1:*). Uma linha da dimensão pode cor
 \begin{landscape}
 \begin{figure}[H]
    \centering
-   \includegraphics[width=0.95\linewidth]{figs/modelo-dimensional.png}
    \caption{Modelo dimensional atual consumido pelo Power BI.}
    \label{fig:modelo-dimensional}
+   \includegraphics[width=0.95\linewidth]{figs/modelo-dimensional.png}
    \legend{Fonte: Elaborado pelo autor a partir do modelo Power BI do projeto (2026).}
 \end{figure}
 \end{landscape}
@@ -245,14 +245,18 @@ Como exemplos, \texttt{TDI Média} utiliza \texttt{AVERAGE(FATO\_TDI[TDI])}, e a
 
 O Power BI usa apenas os arquivos Parquet da Gold. O Power Query conecta o painel aos arquivos. Os relacionamentos e as medidas DAX definem como os dados são consultados, e as visualizações apresentam os resultados.
 
-O painel tem sete páginas. A primeira dá uma visão geral dos indicadores. As seguintes apresentam a comparação por Unidade Federativa, a relação entre aprendizagem e fluxo escolar, as variações no período selecionado, a distorção idade-série e os resultados da PND 2025. A última documenta a metodologia e a arquitetura. O Capítulo~\ref{cap:resultados} discute os valores, as posições nos rankings e as associações descritivas observadas.
+O painel tem sete páginas. A primeira dá uma visão geral dos indicadores. As seguintes apresentam a comparação por Unidade Federativa, a relação entre aprendizagem e fluxo escolar, as variações no período selecionado, a distorção idade-série e os resultados da PND 2025. A última documenta a metodologia e a arquitetura. O Capítulo~\ref{cap:resultados} discute os valores por UF, as variações e as associações descritivas observadas.
+
+O panorama admite seleção múltipla de etapas. As páginas de desempenho por UF, aprendizagem e fluxo, variação e TDI selecionam uma etapa por vez. A dispersão do SAEB exige também uma disciplina, selecionada individualmente. As UFs e as áreas da PND admitem seleção múltipla. As páginas de comparação usam um ano específico, e as de variação usam um intervalo. Na TDI, o gráfico comparativo por etapa é independente da segmentação de etapa e conserva os demais filtros pertinentes.
+
+A Figura~\ref{fig:dashboard-metodologia} registra a cobertura das 27 UFs, o fluxo Raw, Bronze, Silver e Gold até o Power BI, e o modelo com cinco tabelas fato e cinco dimensões. A página explicita a média aritmética não ponderada dos indicadores agregados, a separação do SAEB por etapa e disciplina e o denominador analítico dos percentuais da PND.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-metodologia.png}
   \caption{Página de metodologia e arquitetura do projeto no Power BI.}
   \label{fig:dashboard-metodologia}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-metodologia.png}
   \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
@@ -287,7 +291,7 @@ A harmonização em nível de UF, rede pública e etapa restringe a análise a e
 
 A transição do Ensino Fundamental de oito para nove anos alterou a organização das séries e dos anos escolares. A correspondência entre 4ª série e 5º ano e entre 8ª série e 9º ano permite organizar as observações nas duas etapas analíticas, mantendo as particularidades históricas de cada edição, conforme o Apêndice~\ref{ap:layouts}. As taxas de aprovação de 2020 e 2021 devem ser lidas à luz das condições excepcionais da pandemia, incluindo ajustes de calendário, currículo e critérios de avaliação registrados pelo INEP.\footnote{INEP, Censo Escolar 2022, apresentação de resultados, seção sobre a trajetória dos estudantes na educação básica. \url{https://download.inep.gov.br/censo_escolar/resultados/2022/apresentacao_coletiva.pdf}} O painel descreve as variações observadas, sem estimar os efeitos dessas condições.
 
-Os cartões calculam a média aritmética das observações disponíveis. Ao reunir taxas estaduais, a média simples dá o mesmo peso a cada observação, enquanto o indicador nacional usa os denominadores da população de referência. A medida de proficiência do SAEB também dá o mesmo peso a cada valor quando reúne disciplinas e etapas, sem ponderar pelo número de participantes. Sua leitura é descritiva.
+Os cartões calculam a média aritmética das observações disponíveis. Ao reunir taxas estaduais, a média simples dá o mesmo peso a cada observação, enquanto o indicador nacional usa os denominadores da população de referência. Os visuais do SAEB mantêm etapa e disciplina separadas. As médias de proficiência no painel atribuem o mesmo peso a cada observação disponível nesse recorte. A medida geral de proficiência serve de apoio ao filtro de ano.
 
 A PND corresponde apenas a 2025 e não constitui série temporal. As variáveis territoriais representam o local de aplicação da prova, não residência. A classificação dos níveis de Desempenho Docente utiliza a nota geral publicada \texttt{NT\_GER}, segundo os critérios oficiais aplicados à população analítica selecionada pelo projeto; ela não equivale a aprovação ou reprovação.
 

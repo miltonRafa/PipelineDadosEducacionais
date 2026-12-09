@@ -1623,5 +1623,45 @@
     "100": true,
     "100.3": true,
     "100.4": false
-  }
+  },
+  "TDI_distribuicao_medias_27_UFs_2007_2023": {
+    "ANOS_FINAIS": {
+      "mediana_das_medias_uf": 31.476470588235294,
+      "min": 12.36470588235294,
+      "max": 47.43529411764706,
+      "amplitude": 35.070588235294125
+    },
+    "ANOS_INICIAIS": {
+      "mediana_das_medias_uf": 18.711764705882356,
+      "min": 4.882352941176471,
+      "max": 28.01764705882353,
+      "amplitude": 23.13529411764706
+    }
+  },
+  "colunas_dos_visuais_localizadas_no_modelo": [
+    [
+      "DIM_AREA_PND",
+      "AREA_PROVA"
+    ],
+    [
+      "DIM_ETAPA",
+      "ETAPA"
+    ],
+    [
+      "DIM_MUNICIPIO",
+      "UF"
+    ],
+    [
+      "DIM_TEMPO",
+      "ANO"
+    ],
+    [
+      "DIM_UF",
+      "UF"
+    ],
+    [
+      "FATO_SAEB",
+      "DISCIPLINA"
+    ]
+  ]
 }

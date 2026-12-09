@@ -49,43 +49,43 @@ O PBIX é o artefato oficial do painel e contém sete páginas. O arquivo DAX da
 
 \section{Panorama geral dos indicadores educacionais}
 
-O panorama apresenta médias aritméticas das observações incluídas pelos filtros. Na Gold, com as 27 UFs e todas as edições da série, a proficiência média de Língua Portuguesa foi de 190,2 pontos nos Anos Iniciais e 240,6 nos Anos Finais. Em Matemática, as médias foram de 203,5 e 243,0 pontos, respectivamente. IDEB, taxas de rendimento e TDI também são apresentados como médias do recorte.
+Na Figura~\ref{fig:dashboard-panorama}, a seleção abrange as duas etapas, as 27 UFs e todas as edições históricas disponíveis. A proficiência média em Língua Portuguesa é de 190,2 pontos nos Anos Iniciais e 240,6 nos Anos Finais. Em Matemática, as médias são de 203,5 e 243,0 pontos, respectivamente. O IDEB médio é 4,5. As médias de aprovação, reprovação, abandono e TDI são 87,5\%, 9,5\%, 3,0\% e 24,9\%, respectivamente.
 
-As médias do painel atribuem o mesmo peso a cada observação. Assim, a síntese de várias UFs representa os agregados estaduais que entraram no recorte. A interpretação temporal deve considerar a periodicidade de cada série e as mudanças de cobertura documentadas na metodologia.
+IDEB, rendimento e TDI são médias aritméticas não ponderadas das observações selecionadas. Esses cartões descrevem o recorte e os quatro resultados do SAEB mantêm separadas as disciplinas e as etapas. A comparação temporal depende da periodicidade e das mudanças de cobertura documentadas na metodologia.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Panorama dos indicadores da Educação Básica.}
   \label{fig:dashboard-panorama}
-  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-panorama.png}
+  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
 
 \section{Desempenho educacional por Unidade Federativa}
 
-A segunda página permite examinar IDEB, SAEB e TDI por UF em um ano selecionado. Para o SAEB, as barras por disciplina mostram Anos Iniciais e Anos Finais separadamente. Os gráficos de barras clusterizadas do SAEB estão ordenados em ordem decrescente pela medida de Anos Finais de cada disciplina, conforme a definição dos visuais.
+A Figura~\ref{fig:dashboard-uf} mostra os Anos Iniciais em 2007, com todas as UFs selecionadas. Distrito Federal, Paraná e São Paulo exibem IDEB de 4,8, Santa Catarina de 4,7 e Minas Gerais de 4,6. Entre as barras de TDI visíveis, Pará registra 46,0\%, Piauí 42,1\% e Bahia 41,5\%.
 
-A comparação entre UFs é feita por etapa e disciplina. A posição em um gráfico depende do indicador, do período e da série usada na ordenação. Os valores médios das duas etapas do IDEB descrevem as observações selecionadas, sem equivaler a um índice oficial único da UF.
+Nos gráficos do SAEB, as UFs aparecem por ordem alfabética da sigla, com uma visualização para cada disciplina. A etapa selecionada determina a série com valores. A área visível das barras ilustra parte da distribuição entre UFs.
 
-A página utiliza rankings separados para evitar transformar indicadores de escalas e significados distintos em uma medida única. Diferenças territoriais de desempenho também podem coexistir com condições sociais e educacionais distintas. Em um recorte específico do SAEB 2023 para o 5º ano de escolas públicas do Rio Grande do Norte, \citeonline{de2026desigualdades} identificaram diferenças significativas de proficiência entre escolas urbanas e rurais e ressaltaram sua coexistência com características territoriais e socioeconômicas. Embora se trate de outro recorte analítico, o estudo reforça a necessidade de contextualizar a leitura dos rankings.
+Diferenças territoriais de desempenho também podem coexistir com condições sociais e educacionais distintas. Em um recorte específico do SAEB 2023 para o 5º ano de escolas públicas do Rio Grande do Norte, \citeonline{de2026desigualdades} identificaram diferenças significativas de proficiência entre escolas urbanas e rurais e ressaltaram sua coexistência com características territoriais e socioeconômicas. Embora se trate de outro recorte analítico, o estudo reforça a necessidade de contextualizar as diferenças entre as UFs.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Desempenho educacional por Unidade Federativa no recorte exibido no dashboard.}
   \label{fig:dashboard-uf}
-  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-ideb-saeb.png}
+  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
 
 \section{Aprendizagem e fluxo escolar}
 
-A parte superior da página mostra como Aprovação, Reprovação, Abandono e TDI variam ao longo do tempo. Na parte inferior, cada ponto representa uma UF no ano selecionado. Os gráficos relacionam a Taxa de Aprovação ao IDEB e à proficiência média do SAEB.
+Os gráficos superiores da Figura~\ref{fig:dashboard-aprendizagem-fluxo} mostram a evolução histórica de aprovação, reprovação, abandono e TDI nos Anos Finais. Os inferiores usam 2011 e todas as UFs. Cada ponto relaciona a aprovação dessa mesma etapa e desse ano ao IDEB ou à proficiência em Matemática.
 
-A dispersão do SAEB utiliza uma etapa e uma disciplina por vez. A medida comparável retorna vazio se houver mais de um valor em qualquer dessas duas dimensões do contexto. A configuração salva no PBIX seleciona Matemática, Anos Iniciais e 2011, sem seleção individual de UF. A leitura conserva o grão original da observação estadual.
+A dispersão do SAEB mantém uma etapa e uma disciplina por vez. A medida de proficiência comparável retorna vazio quando o contexto reúne múltiplos valores em qualquer um desses campos.
 
 Cada ponto dos gráficos de dispersão representa uma UF no recorte do visual. As posições permitem ler a associação visual entre as variáveis de cada eixo. Essa leitura é descritiva e não foi convertida em um coeficiente de correlação.
 
@@ -94,10 +94,10 @@ O IDEB combina informações de desempenho em avaliações com dados de fluxo es
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Aprendizagem e fluxo escolar por Unidade Federativa.}
   \label{fig:dashboard-aprendizagem-fluxo}
-  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-aprendizagem-fluxo.png}
+  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
 
@@ -105,34 +105,34 @@ O IDEB combina informações de desempenho em avaliações com dados de fluxo es
 
 A variação é a diferença entre o último e o primeiro valor disponível no intervalo selecionado. Cada diferença é expressa na unidade do indicador, conforme definido na metodologia.
 
-A comparação usa exclusivamente anos com dados no intervalo escolhido. No SAEB, a análise mantém disciplina e etapa fixas. A diferença conserva seu sinal e é expressa em pontos de proficiência. A seleção com uma única edição disponível deixa a variação vazia.
+Na Figura~\ref{fig:dashboard-variacao}, a seleção compreende os Anos Iniciais, as 27 UFs e o período de 2007 a 2023. O Ceará apresenta aumento de 3,0 pontos no IDEB, de 70,7 pontos de proficiência em Língua Portuguesa e de 64,3 em Matemática. No Pará, a aprovação aumenta 23,0 pontos percentuais. A variação usa a unidade original do indicador e corresponde à diferença absoluta, com sinal. A medida fica vazia quando a seleção contém apenas uma edição válida.
 
 Uma diferença entre extremos resume o saldo e pode ocultar oscilações intermediárias. Como exemplo calculado na Gold para 2007--2023, a Matemática nos Anos Finais em Minas Gerais passou de 251,51 para 250,43, uma diferença de $-1{,}08$ ponto. As séries anuais ou bienais fornecem o contexto para ler esse saldo e avaliar mudanças de cobertura.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Variação dos indicadores por Unidade Federativa.}
   \label{fig:dashboard-variacao}
-  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-variacao.png}
+  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
 
 \section{Análise da Taxa de Distorção Idade-Série}
 
-A Figura~\ref{fig:dashboard-tdi} apresenta a evolução anual, as médias por UF e etapa e a variação por UF para as 27 UFs, de 2007 a 2023.
+Na Figura~\ref{fig:dashboard-tdi}, os cartões e os gráficos históricos e por UF consideram os Anos Iniciais, as 27 UFs e o intervalo de 2007 a 2023. A TDI média é 17,5\%. Ela passa de 27,3\% em 2007 para 9,9\% em 2023, uma diferença de $-17{,}4$ pontos percentuais. Entre as médias estaduais, o Pará registra 28,0\% e São Paulo, 4,9\%.
 
-No recorte completo das 27 UFs, a TDI média é 24,9\%, com variação de $-18{,}3$ pontos percentuais entre 2007 e 2023. As médias por etapa são 17,5\% nos Anos Iniciais e 32,3\% nos Anos Finais. As variações são calculadas antes do arredondamento das médias para exibição.
+O gráfico de média por etapa ignora intencionalmente o filtro de etapa e respeita os demais filtros pertinentes. Ele mostra 32,3\% nos Anos Finais e 17,5\% nos Anos Iniciais. O cartão de 17,5\% responde à etapa selecionada.
 
 Uma TDI menor indica que uma parcela menor dos estudantes está em situação de distorção idade-série \cite[p.~17]{inep2004dicionario}. A redução é favorável, mas as médias ainda elevadas em algumas UFs e a diferença entre etapas mostram que o atraso escolar permanece em parte do recorte. \citeonline{leal2025distorccao} associa esse fenômeno a fatores pedagógicos, sociais e estruturais, entre eles repetência e vulnerabilidade socioeconômica. O painel não modela esses fatores.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-tdi.png}
-  \caption{Distorção idade-série nas 27 UFs, de 2007 a 2023.}
+  \caption{Distorção idade-série nos Anos Iniciais, de 2007 a 2023, com comparação entre etapas.}
   \label{fig:dashboard-tdi}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-tdi.png}
   \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
@@ -145,19 +145,19 @@ O nível Básico concentra a maior parcela dos registros, enquanto o Adequado re
 
 O arquivo original contém 1.087.359 registros. Destes, 328.207 não têm os cinco campos de resultado completos. Dos 759.152 completos, 12 ficam fora pelo código de presença. O critério aplicado resulta nos 759.140 registros analíticos. A revisão comparou taxas de exclusão por UF de aplicação e área, sem imputar notas. Na população original do arquivo, as taxas de exclusão variaram entre 21,44\% e 37,32\% nas UFs e entre 27,46\% e 40,65\% nas áreas exibidas após a supressão de grupos pequenos. Reintroduzir resultados indisponíveis inviabilizaria uma comparação válida da distribuição dos níveis. O total se refere ao recorte analítico, e os registros não permitem contar pessoas únicas. As distribuições por UF e município mostram onde a prova foi aplicada. Esses campos não identificam a residência do participante.
 
-A Figura~\ref{fig:dashboard-pnd} apresenta a distribuição dos níveis por nota geral e os recortes por UF e área. Nos filtros testados, Minas Gerais apresentou 64.904 registros, e Minas Gerais com Pedagogia, 39.917, em correspondência com a Gold. Esses recortes demonstram o detalhamento da população selecionada, sem atribuir suas diferenças a fatores explicativos externos.
+A Figura~\ref{fig:dashboard-pnd} mostra todas as UFs e áreas. Os percentuais correspondem às proporções da população analítica selecionada e a nota geral média é 57,34. Comparações entre áreas descrevem as notas observadas e têm alcance limitado pelas diferenças de conteúdo entre as provas. Nos filtros testados, Minas Gerais apresentou 64.904 registros, e Minas Gerais com Pedagogia, 39.917, em correspondência com a Gold. Esses recortes demonstram o detalhamento da população selecionada, sem atribuir suas diferenças a fatores explicativos externos.
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-pnd-medias.png}
   \caption{Resultados da PND 2025 por nota geral.}
   \label{fig:dashboard-pnd}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-pnd-medias.png}
   \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
 \end{landscape}
 
 \section{Alcance da interpretação dos resultados}
 
-Os painéis mostram tendências de melhora e diferenças entre UFs e etapas. O panorama resume as trajetórias. Os rankings, as variações e os recortes por etapa mostram diferenças que se perdem em uma única média. Cada resultado deve ser lido com os filtros que definem o recorte exibido.
+Os painéis mostram tendências de melhora e diferenças entre UFs e etapas. O panorama resume as trajetórias. As comparações por UF, as variações e os recortes por etapa mostram diferenças que se perdem em uma única média. Cada resultado deve ser lido com os filtros que definem o recorte exibido.
 
 A distorção idade-série persiste, sobretudo nos Anos Finais, mesmo com a melhora observada nos indicadores históricos. A PND descreve o desempenho em uma avaliação docente separada e não explica a evolução dos indicadores escolares. Os painéis ajudam a localizar diferenças e a formular perguntas para outras investigações. A integração de bases oficiais e a demonstração visual aproximam o trabalho do Ecoedu.PB \cite{branco2024ecoedu}. A documentação de contratos e a comparação binária das saídas acrescentam evidência de repetibilidade no ambiente registrado, em uma abordagem por camadas também explorada para outras bases educacionais por \citeonline{sousa2025automacao}. A interpretação permanece descritiva e segue os limites da Seção~\ref{sec:limitacoes-metodologicas}.

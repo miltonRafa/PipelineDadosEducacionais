@@ -92,3 +92,45 @@ A relação entre LaTeX e BibTeX contém 32 chaves citadas e 32 entradas distint
 - [Moreno e Oliveira, Revista E&S](https://www.revistaes.com.br/artigos/tomada-de-decisao-e-qualidade-dos-dados-percepcoes-sobre-acuracia-completude-consistencia-e-disponibilidade)
 - [Andrade e Andrade, Cadernos da FUCAMP](https://revistas.fucamp.edu.br/index.php/cadernos/article/view/4387)
 - [Dias et al., Aurum Revista Multidisciplinar](https://aurumpublicacoes.com/index.php/MA/article/view/2210)
+
+
+## Fechamento editorial das 32 referências
+
+A conferência usa as cópias em referencias, as cópias pós-banca e os registros editoriais e institucionais. A tabela indica a evidência disponível para a afirmação citada. Nas obras de acesso parcial, a avaliação fica limitada aos trechos disponíveis. As chamadas com páginas no LaTeX correspondem a paráfrases ou remissões a fórmulas e tabelas do Inep. Não foram identificadas transcrições literais acadêmicas sem localizador. Nenhuma nova obra foi necessária para explicar ETL e ELT no desenho implementado.
+
+| Chave | Fonte e item conferido | Alcance e ressalva |
+|---|---|---|
+| soares2021 | Artigo RENOTE/UFRGS, 19(1), pp. 361–370, DOI 10.22456/1679-1916.118526. Resumo e metodologia sustentam a descrição da revisão sistemática. | Cópia integral e PDF editorial. Autores e DOI no original. |
+| martinsfilho2025 | TCC UFC, Engenharia de Computação, Sobral, 2025, 63 f. Resumo e metodologia descrevem ETL em Python e painéis sobre dados da escola. | Cópia integral e repositório da UFC. |
+| ilha2021 | SciELO Preprints v. 1, DOI 10.1590/SciELOPreprints.2166. Resumo e método descrevem carga, Data Warehouse e painéis. | Cópia integral e registro oficial. Mantida a indicação de preprint. Não se confirmou versão posterior do mesmo trabalho. |
+| wanderley2021 | TCC em formato de artigo, UFCG, Ciência da Computação, Campina Grande, 2021, 13 f. Resumo e implementação descrevem os painéis educacionais do Acre. | Cópia integral e repositório da UFCG. O registro consultado é do TCC. |
+| kimball2013data | Wiley, 3. ed., 2013, ISBN 9781118530801. Cap. 1 fundamenta o grão e os esquemas dimensionais. | Capítulo consultado e ficha editorial. A cópia local contém somente o cap. 1. |
+| gil2002 | Atlas, 4. ed., 2002. Trechos sobre classificação e delineamento da pesquisa. | Cópia parcial. A conferência se limita aos capítulos disponíveis. |
+| prodanov2013 | Feevale, 2. ed., 2013, ISBN 9788577171583. Seção de classificação da pesquisa sustenta as categorias metodológicas. | Texto local e identificação da editora. |
+| inep2024ideb | Página de resultados do IDEB. Origem institucional dos resultados e das planilhas de UFs. | HTML oficial preservado. O ano da referência identifica a página, distinto da edição física usada. |
+| inep2025saeb | Página de microdados do SAEB. Identifica edições e pacotes publicados. | HTML oficial preservado. |
+| inep2026tdi | Página de taxas de distorção idade-série. Identifica a série anual utilizada. | HTML oficial preservado. |
+| inep2025rendimento | Página de taxas de rendimento escolar. Identifica os agregados da fonte. | HTML oficial preservado. |
+| microsoft2025powerbi | Microsoft Learn, visão geral do Power BI. Descrição da ferramenta de conexão, modelagem e visualização. | HTML oficial preservado. |
+| inep2025pnd | Página de microdados da PND. Procedência do arquivo e dicionário de 2025. | HTML oficial preservado. |
+| inep2025notatecnica44 | Nota Técnica 44/2025, pp. 5–6, itens 7–9 e Tabela 2. Conversão de escala, pesos e níveis oficiais. | PDF oficial local. |
+| inep2026notatecnica1 | Nota Técnica 1/2026, pp. 6–9, itens 7–8. Pontos de corte e transposição da escala TRI. | PDF oficial local. |
+| loh2014bi | Livro publicado pelo autor em 2014. Discussão introdutória do BI e do preparo de dados. | PDF local e registro de publicação do autor. |
+| da2025proveniencia | Dissertação UFSCar, Ciência da Informação, São Carlos, 2025. A definição de proveniência consta no resumo e na fundamentação. | PDF local e registro institucional. |
+| carvalho2025estudo | TCC UFRN, Engenharia Elétrica, Natal, 2025. Capítulos de metodologia e arquitetura aplicam ingestão, tratamento, modelagem e validação. | PDF local e registro UFRN acessível diretamente. |
+| ferreira2024dados | Tese UFRGS, Doutorado em Comunicação, Porto Alegre, 2024. Capa, folha de rosto e partes sobre infraestrutura de reprodução e reúso. | Cópia parcial. O Lume encerrou a conexão nesta revisão. Mantido o endereço verificado anteriormente. |
+| moreno2026tomada | Revista Estratégias e Soluções, v. 7, 2026, DOI 10.22167/2675-6528-202602262. A página editorial traz o método e os resultados sobre percepção da qualidade. | Artigo editorial em HTML. Volume pelo Crossref. Número e páginas não informados nos registros consultados. A página identifica adaptação de TCC. |
+| leal2025distorccao | TCC UFOP, Pedagogia, Mariana, 2025. Resumo e discussão relacionam distorção a repetência e vulnerabilidade. | PDF e repositório. Título segue a folha de rosto. Mantidas as 32 f. informadas no registro institucional, cuja ficha interna informa 31 f. |
+| de2026desigualdades | Cadernos da FUCAMP, v. 53, pp. 17–32, 2026. Resumo e resultados comparam escolas urbanas e rurais do RN no 5º ano. | PDF local e página editorial. DOI não localizado no registro consultado. |
+| dias2026avaliaccao | Aurum Revista Multidisciplinar, 2(8), e262210, 2026, DOI 10.63330/armv2n8-015. Introdução e discussão sobre a leitura contextualizada do IDEB. | PDF local com pp. 1–22 e página editorial com identificador do artigo. |
+| inep2026notatecnica4 | Nota Técnica 4/2026, itens 4.2–4.4, sobre descritores dos padrões da PND. | PDF oficial local. |
+| inep2007notatecnicaideb | Nota técnica de concepção do IDEB. Pp. 1–2 explicam a composição e pp. 2–4 apresentam os componentes e a formulação. | PDF oficial local. |
+| inep2004dicionario | Dicionário de indicadores educacionais, 2004. P. 17 para TDI e p. 19 para rendimento. | PDF oficial local, páginas impressas. |
+| inep2020saebmatrizes | Página de matrizes e escalas do SAEB. Referência para disciplina, etapa e interpretação da escala. | HTML oficial preservado. |
+| branco2024ecoedu | Debates em Educação, 16(38), e18367. Pp. 9–10 descrevem levantamento, modelagem, scripts e painéis. | Conferência integral registrada na seção 1 desta auditoria. |
+| sousa2025automacao | TCC IFPB, 2025. Pp. 5 e 8–11 descrevem camadas, automação e reexecução do estudo com ENEM. | Conferência integral registrada na seção 2. |
+| andrade2023qualidade | Perspectivas em Ciência da Informação, v. 28, e40663. Pp. 18–20 trazem metadados, formatos e proveniência. | Conferência integral registrada na seção 3. |
+| regly2023visualizacao | Em Questão, v. 29, e121110. Seção de visualização sobre percepção, interação e requisitos de leitura. | Conferência integral do HTML registrada na seção 4. |
+| microsoft2025fabricfatos | Microsoft Learn, tabelas de fatos. Seções de medidas e atributos de auditoria distinguem grão, medida e rastreabilidade. | Conferência integral do HTML registrada na seção 5. |
+
+Registros prioritários reconsultados: [RENOTE/UFRGS](https://seer.ufrgs.br/index.php/renote/article/download/118526/64553/488394), [SciELO Preprints](https://preprints.scielo.org/index.php/scielo/preprint/view/2166), [Revista E&S](https://www.revistaes.com.br/artigos/tomada-de-decisao-e-qualidade-dos-dados-percepcoes-sobre-acuracia-completude-consistencia-e-disponibilidade), [Crossref](https://api.crossref.org/works/10.22167/2675-6528-202602262), [Cadernos da FUCAMP](https://revistas.fucamp.edu.br/index.php/cadernos/article/view/4387) e [Aurum](https://aurumpublicacoes.com/index.php/MA/article/view/2210). Os links dos demais trabalhos acadêmicos estão no [inventário de fontes acadêmicas](../../referencias/README.md).
