@@ -105,7 +105,7 @@ A conferência usa as cópias em referencias, as cópias pós-banca e os registr
 | ilha2021 | SciELO Preprints v. 1, DOI 10.1590/SciELOPreprints.2166. Resumo e método descrevem carga, Data Warehouse e painéis. | Cópia integral e registro oficial. Mantida a indicação de preprint. Não se confirmou versão posterior do mesmo trabalho. |
 | wanderley2021 | TCC em formato de artigo, UFCG, Ciência da Computação, Campina Grande, 2021, 13 f. Resumo e implementação descrevem os painéis educacionais do Acre. | Cópia integral e repositório da UFCG. O registro consultado é do TCC. |
 | kimball2013data | Wiley, 3. ed., 2013, ISBN 9781118530801. Cap. 1 fundamenta o grão e os esquemas dimensionais. | Capítulo consultado e ficha editorial. A cópia local contém somente o cap. 1. |
-| gil2002 | Atlas, 4. ed., 2002. Trechos sobre classificação e delineamento da pesquisa. | Cópia parcial. A conferência se limita aos capítulos disponíveis. |
+| gil2002 | Atlas, 4. ed., 2002. Trechos sobre classificação e delineamento da pesquisa. | Cópia local parcial. A etapa seguinte localizou o PDF da mesma edição hospedado na UFPR. |
 | prodanov2013 | Feevale, 2. ed., 2013, ISBN 9788577171583. Seção de classificação da pesquisa sustenta as categorias metodológicas. | Texto local e identificação da editora. |
 | inep2024ideb | Página de resultados do IDEB. Origem institucional dos resultados e das planilhas de UFs. | HTML oficial preservado. O ano da referência identifica a página, distinto da edição física usada. |
 | inep2025saeb | Página de microdados do SAEB. Identifica edições e pacotes publicados. | HTML oficial preservado. |
@@ -134,3 +134,36 @@ A conferência usa as cópias em referencias, as cópias pós-banca e os registr
 | microsoft2025fabricfatos | Microsoft Learn, tabelas de fatos. Seções de medidas e atributos de auditoria distinguem grão, medida e rastreabilidade. | Conferência integral do HTML registrada na seção 5. |
 
 Registros prioritários reconsultados: [RENOTE/UFRGS](https://seer.ufrgs.br/index.php/renote/article/download/118526/64553/488394), [SciELO Preprints](https://preprints.scielo.org/index.php/scielo/preprint/view/2166), [Revista E&S](https://www.revistaes.com.br/artigos/tomada-de-decisao-e-qualidade-dos-dados-percepcoes-sobre-acuracia-completude-consistencia-e-disponibilidade), [Crossref](https://api.crossref.org/works/10.22167/2675-6528-202602262), [Cadernos da FUCAMP](https://revistas.fucamp.edu.br/index.php/cadernos/article/view/4387) e [Aurum](https://aurumpublicacoes.com/index.php/MA/article/view/2210). Os links dos demais trabalhos acadêmicos estão no [inventário de fontes acadêmicas](../../referencias/README.md).
+
+
+## Conferência das três obras anteriormente identificadas como de acesso parcial
+
+### Kimball e Ross (2013)
+
+KIMBALL, Ralph; ROSS, Margy. *The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling*. 3. ed. Indianapolis: John Wiley & Sons, 2013. ISBN 978-1-118-53080-1.
+
+- **Trechos do TCC:** fundamentação, nas seções sobre ETL e modelagem dimensional, e abertura do capítulo de metodologia, na descrição da Gold (pp. 30–32 e 39 do TCC).
+- **Páginas da obra utilizadas:** pp. 7–8 (objetivos da modelagem e esquema estrela), 10–13 (fatos, grão e atributos descritivos), 16–17 (junção de fatos e dimensões, filtragem e consulta) e 19–22 (extração, tratamento, carga e dimensões conformadas). O capítulo 1 local tem 36 páginas.
+- **Comprovação direta:** a extração lê e copia os dados necessários, a transformação trata dados ausentes, conflitos e formatos e integra fontes, e a carga estrutura os dados para consulta. O capítulo sustenta o grão da tabela fato, as dimensões como contexto e filtro, a organização em estrela e o compartilhamento de dimensões entre fatos.
+- **Ajuste de atribuição:** a enumeração de APIs como fonte de extração e a associação de múltiplas fatos a uma única estrela extrapolavam as passagens citadas. A extração passou a ser descrita conforme o capítulo, e a referência aos formatos do Inep agora identifica a aplicação do TCC. O texto distingue uma estrela de um conjunto de fatos que compartilha dimensões. As afirmações mantidas têm apoio no capítulo consultado.
+- **Acesso integral:** a terceira edição é oferecida comercialmente em formato digital pela Wiley e integra o catálogo da O’Reilly. A auditoria desta revisão usou a cópia local do capítulo 1. [Wiley](https://www.wiley.com/en-us/the-data-warehouse-toolkit-the-definitive-guide-to-dimensional-modeling-3rd-edition-p-9781118732281) · [Ficha editorial e ISBN da edição consultada](https://www.oreilly.com/library/view/the-data-warehouse/9781118530801/9781118530801f02.xhtml)
+
+### Gil (2002)
+
+GIL, Antônio Carlos. *Como elaborar projetos de pesquisa*. 4. ed. São Paulo: Atlas, 2002. ISBN 85-224-3169-8.
+
+- **Trechos do TCC:** seção 4.1, nos parágrafos sobre pesquisa descritiva e documental (p. 40 do TCC).
+- **Páginas da obra utilizadas:** p. 42, seção 4.1.2, e pp. 45–46, seção 4.4. A numeração é a impressa na edição. No arquivo parcial local, correspondem à 39ª, à 43ª e à 44ª páginas do PDF.
+- **Comprovação direta:** a pesquisa descritiva é caracterizada pelo objetivo de descrever uma população ou um fenômeno, ou estabelecer relações entre variáveis. A pesquisa documental é caracterizada pela natureza das fontes, incluindo documentos de órgãos públicos e tabelas estatísticas já elaboradas.
+- **Ajuste de atribuição:** uso de dados secundários e ausência de intervenção descreviam o projeto, mas, isoladamente, não sustentavam a classificação documental pelo critério de Gil. O texto agora explicita o uso de arquivos e tabelas oficiais em consonância com a natureza das fontes. As duas classificações mantidas têm apoio direto nas páginas indicadas.
+- **Acesso integral:** foi baixada a cópia digital de 176 páginas hospedada pela UFPR. A folha editorial confirma quarta edição, Atlas, 2002 e o ISBN citado. A verificação concentrou-se nas passagens usadas no TCC. [PDF hospedado pela UFPR](https://itcp.ufpr.br/wp-content/uploads/2015/02/Como-elaborar-projeto-de-pesquisa-Antonio-Carlos-Gil.pdf)
+
+### Ferreira (2024)
+
+FERREIRA, Manuela Klanovicz. *Dados de pesquisa: contribuição da infraestrutura para a promoção da reprodutibilidade e do reúso*. 2024. Tese (Doutorado em Comunicação) – Faculdade de Biblioteconomia e Comunicação, Universidade Federal do Rio Grande do Sul, Porto Alegre, 2024.
+
+- **Trechos do TCC:** introdução, no parágrafo sobre rastreabilidade e reprodutibilidade e na seção 1.1, e fundamentação, na seção sobre reprodutibilidade (pp. 24–25 e 31 do TCC).
+- **Páginas da obra utilizadas:** resumo sem numeração impressa (7ª página da cópia local), pp. 155–159 das considerações finais (28ª à 32ª do PDF parcial), com apoio direto nas pp. 157–158. A capa e a folha de rosto confirmaram os dados bibliográficos.
+- **Comprovação direta:** na tentativa de reproduzir três estudos do LIneA, houve dificuldades com referências ao recorte dos dados e à versão do código e com dependências indisponíveis, incompatíveis ou sem versão indicada. A autora descreve ferramentas para documentação e preservação dos dados, código e ambiente computacional.
+- **Ajuste de atribuição:** os obstáculos foram circunscritos aos três casos analisados. A redação distingue referência a dados e código de indisponibilidade e compatibilidade de dependências. O registro dos insumos do TCC é uma decisão do projeto apoiada por essa discussão. A seção 4.5 da tese (pp. 135–152, segundo o sumário local) não foi examinada diretamente. A verificação das afirmações mantidas se apoia no resumo e nas considerações finais.
+- **Acesso integral:** o registro da LA Referencia identifica a versão publicada como de acesso aberto e remete ao Lume/UFRGS. O repositório não entregou o PDF integral nesta revisão. O trecho local foi suficiente para conferir as passagens citadas. [Lume/UFRGS](https://lume.ufrgs.br/handle/10183/275864) · [Registro federado da LA Referencia](https://buscador.lareferencia.info/Record/BR_e9f0f42fb89e24d1c33036e0d54ab9ad)

@@ -14,11 +14,11 @@ No projeto, o ciclo vai da aquisição à publicação e à conferência das sa�
 
 \section{Processo ETL (Extract, Transform, Load)}
 
-ETL é a sigla para extração (\textit{Extract}), transformação (\textit{Transform}) e carga (\textit{Load}). O processo obtém dados de diferentes fontes, aplica os tratamentos necessários e os disponibiliza em uma estrutura adequada para análise, conforme \citeonline{kimball2013data}.
+ETL é a sigla para extração (\textit{Extract}), transformação (\textit{Transform}) e carga (\textit{Load}). O processo obtém dados de diferentes fontes, aplica os tratamentos necessários e os disponibiliza em uma estrutura adequada para análise, conforme \citeonline[p.~19--20]{kimball2013data}.
 
-Na extração, os dados são obtidos de fontes como bancos de dados, arquivos estruturados, APIs e sistemas externos. Como cada fonte pode organizá-los de maneira diferente, a leitura precisa considerar o formato e a estrutura de armazenamento, conforme \citeonline{kimball2013data}.
+Na extração, o processo lê as fontes e copia os dados necessários aos tratamentos seguintes \cite[p.~19]{kimball2013data}. Neste trabalho, a leitura considera os formatos e os leiautes dos arquivos oficiais do Inep.
 
-Na transformação, os dados são preparados para uso em conjunto. Essa etapa inclui tratar inconsistências e ausências, padronizar formatos e códigos, criar variáveis e integrar bases \cite{kimball2013data}. Uma planilha com anos distribuídos em colunas, por exemplo, pode ser convertida do formato amplo para o longo, com uma observação por linha no grão definido. Também é possível reunir arquivos publicados separadamente por período ou unidade territorial.
+Na transformação, os dados são preparados para uso em conjunto. Essa etapa inclui tratar inconsistências e ausências, padronizar formatos e códigos, derivar campos e integrar bases \cite[p.~19--20]{kimball2013data}. Uma planilha com anos distribuídos em colunas, por exemplo, pode ser convertida do formato amplo para o longo, com uma observação por linha no grão definido. Também é possível reunir arquivos publicados separadamente por período ou unidade territorial.
 
 Na carga, os dados tratados são armazenados em uma estrutura de destino, como um Data Warehouse, um modelo dimensional ou outra base consolidada. \citeonline{ilha2021} descrevem uma aplicação educacional em que indicadores do INEP são carregados em um Data Warehouse e depois explorados com ferramentas de Business Intelligence e painéis.
 
@@ -32,7 +32,7 @@ Em outro estudo com microdados públicos do ENEM, \citeonline{sousa2025automacao
 
 Para avaliar se os dados são adequados à análise, é preciso considerar sua qualidade. \citeonline{moreno2026tomada} discutem dimensões como acurácia, completude, consistência e disponibilidade. Ter mais dados, por si só, pouco diz sobre seu valor analítico. No estudo, os autores identificaram associações positivas entre a percepção dessas dimensões e a confiança nas decisões. Validar, padronizar e integrar os dados ajuda a reduzir inconsistências antes da análise.
 
-Para repetir uma análise computacional, é preciso conhecer os dados de entrada, o código executado e as dependências do ambiente. Ao investigar a reprodução de pesquisas apoiadas por infraestrutura computacional, \citeonline{ferreira2024dados} encontrou dificuldades quando faltavam referências diretas aos dados, às versões do código e às dependências de software. A autora destaca práticas e ferramentas que documentam e preservam esses materiais ao longo do tempo.
+Para repetir uma análise computacional, é preciso conhecer os dados de entrada, o código executado e as dependências do ambiente. Ao tentar reproduzir três pesquisas apoiadas pelo LIneA, \citeonline[p.~157--158]{ferreira2024dados} relata dificuldades para localizar o recorte dos dados e a versão correta do código-fonte, além de dependências indisponíveis, incompatíveis ou sem versão indicada. A autora discute ferramentas para documentar e preservar esses artefatos.
 
 \citeonline{da2025proveniencia} define a proveniência como o registro da origem, do histórico e das transformações dos dados, associando-a à autenticidade, à confiabilidade e à rastreabilidade. Essas informações ajudam a entender como um dado foi produzido ou modificado e a avaliar se ele pode ser reutilizado em outro contexto.
 
@@ -42,13 +42,13 @@ Neste trabalho, repetibilidade corresponde à reexecução sob as condições re
 
 \section{Data Warehouse e Modelagem Dimensional}
 
-Um Data Warehouse reúne e organiza dados para consultas e análises. \citeonline{ilha2021} usam esse tipo de repositório para reunir indicadores do INEP e explorá-los com ferramentas de Business Intelligence. É um exemplo do uso analítico para o qual \citeonline{kimball2013data} descrevem a modelagem dimensional.
+Um Data Warehouse reúne e organiza dados para consultas e análises. \citeonline{ilha2021} usam esse tipo de repositório para reunir indicadores do INEP e explorá-los com ferramentas de Business Intelligence. É um exemplo do uso analítico para o qual \citeonline[p.~21--22]{kimball2013data} descrevem a modelagem dimensional.
 
-Na modelagem dimensional, os dados são organizados em tabelas fato e tabelas dimensão. Essa estrutura facilita as consultas, segundo \citeonline{kimball2013data}.
+Na modelagem dimensional, os dados são organizados em tabelas fato e tabelas dimensão. Essa estrutura facilita as consultas, segundo \citeonline[p.~7--8, 16--17]{kimball2013data}.
 
-As tabelas fato armazenam os eventos ou indicadores analisados e, em geral, contêm valores numéricos. As tabelas dimensão trazem as informações usadas para filtrar, agrupar ou interpretar esses valores, como tempo, localização, etapa de ensino e área de formação, conforme \citeonline{kimball2013data}.
+As tabelas fato armazenam os eventos ou indicadores analisados e, em geral, contêm valores numéricos. As tabelas dimensão trazem as informações usadas para filtrar, agrupar ou interpretar esses valores, conforme \citeonline[p.~10--13]{kimball2013data}. No modelo deste trabalho, esses atributos incluem tempo, localização, etapa de ensino e área de formação.
 
-No esquema estrela (\textit{Star Schema}), uma ou mais tabelas fato se ligam diretamente a dimensões compartilhadas. \citeonline{kimball2013data} apresentam o esquema como uma forma de organizar dados para análise.
+No esquema estrela (\textit{Star Schema}), uma tabela fato se liga às suas dimensões \cite[p.~16--17]{kimball2013data}. Diferentes tabelas fato podem compartilhar dimensões conformadas \cite[p.~22]{kimball2013data}.
 
 As orientações da \citeonline{microsoft2025fabricfatos} associam a granularidade das fatos ao nível atômico definido pelas chaves de dimensão e distinguem atributos de auditoria das medidas analíticas. Essa distinção ajuda a interpretar o modelo deste trabalho: a Silver preserva campos de origem para auditoria, enquanto as fatos Gold entregam apenas as colunas necessárias ao consumo analítico.
 
