@@ -1,0 +1,1627 @@
+{
+  "sha256": "1e621f5438e7cdbc2ad6470ee07816b8cb9b122ace1b2b7d8f45ea8db1c43ca8",
+  "modelo_binario_identico_ao_anterior": true,
+  "medidas_conferidas": 30,
+  "consultas_reexecutadas": 12,
+  "consultas_equivalentes_ao_historico": true,
+  "dispersao_2011_af_mt": [
+    {
+      "DIM_UF[UF]": "AC",
+      "[Aprovação]": 89.7,
+      "[Matemática]": 237.33,
+      "[IDEB]": 4.1
+    },
+    {
+      "DIM_UF[UF]": "AL",
+      "[Aprovação]": 65.8,
+      "[Matemática]": 219.22,
+      "[IDEB]": 2.6
+    },
+    {
+      "DIM_UF[UF]": "AM",
+      "[Aprovação]": 82.2,
+      "[Matemática]": 232,
+      "[IDEB]": 3.7
+    },
+    {
+      "DIM_UF[UF]": "AP",
+      "[Aprovação]": 82.1,
+      "[Matemática]": 225.15,
+      "[IDEB]": 3.5
+    },
+    {
+      "DIM_UF[UF]": "BA",
+      "[Aprovação]": 71.4,
+      "[Matemática]": 228.74,
+      "[IDEB]": 3.1
+    },
+    {
+      "DIM_UF[UF]": "CE",
+      "[Aprovação]": 85.2,
+      "[Matemática]": 235.33,
+      "[IDEB]": 3.9
+    },
+    {
+      "DIM_UF[UF]": "DF",
+      "[Aprovação]": 78.9,
+      "[Matemática]": 251.73,
+      "[IDEB]": 3.9
+    },
+    {
+      "DIM_UF[UF]": "ES",
+      "[Aprovação]": 79.1,
+      "[Matemática]": 253.63,
+      "[IDEB]": 3.9
+    },
+    {
+      "DIM_UF[UF]": "GO",
+      "[Aprovação]": 83.7,
+      "[Matemática]": 243.42,
+      "[IDEB]": 3.9
+    },
+    {
+      "DIM_UF[UF]": "MA",
+      "[Aprovação]": 83,
+      "[Matemática]": 219.03,
+      "[IDEB]": 3.4
+    },
+    {
+      "DIM_UF[UF]": "MG",
+      "[Aprovação]": 83.2,
+      "[Matemática]": 263.25,
+      "[IDEB]": 4.4
+    },
+    {
+      "DIM_UF[UF]": "MS",
+      "[Aprovação]": 75.7,
+      "[Matemática]": 254.23,
+      "[IDEB]": 3.8
+    },
+    {
+      "DIM_UF[UF]": "MT",
+      "[Aprovação]": 93.6,
+      "[Matemática]": 239.17,
+      "[IDEB]": 4.3
+    },
+    {
+      "DIM_UF[UF]": "PA",
+      "[Aprovação]": 79,
+      "[Matemática]": 229.11,
+      "[IDEB]": 3.5
+    },
+    {
+      "DIM_UF[UF]": "PB",
+      "[Aprovação]": 72.3,
+      "[Matemática]": 228.56,
+      "[IDEB]": 3.1
+    },
+    {
+      "DIM_UF[UF]": "PE",
+      "[Aprovação]": 76,
+      "[Matemática]": 227.5,
+      "[IDEB]": 3.2
+    },
+    {
+      "DIM_UF[UF]": "PI",
+      "[Aprovação]": 79.7,
+      "[Matemática]": 235.96,
+      "[IDEB]": 3.6
+    },
+    {
+      "DIM_UF[UF]": "PR",
+      "[Aprovação]": 82.2,
+      "[Matemática]": 252.13,
+      "[IDEB]": 4.1
+    },
+    {
+      "DIM_UF[UF]": "RJ",
+      "[Aprovação]": 78.2,
+      "[Matemática]": 245.2,
+      "[IDEB]": 3.7
+    },
+    {
+      "DIM_UF[UF]": "RN",
+      "[Aprovação]": 68.6,
+      "[Matemática]": 230.99,
+      "[IDEB]": 3
+    },
+    {
+      "DIM_UF[UF]": "RO",
+      "[Aprovação]": 74.6,
+      "[Matemática]": 246.03,
+      "[IDEB]": 3.6
+    },
+    {
+      "DIM_UF[UF]": "RR",
+      "[Aprovação]": 81.9,
+      "[Matemática]": 229.35,
+      "[IDEB]": 3.6
+    },
+    {
+      "DIM_UF[UF]": "RS",
+      "[Aprovação]": 76.8,
+      "[Matemática]": 256.57,
+      "[IDEB]": 3.9
+    },
+    {
+      "DIM_UF[UF]": "SC",
+      "[Aprovação]": 92,
+      "[Matemática]": 257.62,
+      "[IDEB]": 4.7
+    },
+    {
+      "DIM_UF[UF]": "SE",
+      "[Aprovação]": 65.3,
+      "[Matemática]": 232.34,
+      "[IDEB]": 2.9
+    },
+    {
+      "DIM_UF[UF]": "SP",
+      "[Aprovação]": 91.2,
+      "[Matemática]": 245.92,
+      "[IDEB]": 4.4
+    },
+    {
+      "DIM_UF[UF]": "TO",
+      "[Aprovação]": 85.8,
+      "[Matemática]": 240.19,
+      "[IDEB]": 4
+    }
+  ],
+  "valores_gold": {
+    "IDEB 2007 AI DF": 4.8,
+    "IDEB 2007 AI PR": 4.8,
+    "IDEB 2007 AI SP": 4.8,
+    "IDEB 2007 AI SC": 4.7,
+    "IDEB 2007 AI MG": 4.6,
+    "TDI 2007 AI PA": 46.0,
+    "TDI 2007 AI PI": 42.1,
+    "TDI 2007 AI BA": 41.5,
+    "Variação IDEB CE AI": 3.0,
+    "Variação Aprovação PA AI": 23.0,
+    "Variação SAEB LP CE AI": 70.73999999999998,
+    "Variação SAEB MT CE AI": 64.34,
+    "TDI AI 2007": 27.29629629629629,
+    "TDI AI 2023": 9.944444444444446,
+    "TDI variação AI": -17.351851851851844,
+    "TDI média AI PA": 28.01764705882353,
+    "TDI média AI SP": 4.882352941176471,
+    "TDI AI": 17.540305010893245,
+    "TDI AF": 32.26993464052288
+  },
+  "configuracao_salva": {
+    "Panorama da Educação Básica Brasileira": {
+      "visuais": [
+        {
+          "id": "585418af82ffa9ec0c92",
+          "tipo": "lineChart",
+          "campos": [
+            "ANO",
+            "Taxa de Aprovação"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Taxa de Aprovação"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "9580184af45d91691e22",
+          "tipo": "lineChart",
+          "campos": [
+            "ANO",
+            "IDEB Médio"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "IDEB Médio"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "c7217a7bbb39b4f4ca3c",
+          "tipo": "lineChart",
+          "campos": [
+            "ANO",
+            "TDI Média"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "TDI Média"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "ef9066b3e2c68e092b38",
+          "tipo": "lineChart",
+          "campos": [
+            "ANO",
+            "Proficiência LP — Anos Finais",
+            "Proficiência LP — Anos Iniciais",
+            "Proficiência MT — Anos Finais",
+            "Proficiência MT — Anos Iniciais"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Proficiência LP — Anos Finais"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "057624b0d23309d40413",
+          "campos": [
+            "ANO"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "991e186239109e117680",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "b22b6b971009945d92d7",
+          "campos": [
+            "ETAPA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      ],
+      "interacoes": []
+    },
+    "Relação entre IDEB e SAEB por UF": {
+      "visuais": [
+        {
+          "id": "0ea15720aa12900e2e50",
+          "campos": [
+            "ETAPA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_ETAPA",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ETAPA"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'ANOS_INICIAIS'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "3ead9d79e11d60245b36",
+          "campos": [
+            "ANO"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_TEMPO",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ANO"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "2007L"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "514573c6c4c77ab81107",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "05a3ff399272319b4a22",
+          "tipo": "clusteredBarChart",
+          "campos": [
+            "UF",
+            "Proficiência LP — Anos Finais",
+            "Proficiência LP — Anos Iniciais"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Proficiência LP — Anos Finais"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "fb80171bcc5774dab87e",
+          "tipo": "clusteredBarChart",
+          "campos": [
+            "UF",
+            "Proficiência MT — Anos Finais",
+            "Proficiência MT — Anos Iniciais"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Proficiência MT — Anos Finais"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        }
+      ],
+      "interacoes": [
+        {
+          "source": "3ead9d79e11d60245b36",
+          "target": "c6c3169f99770e6c403b",
+          "type": "DataFilter"
+        },
+        {
+          "source": "fb80171bcc5774dab87e",
+          "target": "c6c3169f99770e6c403b",
+          "type": "HighlightFilter"
+        },
+        {
+          "source": "3ead9d79e11d60245b36",
+          "target": "fb80171bcc5774dab87e",
+          "type": "DataFilter"
+        }
+      ]
+    },
+    "Aprendizagem x Fluxo Escolar": {
+      "visuais": [
+        {
+          "id": "18844e80da9d6a4514e7",
+          "tipo": "scatterChart",
+          "campos": [
+            "UF",
+            "Taxa de Aprovação",
+            "Proficiência SAEB Comparável"
+          ],
+          "ordem": null
+        },
+        {
+          "id": "4a301f7804d022794b65",
+          "tipo": "scatterChart",
+          "campos": [
+            "UF",
+            "Taxa de Aprovação",
+            "IDEB Médio"
+          ],
+          "ordem": null
+        },
+        {
+          "id": "7289b940ce6af4d52265",
+          "tipo": "lineChart",
+          "campos": [
+            "ANO",
+            "Taxa de Abandono",
+            "TDI Média",
+            "Taxa de Reprovação"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Taxa de Abandono"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "90cf90954b4e82b643cc",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "ANO",
+            "Taxa de Aprovação"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Taxa de Aprovação"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "83aa1f4775575e49b95d",
+          "campos": [
+            "ETAPA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_ETAPA",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ETAPA"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'ANOS_FINAIS'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "850cf8a9a3d06617e8d3",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "e3702200d4282cc2ac80",
+          "campos": [
+            "ANO"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_TEMPO",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ANO"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "2011L"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "461acc9bdd1fcc7c3ade",
+          "campos": [
+            "DISCIPLINA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "singleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "f",
+                        "Entity": "FATO_SAEB",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "f"
+                                    }
+                                  },
+                                  "Property": "DISCIPLINA"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'MT'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "interacoes": [
+        {
+          "source": "e3702200d4282cc2ac80",
+          "target": "7289b940ce6af4d52265",
+          "type": "NoFilter"
+        },
+        {
+          "source": "e3702200d4282cc2ac80",
+          "target": "90cf90954b4e82b643cc",
+          "type": "NoFilter"
+        }
+      ]
+    },
+    "Variação dos Indicadores por UF": {
+      "visuais": [
+        {
+          "id": "40c77ce276d6b34b50cd",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "ETAPA",
+            "Variação SAEB Português"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DIM_UF"
+                      }
+                    },
+                    "Property": "UF"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        {
+          "id": "723b3798320ce6894025",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "ETAPA",
+            "Variação SAEB Matemática"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "DIM_UF"
+                      }
+                    },
+                    "Property": "UF"
+                  }
+                },
+                "direction": "Ascending"
+              }
+            ]
+          }
+        },
+        {
+          "id": "7ed37252aa0aa20c009c",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "Variação Aprovação"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Variação Aprovação"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "ba4d72185a4a9e40c928",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "Variação IDEB"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Variação IDEB"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "6810f6fdbd3600b7143c",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "72683326e409d4d61ba8",
+          "campos": [
+            "ETAPA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "singleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_ETAPA",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ETAPA"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'ANOS_INICIAIS'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "c99c4ba5dcc22525a320",
+          "campos": [
+            "ANO"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "singleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "false"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "orientation": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "1D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "interacoes": []
+    },
+    "Distorção idade-série": {
+      "visuais": [
+        {
+          "id": "57d0b5e93452b3bdac91",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "745c9c66514cc817d9da",
+          "campos": [
+            "ETAPA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                },
+                "strictSingleSelect": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {
+                "filter": {
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "d",
+                        "Entity": "DIM_ETAPA",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "In": {
+                            "Expressions": [
+                              {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "d"
+                                    }
+                                  },
+                                  "Property": "ETAPA"
+                                }
+                              }
+                            ],
+                            "Values": [
+                              [
+                                {
+                                  "Literal": {
+                                    "Value": "'ANOS_INICIAIS'"
+                                  }
+                                }
+                              ]
+                            ]
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "a870b2ba6976e5c5646d",
+          "campos": [
+            "ANO"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "12473b33c91008f8716c",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "ANO",
+            "TDI Média"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "TDI Média"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "2fd342c3252d6be9ded5",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "TDI Média"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "TDI Média"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "895a5af75759b52520aa",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "UF",
+            "Variação TDI"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Variação TDI"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "c195b67b58852a69b884",
+          "tipo": "clusteredColumnChart",
+          "campos": [
+            "ETAPA",
+            "TDI Média"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "TDI Média"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        }
+      ],
+      "interacoes": [
+        {
+          "source": "745c9c66514cc817d9da",
+          "target": "c195b67b58852a69b884",
+          "type": "NoFilter"
+        }
+      ]
+    },
+    "PND 2025": {
+      "visuais": [
+        {
+          "id": "289301f2fcf0c955c26a",
+          "tipo": "clusteredBarChart",
+          "campos": [
+            "UF",
+            "% Básico ou Adequado"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "% Básico ou Adequado"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "6c61db28d120e62df33f",
+          "tipo": "clusteredBarChart",
+          "campos": [
+            "AREA_PROVA",
+            "Nota Objetiva Média"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "Nota Objetiva Média"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        },
+        {
+          "id": "1f1468680952330fb364",
+          "campos": [
+            "UF"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "b669c6219cae0c9185a6",
+          "campos": [
+            "AREA_PROVA"
+          ],
+          "configuracao": [
+            {
+              "properties": {
+                "selectAllCheckboxEnabled": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "filtro": [
+            {
+              "properties": {}
+            }
+          ]
+        },
+        {
+          "id": "c9d5710827f7e514ca60",
+          "tipo": "clusteredBarChart",
+          "campos": [
+            "AREA_PROVA",
+            "% Básico ou Adequado"
+          ],
+          "ordem": {
+            "sort": [
+              {
+                "field": {
+                  "Measure": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "_MEDIDAS"
+                      }
+                    },
+                    "Property": "% Básico ou Adequado"
+                  }
+                },
+                "direction": "Descending"
+              }
+            ],
+            "isDefaultSort": true
+          }
+        }
+      ],
+      "interacoes": []
+    },
+    "Metodologia e Dados": {
+      "visuais": [],
+      "interacoes": []
+    }
+  },
+  "fonte_IDEB_amostra_2007_AI": {
+    "DF": {
+      "planilha": 4.8,
+      "gold": 4.8,
+      "linha_excel": 136
+    },
+    "PR": {
+      "planilha": 4.8,
+      "gold": 4.8,
+      "linha_excel": 108
+    },
+    "SP": {
+      "planilha": 4.8,
+      "gold": 4.8,
+      "linha_excel": 100
+    },
+    "SC": {
+      "planilha": 4.7,
+      "gold": 4.7,
+      "linha_excel": 112
+    },
+    "MG": {
+      "planilha": 4.6,
+      "gold": 4.6,
+      "linha_excel": 88
+    }
+  },
+  "aceitacao_por_soma_taxas_rendimento": {
+    "99.6": false,
+    "99.7": true,
+    "100": true,
+    "100.3": true,
+    "100.4": false
+  }
+}

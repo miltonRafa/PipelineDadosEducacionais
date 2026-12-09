@@ -745,3 +745,22 @@ ANOS_FINAIS
 ```
 
 em segmentações e gráficos.
+
+## Configuração dos filtros no PBIX pós-banca
+
+O Panorama permite seleção múltipla de etapas e mantém quatro séries de
+proficiência do SAEB, separadas por disciplina e etapa. Desempenho por UF,
+Aprendizagem e Fluxo, Variação e TDI usam seleção única de etapa. A dispersão
+do SAEB também exige uma disciplina, selecionada individualmente. A segmentação
+por UF permite seleção múltipla, assim como a de área na página da PND.
+
+Desempenho por UF e os diagramas de dispersão usam um ano específico. Na
+página de Aprendizagem e Fluxo, o seletor de ano afeta os diagramas, enquanto
+os gráficos superiores mantêm a série histórica. Variação e TDI usam
+intervalos. Na TDI, a segmentação de etapa afeta os cartões e os gráficos
+históricos e por UF. O gráfico comparativo de médias por etapa conserva as
+duas etapas e responde aos demais filtros pertinentes.
+
+O pacote DataModel do PBIX final é idêntico ao da revisão anterior. A inspeção
+da apresentação salva, as novas consultas do modelo e os recálculos sobre a
+Gold estão registrados nas [evidências de fechamento](evidencias_pos_banca/fechamento_power_bi.json).
