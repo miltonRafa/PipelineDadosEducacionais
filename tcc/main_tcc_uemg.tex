@@ -52,6 +52,10 @@
 \RenewDocumentCommand{\abntrefinfo}{mmm}
   {
     \tl_set:Nn \l_tmpa_tl {#1}
+    \tl_if_eq:NnT \l_tmpa_tl {{INSTITUTO~NACIONAL~DE~ESTUDOS~E~PESQUISAS~EDUCACIONAIS~ANÍSIO~TEIXEIRA}}
+      { \tl_set:Nn \l_tmpa_tl {INEP} }
+    \tl_if_eq:NnT \l_tmpa_tl {{MICROSOFT}}
+      { \tl_set:Nn \l_tmpa_tl {Microsoft} }
     \tl_replace_all:Nnn \l_tmpa_tl {et~al.} {\textit{et~al.}}
     \tl_set_eq:NN \l_tmpb_tl \l_tmpa_tl
     \tl_replace_all:Nnn \l_tmpb_tl {~e~} {;~}
@@ -63,7 +67,7 @@
 % Reserva espaço para os números de três algarismos nas listas e no sumário.
 \setpnumwidth{2.1em}
 \setrmarg{3em}
-\citeoption{abnt-etal-list=99}
+\AtBeginDocument{\citeoption{abnt-etal-list=99,abnt-full-initials=yes}}
 
 % ---
 
@@ -301,7 +305,12 @@ This study develops and evaluates a reproducible Data Engineering and Business I
 % ----------------------------------------------------------
 % Referências bibliográficas
 % ----------------------------------------------------------
+% O pacote abntex2cite acrescenta delimitadores aos endereços por padrão.
+\begingroup
+\def\UrlLeft{}
+\def\UrlRight{}
 \bibliography{bib/abntex2-modelo-references}
+\endgroup
 
 % ----------------------------------------------------------
 % Glossário

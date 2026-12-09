@@ -31,7 +31,7 @@ O pipeline reuniu as cinco fontes em cinco tabelas fato e cinco dimensões. A Ta
 
 Na reprodução de 13 de novembro de 2026, a aquisição em destino inicialmente vazio obteve os 54 insumos do manifesto: um arquivo IDEB, 17 de Rendimento, 17 de TDI, 16 de SAEB e três de PND, incluindo dicionários e arquivos auxiliares. A transferência e a extração foram concluídas em modo HTTP estrito, e os 54 hashes SHA-256 corresponderam ao manifesto.
 
-Nas verificações finais, o pipeline conferiu os 54 insumos antes de executar as 35 etapas de processamento e validação até a Gold. Cada uma das duas execuções isoladas em Windows gerou 63 Parquets, dos quais 48 eram da Bronze, cinco da Silver e dez da Gold. Os 63 arquivos tinham os mesmos caminhos e hashes SHA-256 nas duas execuções.
+Nas verificações de novembro, o pipeline conferiu os 54 insumos antes de executar as 35 etapas de processamento e validação até a Gold. Cada uma das duas execuções isoladas em Windows gerou 63 Parquets, dos quais 48 eram da Bronze, cinco da Silver e dez da Gold. Os 63 arquivos tinham os mesmos caminhos e hashes SHA-256 nas duas execuções.
 
 A cobertura observada nas fatos históricas corresponde ao recorte completo: 27 UFs e duas etapas nas 17 edições anuais de Rendimento e TDI e nas nove edições bienais de IDEB e SAEB. As três taxas de Rendimento e as duas disciplinas do SAEB explicam suas cardinalidades maiores. Não foram encontrados valores ausentes nas colunas das fatos. A PND permaneceu restrita a 2025, com 759.140 registros, 17 áreas e 750 municípios de aplicação. Essa completude é relativa ao recorte selecionado e não abrange todas as populações das fontes.
 
@@ -43,9 +43,31 @@ Na comparação com o agregado oficial, nenhuma das 108 médias recalculadas a p
 
 Os validadores da Gold confirmaram a correspondência com a Silver, a estrutura das tabelas, os valores permitidos e a quantidade de registros. Também verificaram a unicidade das dimensões e das tabelas fato históricas, a ausência de chaves órfãs e a correspondência entre município e UF. Na PND, a classificação foi conferida pela regra aplicada à \texttt{NT\_GER}. Essas verificações indicam que as tabelas seguem a estrutura esperada e correspondem à Silver no recorte definido.
 
-Os 178 testes automatizados foram aprovados. Esses testes verificam o funcionamento das regras implementadas, a rejeição de situações inválidas e a identificação de regressões, ou seja, o reaparecimento de problemas anteriormente corrigidos. Os validadores conferiram o processamento dos dados reais. Já as verificações independentes da integração confirmaram que as correções foram mantidas e que a última publicação válida pôde ser recuperada e validada novamente.
+Em 9 de dezembro de 2026, a revisão pós-banca realizou as verificações resumidas na Tabela~\ref{tab:evidencias-pos-banca}, além das execuções de novembro descritas anteriormente. A suíte examinou regras, rejeição de situações inválidas e regressões. Os validadores conferiram o processamento dos dados reais de forma independente dos transformadores. As execuções ocorreram no ambiente do projeto.
 
-O PBIX é o artefato oficial do painel e contém sete páginas. O arquivo DAX da revisão documenta 30 medidas. A auditoria anterior registrou 27 expressões e permanece como evidência da versão examinada à época. Nesta revisão, as 30 expressões obtidas do modelo aberto no Power BI coincidiram com a transcrição versionada. A consulta DAX foi executada em 12 contextos, com conferências numéricas pela Gold e inspeção das definições dos visuais. A independência entre os validadores e os transformadores é uma propriedade da implementação. As reproduções foram feitas no ambiente do projeto. Testes manuais anteriores foram relatados pelo autor, e a avaliação de usabilidade com participantes ficou fora do estudo.
+\begin{table}[H]
+\centering\small
+\caption{Evidências técnicas da revisão pós-banca de dezembro de 2026.}
+\label{tab:evidencias-pos-banca}
+\begin{tabular}{|p{3.1cm}|p{10.3cm}|}
+\hline
+\textbf{Verificação} & \textbf{Evidência observada} \\ \hline
+Testes automatizados & 178 testes e 228 subtestes aprovados. \\ \hline
+Reprodução do processamento & Quatro execuções completas, com identidade binária dos 63 Parquets verificada por SHA-256. \\ \hline
+Tempo de execução & 87,12 s e 97,90 s pelos registros de início e fim, 147,00 s por cronômetro externo e 90,94 s na execução instrumentada por camada. \\ \hline
+Tempo por camada & Na execução de 90,94 s: 0,50 s na verificação inicial da Raw, 41,19 s na Bronze, 20,82 s na Silver e 13,77 s na Gold. O tempo restante inclui preparação, publicação e outras operações do orquestrador. \\ \hline
+Memória & Na execução de 147,00 s, o maior valor amostrado da soma da memória residente do processo principal e dos filhos foi de 1,02 GiB. \\ \hline
+Notebooks & Cinco notebooks executados com dados reais da publicação Gold. \\ \hline
+Modelo semântico & 30 medidas DAX conferidas e consultas executadas em 12 contextos. No fechamento, 81 valores da dispersão coincidiram com a Gold: aprovação, IDEB e proficiência em Matemática para as 27 UFs, nos Anos Finais, em 2011. \\ \hline
+\end{tabular}
+\legend{Fonte: Relatório técnico e registros de reprodução e de validação do Power BI no repositório do projeto.}
+\end{table}
+
+O ambiente de dezembro usou Windows 11 Pro (10.0.26300), AMD Ryzen 5 8500G (6 núcleos e 12 processadores lógicos) e 13,65 GiB de RAM reportada. Foram usados Python 3.12.10, pandas 3.1.1, PyArrow 26.0.1, pytest 9.2.0, nbclient 0.11.0, psutil 7.2.2 e Power BI Desktop 2.160.1151.0.
+
+Os tempos referem-se ao processamento local. A aquisição pela internet não foi cronometrada. A memória foi amostrada a cada 0,5 s, de modo que picos entre amostras podem ter passado despercebidos. A soma da memória residente pode contabilizar páginas compartilhadas mais de uma vez. Esses registros caracterizam as condições observadas em dezembro.
+
+O PBIX é o artefato oficial do painel e contém sete páginas. A auditoria de novembro registrou 27 expressões na versão examinada à época. Em dezembro, as 30 expressões lidas do modelo aberto coincidiram com a transcrição versionada. As consultas no motor e a inspeção das definições dos visuais complementaram os testes manuais relatados pelo autor. A avaliação de usabilidade com participantes ficou fora do estudo.
 
 \section{Panorama geral dos indicadores educacionais}
 
@@ -123,7 +145,7 @@ Uma diferença entre extremos resume o saldo e pode ocultar oscilações interme
 
 Na Figura~\ref{fig:dashboard-tdi}, os cartões e os gráficos históricos e por UF consideram os Anos Iniciais, as 27 UFs e o intervalo de 2007 a 2023. A TDI média é 17,5\%. Ela passa de 27,3\% em 2007 para 9,9\% em 2023, uma diferença de $-17{,}4$ pontos percentuais. Entre as médias estaduais, o Pará registra 28,0\% e São Paulo, 4,9\%.
 
-O gráfico de média por etapa ignora intencionalmente o filtro de etapa e respeita os demais filtros pertinentes. Ele mostra 32,3\% nos Anos Finais e 17,5\% nos Anos Iniciais. O cartão de 17,5\% responde à etapa selecionada.
+O gráfico de média por etapa ignora intencionalmente o filtro de etapa e respeita os demais filtros pertinentes. Ele mostra 32,3\% nos Anos Finais e 17,5\% nos Anos Iniciais. O cartão de 17,5\% responde à etapa selecionada. Entre as 27 médias estaduais dos Anos Iniciais no período, a mediana é 18,7\% e a amplitude é 23,1 pontos percentuais, de 4,9\% a 28,0\%.
 
 Uma TDI menor indica que uma parcela menor dos estudantes está em situação de distorção idade-série \cite[p.~17]{inep2004dicionario}. A redução é favorável, mas as médias ainda elevadas em algumas UFs e a diferença entre etapas mostram que o atraso escolar permanece em parte do recorte. \citeonline{leal2025distorccao} associa esse fenômeno a fatores pedagógicos, sociais e estruturais, entre eles repetência e vulnerabilidade socioeconômica. O painel não modela esses fatores.
 
