@@ -18,7 +18,10 @@ A abordagem é quantitativa. O estudo usa bases estruturadas e indicadores numé
 
 O estudo é documental porque utiliza dados secundários de uma instituição oficial, sem intervir no ambiente analisado \cite{gil2002}. Também desenvolve uma solução computacional que reúne o pipeline, o modelo dimensional, as medidas do modelo e os painéis.
 
+O desenvolvimento começou pela identificação da dispersão dos arquivos do INEP e pela definição dos requisitos de cobertura, fidelidade e rastreabilidade. O projeto definiu as quatro camadas e o grão das tabelas. A implementação foi acompanhada de verificações dos leiautes, das regras de seleção e da integridade do modelo. A demonstração ocorreu nos notebooks e painéis. A avaliação usou os testes automatizados, os validadores sobre dados reais e as execuções isoladas descritas na Seção~\ref{sec:testes-reproducao}. Os limites da avaliação estão na Seção~\ref{sec:limitacoes-metodologicas}.
+
 \section{Fontes e coleta dos dados}
+\label{sec:fontes-coleta}
 
 Foram utilizadas bases públicas disponibilizadas pelo Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP): IDEB, SAEB, Taxas de Rendimento Escolar, Taxa de Distorção Idade-Série (TDI) e Prova Nacional Docente (PND) 2025.
 
@@ -27,6 +30,24 @@ A análise histórica compreende o período de 2007 a 2023 para IDEB, SAEB, Rend
 Os links oficiais do INEP constituem a referência institucional e a fonte primária dos dados. Os arquivos armazenados localmente na camada Raw correspondem aos materiais obtidos dessas fontes e são identificados em manifesto por caminho local, finalidade e hash SHA-256. O inventário utilizado no projeto contém 54 arquivos e pode ser verificado pelo comando \texttt{python scripts/gerar\_manifesto\_raw.py --check}. A cópia organizada da Raw disponibilizada fora do repositório constitui apenas uma conveniência de reprodução e não substitui as fontes oficiais.
 
 Uma rotina automatiza a obtenção e a organização dos arquivos. Seu funcionamento é descrito na seção seguinte, junto com a arquitetura e a ingestão.
+
+O encerramento em 2023 mantém um horizonte comum às quatro séries da pesquisa. O arquivo físico do IDEB inclui 2025, mas essa coluna fica fora do recorte. A edição física dos microdados e de seus dicionários também é registrada separadamente do ano analisado. O manifesto em \texttt{docs/fontes\_dados.csv} identifica cada arquivo por caminho, fonte e SHA-256; o inventário por família está no Tabela~\ref{tab:inventario-fontes}.
+
+\begin{table}[H]
+\centering\small
+\caption{Inventário resumido dos arquivos do Inep.}
+\label{tab:inventario-fontes}
+\begin{tabular}{|l|p{5.5cm}|l|r|}
+\hline
+\textbf{Indicador} & \textbf{Formato e edição física} & \textbf{Recorte} & \textbf{Arquivos} \\ \hline
+IDEB & XLSX de regiões e UFs, edição com 2025 & 2007--2023 & 1 \\ \hline
+SAEB & Microdados, dicionários e agregado XLSB de 2023 & 2007--2023 & 16 \\ \hline
+Rendimento & Planilhas anuais XLS e XLSX por UF & 2007--2023 & 17 \\ \hline
+TDI & Planilhas anuais XLS e XLSX por UF & 2007--2023 & 17 \\ \hline
+PND & TXT principal e dois XLSX auxiliares da edição 2025 & 2025 & 3 \\ \hline
+\end{tabular}
+\legend{Fonte: Manifesto versionado. A aquisição conjunta documentada ocorreu em 13 nov. 2026. Endereços oficiais e caminhos individuais constam no manifesto.}
+\end{table}
 
 \section{Arquitetura e processo de ingestão}
 
@@ -43,6 +64,8 @@ A Figura~\ref{fig:fluxo-aquisicao} mostra o percurso dos arquivos até o painel.
 \fbox{%
 \begin{minipage}{0.65\linewidth}
 \centering
+\caption{Percurso dos dados, da aquisição nas fontes oficiais ao consumo analítico.}
+\label{fig:fluxo-aquisicao}
 \small
 \vspace{0.4em}
 \textbf{FONTES OFICIAIS DO INEP}\\
@@ -60,8 +83,6 @@ $\downarrow$\\
 \textbf{POWER BI}
 \vspace{0.4em}
 \end{minipage}}
-\caption{Percurso dos dados, da aquisição nas fontes oficiais ao consumo analítico.}
-\label{fig:fluxo-aquisicao}
 \legend{Fonte: Elaborado pelo autor a partir da implementação do projeto (2026).}
 \end{figure}
 
@@ -78,6 +99,8 @@ A aquisição é automatizada pelo script \texttt{scripts/baixar\_raw.py}, que i
 A descoberta das fontes utiliza as páginas oficiais por HTTPS. A opção \texttt{--http} permite transferir os pacotes por HTTP no servidor de downloads do INEP, mantendo a verificação SHA-256; a opção \texttt{--estrito} exige identidade binária com o manifesto e impede a aceitação automática de versões por equivalência de conteúdo. A aquisição em destino vazio é verificada separadamente do reaproveitamento de arquivos locais já íntegros.
 
 A nomenclatura local da Raw é aplicada automaticamente a partir do manifesto, preservando a identificação temporal das edições sem alterar seus valores. O IDEB utiliza um único nome local estável, \texttt{divulgacao\_regioes\_ufs\_ideb.xlsx}, enquanto os anos disponíveis são identificados pelo conteúdo do workbook. Essa distinção permite atualizar a edição física da fonte sem modificar os caminhos esperados pelo pipeline.
+
+Na revisão pós-banca, a aquisição estrita de Rendimento 2007 por HTTPS interrompeu a transferência porque a cadeia apresentada não pôde ser validada com o conjunto de autoridades certificadoras do cliente. Um segundo endereço no servidor encerrou a conexão no início da negociação TLS. Os testes delimitam o problema ao ambiente e aos endereços consultados. Foi mantida a aquisição anterior e os insumos foram reaproveitados após conferência estrita dos 54 hashes. Em HTTP, um terceiro pode interferir no transporte. A autenticação do servidor depende do canal e da cadeia de confiança. O SHA-256 indica igualdade com a referência versionada, cuja procedência depende do registro de aquisição e do histórico do repositório. A correção semântica depende ainda dos validadores e das regras do recorte. O pipeline só publica a Gold após os controles obrigatórios, com diário e recuperação da última publicação válida.
 
 \section{Transformação, linhagem e validação}
 
@@ -192,7 +215,7 @@ Na Figura~\ref{fig:modelo-dimensional}, a tabela \texttt{\_MEDIDAS} funciona ape
 
 \section{Desenvolvimento das métricas analíticas}
 
-O arquivo \texttt{powerbi/medidas\_power\_bi.dax} versiona as 27 medidas do modelo semântico: médias, taxas, contagens, proporções, seleção de anos comparáveis e variações temporais. A Tabela~\ref{tab:medidas-dax} apresenta sua organização.
+O arquivo \texttt{powerbi/medidas\_power\_bi.dax} versiona as 30 medidas do modelo semântico: médias, taxas, contagens, proporções, seleção de anos comparáveis e variações temporais. A Tabela~\ref{tab:medidas-dax} apresenta sua organização.
 
 \begin{table}[H]
 \centering
@@ -205,7 +228,7 @@ O arquivo \texttt{powerbi/medidas\_power\_bi.dax} versiona as 27 medidas do mode
 \textbf{Grupo} & \textbf{Medidas} \\ \hline
 Rendimento & \texttt{Taxa de Aprovação}; \texttt{Taxa de Reprovação}; \texttt{Taxa de Abandono} \\ \hline
 TDI e IDEB & \texttt{TDI Média}; \texttt{IDEB Médio} \\ \hline
-SAEB & \texttt{Proficiência Média SAEB}; \texttt{Proficiência Média LP}; \texttt{Proficiência Média MT} \\ \hline
+SAEB & \texttt{Proficiência Média SAEB} (apoio); \texttt{Proficiência SAEB Comparável}; quatro medidas de Língua Portuguesa e Matemática separadas por etapa \\ \hline
 PND -- médias e contagens & \texttt{Registros analisados — PND}; \texttt{Nota Objetiva Média}; \texttt{Nota Discursiva Média}; \texttt{Nota Geral Média}; \texttt{Média de Acertos}; \texttt{Abaixo do Básico}; \texttt{Básico}; \texttt{Adequado}; \texttt{Básico ou Adequado} \\ \hline
 PND -- percentuais & \texttt{\% Básico ou Adequado}; \texttt{\% Abaixo do Básico}; \texttt{\% Básico}; \texttt{\% Adequado} \\ \hline
 Apoio & \texttt{Ano de Avaliação Disponível} \\ \hline
@@ -216,7 +239,7 @@ Variações & \texttt{Variação Aprovação}; \texttt{Variação IDEB}; \texttt
 
 As taxas de Rendimento e a TDI são armazenadas na escala de 0 a 100. Os percentuais da PND são calculados conforme os filtros e exibidos em porcentagem. Para medir a variação, o painel subtrai o valor do primeiro ano com dado do valor do último ano com dado no intervalo selecionado. O resultado é expresso em pontos de IDEB, pontos percentuais para Aprovação e TDI ou pontos de proficiência para o SAEB.
 
-Como exemplos, \texttt{TDI Média} utiliza \texttt{AVERAGE(FATO\_TDI[TDI])}, e a contagem de registros PND utiliza \texttt{COUNTROWS(FATO\_PND)}, considerando as linhas no contexto de filtro, sem deduplicar pessoas. O percentual Básico ou Adequado divide a soma desses dois níveis pela contagem, por meio de \texttt{DIVIDE}, sem atribuir aprovação ou habilitação a essa agregação. Nas variações, \texttt{ALLSELECTED} delimita os anos selecionados, são considerados apenas anos com medida não vazia e o resultado é vazio quando não existem dois extremos distintos. As médias não recebem ponderação por matrículas ou participantes.
+Como exemplos, \texttt{TDI Média} utiliza \texttt{AVERAGE(FATO\_TDI[TDI])}, e a contagem de registros PND utiliza \texttt{COUNTROWS(FATO\_PND)}, considerando as linhas no contexto de filtro, sem deduplicar pessoas. O percentual Básico ou Adequado divide a soma desses dois níveis pela contagem, por meio de \texttt{DIVIDE}, com remoção exclusiva do filtro em \texttt{FATO\_PND[PADRAO\_DESEMPENHO]} no denominador, preservando o contexto geográfico e de área. Nas variações, \texttt{ALLSELECTED} delimita os anos selecionados, são considerados apenas anos com medida não vazia e o resultado é vazio quando não existem dois extremos distintos. As médias não recebem ponderação por matrículas ou participantes. A proficiência comparável exige uma etapa e uma disciplina no contexto. Cada medida de variação do SAEB fixa a disciplina e exige uma única etapa para escolher os dois anos extremos.
 
 \section{Desenvolvimento dos dashboards}
 

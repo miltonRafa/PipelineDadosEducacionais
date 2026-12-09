@@ -10,6 +10,8 @@ Organizar o fluxo também envolve verificar a qualidade dos dados e manter infor
 
 Em uma revisão integrativa sobre publicação de dados na Web, \citeonline{andrade2023qualidade} mostram que a qualidade está ligada às condições de descoberta, acesso e reúso dos dados. O estudo reúne diretrizes sobre metadados, formatos, identificadores e proveniência. No pipeline deste trabalho, o inventário de fontes, os hashes e os campos de origem operacionalizam parte dessas preocupações no contexto dos arquivos educacionais do INEP.
 
+No projeto, o ciclo vai da aquisição à publicação e à conferência das saídas. Cada passagem tem um contrato verificável: a Raw identifica os bytes esperados, a Bronze verifica estrutura e fidelidade física, a Silver confere domínio, unidade e correspondência com a fonte, e a Gold valida grão, chaves e cobertura. Uma coluna numérica legível atende a uma condição sintática. A associação dessa coluna à etapa e à rede corretas é uma condição semântica. Quando um leiaute muda, as regras de mapeamento precisam ser reavaliadas antes de aceitar a nova versão. O manifesto e os estados de execução tornam falhas e publicações localizáveis.
+
 \section{Processo ETL (Extract, Transform, Load)}
 
 ETL é a sigla para extração (\textit{Extract}), transformação (\textit{Transform}) e carga (\textit{Load}). O processo obtém dados de diferentes fontes, aplica os tratamentos necessários e os disponibiliza em uma estrutura adequada para análise, conforme \citeonline{kimball2013data}.
@@ -19,6 +21,8 @@ Na extração, os dados são obtidos de fontes como bancos de dados, arquivos es
 Na transformação, os dados são preparados para uso em conjunto. Essa etapa inclui tratar inconsistências e ausências, padronizar formatos e códigos, criar variáveis e integrar bases \cite{kimball2013data}. Uma planilha com anos distribuídos em colunas, por exemplo, pode ser convertida do formato amplo para o longo, com uma observação por linha no grão definido. Também é possível reunir arquivos publicados separadamente por período ou unidade territorial.
 
 Na carga, os dados tratados são armazenados em uma estrutura de destino, como um Data Warehouse, um modelo dimensional ou outra base consolidada. \citeonline{ilha2021} descrevem uma aplicação educacional em que indicadores do INEP são carregados em um Data Warehouse e depois explorados com ferramentas de Business Intelligence e painéis.
+
+Em ETL, a transformação precede a carga no destino analítico. Em ELT, os dados são carregados antes de serem transformados no ambiente de destino. A cópia inicial na Raw antecede os tratamentos e permite repetir a ingestão. A carga analítica ocorre após a transformação em Python, que caracteriza o fluxo de entrega como ETL. Os arquivos intermediários permitem auditar cada passagem sem exigir que o destino analítico execute a transformação.
 
 \section{Arquitetura em camadas e reprodutibilidade}
 
@@ -34,6 +38,8 @@ Para repetir uma análise computacional, é preciso conhecer os dados de entrada
 
 Quando cada camada tem uma função definida, fica mais fácil localizar onde um dado foi preservado, tratado ou preparado para análise. A proveniência e os controles de qualidade permitem conferir essas operações com base nas regras documentadas.
 
+Neste trabalho, repetibilidade corresponde à reexecução sob as condições registradas. A igualdade binária pode ser testada com hashes das saídas. A reprodução por terceiros exigiria que outro executor obtivesse os insumos e repetisse o procedimento documentado. A correspondência semântica é verificada com controles de origem, domínio e grão, em complemento à igualdade dos arquivos.
+
 \section{Data Warehouse e Modelagem Dimensional}
 
 Um Data Warehouse reúne e organiza dados para consultas e análises. \citeonline{ilha2021} usam esse tipo de repositório para reunir indicadores do INEP e explorá-los com ferramentas de Business Intelligence. É um exemplo do uso analítico para o qual \citeonline{kimball2013data} descrevem a modelagem dimensional.
@@ -45,6 +51,8 @@ As tabelas fato armazenam os eventos ou indicadores analisados e, em geral, cont
 No esquema estrela (\textit{Star Schema}), uma ou mais tabelas fato se ligam diretamente a dimensões compartilhadas. \citeonline{kimball2013data} apresentam o esquema como uma forma de organizar dados para análise.
 
 As orientações da \citeonline{microsoft2025fabricfatos} associam a granularidade das fatos ao nível atômico definido pelas chaves de dimensão e distinguem atributos de auditoria das medidas analíticas. Essa distinção ajuda a interpretar o modelo deste trabalho: a Silver preserva campos de origem para auditoria, enquanto as fatos Gold entregam apenas as colunas necessárias ao consumo analítico.
+
+As cinco fatos e suas dimensões compartilhadas formam uma constelação. A dimensão de UF, por exemplo, oferece um eixo comum de filtro, enquanto o significado da UF depende da fato: na PND, é o local da aplicação. Taxas, médias e proficiências são medidas não aditivas e precisam ser interpretadas no grão de origem. Contagens de registros podem ser somadas em grupos disjuntos da mesma população. A Gold armazena as tabelas em Parquet, formato de arquivo colunar. A execução das medidas e a propagação dos filtros cabem ao modelo semântico do Power BI.
 
 \section{Business Intelligence e Visualização de Dados}
 
@@ -74,3 +82,22 @@ A Prova Nacional Docente (PND) apresenta resultados de desempenho em áreas de f
 
 Na PND, a proficiência é estimada pela Teoria de Resposta ao Item (TRI). A nota objetiva divulgada é obtida por uma transformação linear específica de cada área e fica na escala de 0 a 100. A nota discursiva varia de 0 a 10. Para calcular a nota geral, a nota discursiva é convertida para a escala de 0 a 100. A nota objetiva recebe peso de 80\%, e a nota discursiva convertida recebe peso de 20\%. A Nota Técnica nº 44/2025 define os níveis Abaixo do Básico, Básico e Adequado com base na nota geral, com cortes em 50 e 70 pontos \cite[p.~5--6, itens 7--9]{inep2025notatecnica44}. A Nota Técnica nº 1/2026 explica como esses cortes foram definidos e transpostos da escala TRI \cite[p.~6--9, itens 7--8]{inep2026notatecnica1}.
 
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Definições oficiais e limites dos indicadores analisados.}
+\label{tab:indicadores-oficiais}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|p{1.75cm}|p{4.05cm}|p{3.25cm}|p{4.25cm}|}
+\hline
+\textbf{Indicador} & \textbf{Definição e cálculo oficial} & \textbf{Unidade, período e população} & \textbf{Fonte e limite} \\ \hline
+IDEB & $N \times P$. $N$ é a proficiência média padronizada, e $P$ é o indicador de rendimento baseado nas taxas de aprovação da etapa. & Índice de 0 a 10, bienal. Estudantes da etapa e unidade de referência. & Inep \cite[p.~2--4]{inep2007notatecnicaideb}. O índice combina aprendizagem e fluxo. Média das UFs ou etapas no painel não produz IDEB oficial. \\ \hline
+SAEB & Proficiência média estimada pelo Inep para o estrato publicado. O painel consome essa estatística. & Pontos, bienal. Estudantes da população de referência da aplicação por etapa e disciplina. & Inep \cite{inep2025saeb,inep2020saebmatrizes}. A cobertura varia por edição. A leitura preserva etapa e disciplina. \\ \hline
+Aprovação & $100\,A/(A+R+B)$, com $A$ igual a aprovados. & Percentual, anual. Matrículas válidas para rendimento. & Inep \cite[p.~19]{inep2004dicionario}. O denominador exclui situações fora das três categorias válidas. \\ \hline
+Reprovação & $100\,R/(A+R+B)$, com $R$ igual a reprovados. & Percentual, anual. Mesmo universo da aprovação. & Inep \cite[p.~19]{inep2004dicionario}. Taxas publicadas podem apresentar arredondamento. \\ \hline
+Abandono & $100\,B/(A+R+B)$, com $B$ igual a abandonos. & Percentual, anual. Mesmo universo da aprovação. & Inep \cite[p.~19]{inep2004dicionario}. Refere-se à situação no ano letivo. \\ \hline
+TDI & Matrículas com pelo menos dois anos acima da idade esperada divididas pelo total de matrículas no recorte e multiplicadas por 100. & Percentual, anual. Matrículas da série ou etapa de referência. & Inep \cite[p.~17]{inep2004dicionario}. Uma média de taxas estaduais tem interpretação descritiva. \\ \hline
+PND & Nota geral $=0{,}8\,NT_{\mathrm{OBJ}}+0{,}2\,(10\,NT_{\mathrm{DIS}})$. A classificação usa a nota geral publicada e cortes 50 e 70. & Pontos de 0 a 100 e níveis. Edição de 2025, registros da avaliação. & Inep \cite[p.~5--6]{inep2025notatecnica44}. Percentuais do painel usam o total analítico como denominador. Os níveis descrevem desempenho na prova. \\ \hline
+\end{tabular}
+\legend{Fonte: Elaborado pelo autor com base nas fontes oficiais indicadas.}
+\end{table}

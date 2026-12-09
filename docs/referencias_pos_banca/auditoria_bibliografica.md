@@ -81,3 +81,14 @@ Esta auditoria registra as cinco referências novas usadas na ampliação da fun
 **Local no TCC:** capítulo 2, seção “Data Warehouse e Modelagem Dimensional”, em `tcc/capitulos/fundamentacao.tex`.
 
 **Resultado:** título, entidade responsável, URL e conteúdo da página conferidos. A documentação técnica é utilizada como complemento da fundamentação científica existente, conforme delimitado no texto.
+
+
+## Conferência da revisão final
+
+A revisão final preservou as cinco obras. Branco, Dias Júnior e Jezine e Sousa também dão base ao confronto metodológico da discussão de resultados, de acordo com as passagens registradas acima. Os capítulos distinguem as contribuições relatadas pelos estudos da aplicação de contratos e dos ensaios de repetibilidade deste TCC.
+
+A relação entre LaTeX e BibTeX contém 32 chaves citadas e 32 entradas distintas. Foi corrigida a apresentação do sobrenome composto Dias Júnior e unificada a autoria institucional do Inep. As referências de Moreno e Oliveira e de Andrade e Andrade receberam os endereços editoriais verificados em 9 dez. 2026. O DOI de Moreno e Oliveira consta no cabeçalho da página da Revista E&S. Volume, número e páginas não foram confirmados. No artigo de Andrade e Andrade, a página do periódico confirma a autoria e o volume 53. A página editorial de Dias et al. confirma volume 2, número 8, identificador e262210 e o DOI que já constava no repositório. O PDF mostra a paginação 1–22.
+
+- [Moreno e Oliveira, Revista E&S](https://www.revistaes.com.br/artigos/tomada-de-decisao-e-qualidade-dos-dados-percepcoes-sobre-acuracia-completude-consistencia-e-disponibilidade)
+- [Andrade e Andrade, Cadernos da FUCAMP](https://revistas.fucamp.edu.br/index.php/cadernos/article/view/4387)
+- [Dias et al., Aurum Revista Multidisciplinar](https://aurumpublicacoes.com/index.php/MA/article/view/2210)

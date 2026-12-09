@@ -72,7 +72,7 @@
 \RequirePackage{ae}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[alf,abnt-emphasize=bf,abnt-repeated-author-omit=yes,abnt-year-extra-label=yes]{abntex2cite}	% Citações padrão ABNT
+\RequirePackage[alf,abnt-emphasize=bf,abnt-repeated-author-omit=no,abnt-url-package=url]{abntex2cite}	% Citações padrão ABNT
 \RequirePackage{color}	% Controle das cores
 \RequirePackage{pifont}
 \RequirePackage{lastpage}

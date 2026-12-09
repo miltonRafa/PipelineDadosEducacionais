@@ -35,51 +35,49 @@ Nas verificações finais, o pipeline conferiu os 54 insumos antes de executar a
 
 A cobertura observada nas fatos históricas corresponde ao recorte completo: 27 UFs e duas etapas nas 17 edições anuais de Rendimento e TDI e nas nove edições bienais de IDEB e SAEB. As três taxas de Rendimento e as duas disciplinas do SAEB explicam suas cardinalidades maiores. Não foram encontrados valores ausentes nas colunas das fatos. A PND permaneceu restrita a 2025, com 759.140 registros, 17 áreas e 750 municípios de aplicação. Essa completude é relativa ao recorte selecionado e não abrange todas as populações das fontes.
 
-Os cinco validadores Silver concluíram a comparação com as respectivas Bronzes. Foram verificadas 5.130 observações históricas e 759.140 registros da PND: 2.754 observações de Rendimento, 918 de TDI, 486 de IDEB, 972 de SAEB e 759.140 registros da PND. Como exemplo de proveniência observada, a aprovação dos Anos Iniciais do Acre em 2007, de 78,3, está associada ao arquivo \texttt{TX RENDIMENTO UFS 2007.xls}, à linha de origem 36 e à coluna \texttt{col\_015}. Os campos de arquivo, linha e coluna materializam a correspondência especificada nos apêndices. Na PND, a identificação técnica usa a linha de origem; a Gold não conserva esse identificador, de modo que sua conferência depende da Silver e da comparação da projeção analítica, sem estabelecer unicidade de pessoas.
+Os cinco validadores Silver concluíram a comparação com as respectivas Bronzes. Foram verificadas 5.130 observações históricas e 759.140 registros da PND: 2.754 observações de Rendimento, 918 de TDI, 486 de IDEB, 972 de SAEB e 759.140 registros da PND. Como exemplo de proveniência observada, a aprovação dos Anos Iniciais do Acre em 2007, de 78,3, está associada ao arquivo \texttt{TX RENDIMENTO UFS 2007.xls}, à célula \texttt{O36} da aba \texttt{REND. POR UF}, registrada como linha de origem 36 e coluna \texttt{col\_015}. Na Bronze, o Parquet de Rendimento de 2007 conserva o valor e esses campos físicos. A Silver seleciona localização \texttt{Total} e rede de origem \texttt{Publico}, associa a coluna a \texttt{APROVACAO} e registra 78,3 com a etapa \texttt{ANOS\_INICIAIS}. A Gold projeta a observação em \texttt{FATO\_RENDIMENTO[VALOR]}, sob rede \texttt{PUBLICA}. A consulta ao modelo Power BI, sob os filtros Acre, 2007 e Anos Iniciais, devolveu 78,3 na medida \texttt{Taxa de Aprovação}, que aplica \texttt{AVERAGE} após selecionar \texttt{APROVACAO}. Esse é o valor esperado no cartão de aprovação sob os mesmos filtros. A execução da consulta e a inspeção do vínculo do visual são verificações distintas da captura do cartão nesse recorte. Na PND, a identificação técnica usa a linha de origem; a Gold não conserva esse identificador, de modo que sua conferência depende da Silver e da comparação da projeção analítica, sem estabelecer unicidade de pessoas.
 
 No SAEB, os nove arquivos históricos e o agregado oficial de UF de 2023 foram validados. A Bronze agregada reproduziu a aba \texttt{Estados}, e o estrato público manteve 27 UFs e quatro campos de proficiência preenchidos. Na reprodução de 13 de novembro, o confronto com o XLSB recém-adquirido confirmou 108 de 108 correspondências na Silver e na Gold na comparação então realizada a duas casas decimais. As verificações finais consideraram a precisão da fonte.
 
-Na comparação com o agregado oficial, nenhuma das 108 médias recalculadas a partir dos dados escolares coincidiu com o valor publicado a duas casas decimais. O recálculo ponderou as médias escolares pelo número de participantes presentes. Essa diferença fundamenta o uso do agregado do INEP. A conferência entre a fonte e as camadas do pipeline foi uma verificação distinta.
+Na comparação com o agregado oficial, nenhuma das 108 médias recalculadas a partir dos dados escolares coincidiu com o valor publicado a duas casas decimais. O recálculo ponderou as médias escolares pelo número de participantes presentes. Essa diferença fundamenta o uso do agregado do INEP. A conferência entre a fonte e as camadas do pipeline foi uma verificação distinta. A auditoria pós-banca encontrou diferença absoluta média de 1,3897 ponto, mínima de 0,0345 e máxima de 6,1500. As médias absolutas por disciplina e etapa foram de 0,9370 (Língua Portuguesa, Anos Iniciais), 1,0108 (Matemática, Anos Iniciais), 1,8207 (Língua Portuguesa, Anos Finais) e 1,7904 (Matemática, Anos Finais). No extremo mínimo, Ceará em Língua Portuguesa nos Anos Finais apresentou 265,44 pontos oficiais e 265,4745 no recálculo. No extremo máximo, Rio Grande do Sul em Matemática nos Anos Finais apresentou 255,18 e 261,3300 pontos, respectivamente. O confronto não identifica a causa dessas diferenças.
 
 Os validadores da Gold confirmaram a correspondência com a Silver, a estrutura das tabelas, os valores permitidos e a quantidade de registros. Também verificaram a unicidade das dimensões e das tabelas fato históricas, a ausência de chaves órfãs e a correspondência entre município e UF. Na PND, a classificação foi conferida pela regra aplicada à \texttt{NT\_GER}. Essas verificações indicam que as tabelas seguem a estrutura esperada e correspondem à Silver no recorte definido.
 
 Os 178 testes automatizados foram aprovados. Esses testes verificam o funcionamento das regras implementadas, a rejeição de situações inválidas e a identificação de regressões, ou seja, o reaparecimento de problemas anteriormente corrigidos. Os validadores conferiram o processamento dos dados reais. Já as verificações independentes da integração confirmaram que as correções foram mantidas e que a última publicação válida pôde ser recuperada e validada novamente.
 
-O PBIX é o artefato definitivo do Power BI e contém 16 relacionamentos, 27 medidas DAX e sete páginas. As 27 expressões foram extraídas diretamente do PBIX por meio do DAX Studio e comparadas com o arquivo DAX versionado, com equivalência integral. O PBIP foi removido do projeto. A conferência dos recortes selecionados complementou a análise do modelo. Os testes de filtros informados pelo responsável pelo projeto foram confrontados com a Gold e abrangeram os recortes documentados.
+O PBIX é o artefato oficial do painel e contém sete páginas. O arquivo DAX da revisão documenta 30 medidas. A auditoria anterior registrou 27 expressões e permanece como evidência da versão examinada à época. Nesta revisão, as 30 expressões obtidas do modelo aberto no Power BI coincidiram com a transcrição versionada. A consulta DAX foi executada em 12 contextos, com conferências numéricas pela Gold e inspeção das definições dos visuais. A independência entre os validadores e os transformadores é uma propriedade da implementação. As reproduções foram feitas no ambiente do projeto. Testes manuais anteriores foram relatados pelo autor, e a avaliação de usabilidade com participantes ficou fora do estudo.
 
 \section{Panorama geral dos indicadores educacionais}
 
-A Figura~\ref{fig:dashboard-panorama} apresenta a visão geral dos indicadores históricos. Na captura sem filtros adicionais, os cartões exibem IDEB médio de 4,5, proficiência média de 223,2 em Matemática e 215,4 em Língua Portuguesa, Taxa de Aprovação de 87,5\%, Taxa de Reprovação de 9,5\%, Taxa de Abandono de 3,0\% e TDI média de 24,9\%.
+O panorama apresenta médias aritméticas das observações incluídas pelos filtros. Na Gold, com as 27 UFs e todas as edições da série, a proficiência média de Língua Portuguesa foi de 190,2 pontos nos Anos Iniciais e 240,6 nos Anos Finais. Em Matemática, as médias foram de 203,5 e 243,0 pontos, respectivamente. IDEB, taxas de rendimento e TDI também são apresentados como médias do recorte.
 
-Os cartões mostram médias das linhas incluídas pelos filtros do modelo, sem ponderação pela matrícula nacional. A leitura conjunta permite acompanhar as trajetórias. O IDEB sobe na maior parte das edições observadas. As médias de Matemática e Língua Portuguesa também sobem em grande parte da série, com oscilações nas edições mais recentes. A aprovação cresce no período e a TDI diminui.
-
-Essas tendências apontam melhora em diferentes aspectos do recorte. A comparação ao longo do tempo deve considerar que o IDEB e o SAEB têm edições bienais e que o Rendimento e a TDI são publicados anualmente.
+As médias do painel atribuem o mesmo peso a cada observação. Assim, a síntese de várias UFs representa os agregados estaduais que entraram no recorte. A interpretação temporal deve considerar a periodicidade de cada série e as mudanças de cobertura documentadas na metodologia.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-panorama.png}
+  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Panorama dos indicadores da Educação Básica.}
   \label{fig:dashboard-panorama}
-  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
+  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
 \end{figure}
 \end{landscape}
 
 \section{Desempenho educacional por Unidade Federativa}
 
-A segunda página compara IDEB, SAEB Matemática, TDI e SAEB Língua Portuguesa entre Unidades Federativas em um ano de avaliação disponível. Na captura da Figura~\ref{fig:dashboard-uf}, o ano selecionado é 2007 e a etapa está em \textit{Todos}.
+A segunda página permite examinar IDEB, SAEB e TDI por UF em um ano selecionado. Para o SAEB, as barras por disciplina mostram Anos Iniciais e Anos Finais separadamente. Os gráficos de barras clusterizadas do SAEB estão ordenados em ordem decrescente pela medida de Anos Finais de cada disciplina, conforme a definição dos visuais.
 
-Nesse recorte, com a etapa configurada como \textit{Todos}, Paraná, Santa Catarina e São Paulo aparecem com valor médio de IDEB de 4,4 entre as barras visíveis. Esse valor corresponde à média das observações presentes no contexto do modelo e não deve ser interpretado como um indicador oficial único publicado para a UF. No SAEB, o Distrito Federal aparece no topo visível tanto em Matemática, com 228,4 pontos, quanto em Língua Portuguesa, com 213,0 pontos. Para TDI, Pará e Alagoas aparecem entre os maiores valores visíveis, com 50,1\% e 49,9\%, respectivamente. Esses exemplos evidenciam que a posição de uma UF depende do indicador analisado e que desempenho, fluxo e atraso escolar não formam uma única dimensão.
+A comparação entre UFs é feita por etapa e disciplina. A posição em um gráfico depende do indicador, do período e da série usada na ordenação. Os valores médios das duas etapas do IDEB descrevem as observações selecionadas, sem equivaler a um índice oficial único da UF.
 
 A página utiliza rankings separados para evitar transformar indicadores de escalas e significados distintos em uma medida única. Diferenças territoriais de desempenho também podem coexistir com condições sociais e educacionais distintas. Em um recorte específico do SAEB 2023 para o 5º ano de escolas públicas do Rio Grande do Norte, \citeonline{de2026desigualdades} identificaram diferenças significativas de proficiência entre escolas urbanas e rurais e ressaltaram sua coexistência com características territoriais e socioeconômicas. Embora se trate de outro recorte analítico, o estudo reforça a necessidade de contextualizar a leitura dos rankings.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-ideb-saeb.png}
+  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Desempenho educacional por Unidade Federativa no recorte exibido no dashboard.}
   \label{fig:dashboard-uf}
-  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
+  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
 \end{figure}
 \end{landscape}
 
@@ -87,19 +85,19 @@ A página utiliza rankings separados para evitar transformar indicadores de esca
 
 A parte superior da página mostra como Aprovação, Reprovação, Abandono e TDI variam ao longo do tempo. Na parte inferior, cada ponto representa uma UF no ano selecionado. Os gráficos relacionam a Taxa de Aprovação ao IDEB e à proficiência média do SAEB.
 
-A medida calcula a média aritmética das observações incluídas pelos filtros. Quando o painel mostra uma UF em um ano com as duas etapas selecionadas, a média pode reunir quatro valores: os de Língua Portuguesa e Matemática nos Anos Iniciais e nos Anos Finais. É uma medida descritiva do painel, sem ponderação pelo número de participantes e sem equivalência com um indicador oficial único do INEP.
+A dispersão do SAEB utiliza uma etapa e uma disciplina por vez. A medida comparável retorna vazio se houver mais de um valor em qualquer dessas duas dimensões do contexto. A configuração salva no PBIX seleciona Matemática, Anos Iniciais e 2011, sem seleção individual de UF. A leitura conserva o grão original da observação estadual.
 
-Na Figura~\ref{fig:dashboard-aprendizagem-fluxo}, os gráficos históricos mostram aumento da aprovação ao longo do período e redução de TDI, reprovação e abandono em diferentes intensidades. Os gráficos de dispersão, por sua vez, permitem observar associação descritiva entre níveis mais elevados de aprovação e valores mais altos de IDEB ou proficiência em parte das UFs.
+Cada ponto dos gráficos de dispersão representa uma UF no recorte do visual. As posições permitem ler a associação visual entre as variáveis de cada eixo. Essa leitura é descritiva e não foi convertida em um coeficiente de correlação.
 
 O IDEB combina informações de desempenho em avaliações com dados de fluxo escolar em sua composição \cite[p.~1--2]{inep2007notatecnicaideb}, o que torna esperada alguma proximidade entre aprovação e IDEB. \citeonline{dias2026avaliaccao} ressaltam que, embora o IDEB seja um instrumento relevante de diagnóstico e planejamento, sua condição de indicador sintético exige interpretação contextualizada, evitando reduzir a complexidade educacional a uma única medida. A dispersão entre aprovação e proficiência do SAEB, por sua vez, deve ser lida como associação descritiva, sem inferência causal.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-aprendizagem-fluxo.png}
+  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
   \caption{Aprendizagem e fluxo escolar por Unidade Federativa.}
   \label{fig:dashboard-aprendizagem-fluxo}
-  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
+  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
 \end{figure}
 \end{landscape}
 
@@ -107,25 +105,23 @@ O IDEB combina informações de desempenho em avaliações com dados de fluxo es
 
 A variação é a diferença entre o último e o primeiro valor disponível no intervalo selecionado. Cada diferença é expressa na unidade do indicador, conforme definido na metodologia.
 
-Na Figura~\ref{fig:dashboard-variacao}, o intervalo selecionado é 2007--2023. Entre as barras visíveis, Ceará apresenta a maior variação de IDEB, com 2,6 pontos, e também a maior variação de proficiência em Língua Portuguesa, com 60 pontos, além de 51 pontos em Matemática. Na Taxa de Aprovação, Alagoas aparece com aumento de 27 pontos percentuais. Esses valores descrevem diferença entre extremos observados no período e não uma taxa de crescimento relativa.
+A comparação usa exclusivamente anos com dados no intervalo escolhido. No SAEB, a análise mantém disciplina e etapa fixas. A diferença conserva seu sinal e é expressa em pontos de proficiência. A seleção com uma única edição disponível deixa a variação vazia.
 
-Os valores mostram que os indicadores variam em ritmos diferentes entre as UFs.
+Uma diferença entre extremos resume o saldo e pode ocultar oscilações intermediárias. Como exemplo calculado na Gold para 2007--2023, a Matemática nos Anos Finais em Minas Gerais passou de 251,51 para 250,43, uma diferença de $-1{,}08$ ponto. As séries anuais ou bienais fornecem o contexto para ler esse saldo e avaliar mudanças de cobertura.
 
 \begin{landscape}
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-variacao.png}
-  \caption{Variação dos indicadores por Unidade Federativa no intervalo 2007--2023.}
+  \fbox{\parbox{0.75\linewidth}{\centering Captura da revisão pós-banca pendente de confirmação no PBIX oficial.}}
+  \caption{Variação dos indicadores por Unidade Federativa.}
   \label{fig:dashboard-variacao}
-  \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
+  \legend{Fonte: Registro da pendência de documentação visual da revisão.}
 \end{figure}
 \end{landscape}
 
 \section{Análise da Taxa de Distorção Idade-Série}
 
-A Figura~\ref{fig:dashboard-tdi} apresenta a evolução anual, as médias por UF e por etapa e a variação por UF para Acre, Alagoas, Amazonas, Amapá, Bahia, Ceará e Distrito Federal. Nesse recorte, a TDI média é 28,0\%. A média passa de 39,5\% em 2007 para 18,5\% em 2023, uma variação de $-21{,}0$ pontos percentuais. Os Anos Iniciais registram 20,8\% e os Anos Finais, 35,2\%.
-
-Entre as sete UFs selecionadas, a Bahia tem a maior média, de 35,3\%, e o Ceará, a menor, de 20,2\%. A TDI diminuiu em todas elas, mas a queda teve intensidade diferente em cada UF.
+A Figura~\ref{fig:dashboard-tdi} apresenta a evolução anual, as médias por UF e etapa e a variação por UF para as 27 UFs, de 2007 a 2023.
 
 No recorte completo das 27 UFs, a TDI média é 24,9\%, com variação de $-18{,}3$ pontos percentuais entre 2007 e 2023. As médias por etapa são 17,5\% nos Anos Iniciais e 32,3\% nos Anos Finais. As variações são calculadas antes do arredondamento das médias para exibição.
 
@@ -135,7 +131,7 @@ Uma TDI menor indica que uma parcela menor dos estudantes está em situação de
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figs/dashboard-tdi.png}
-  \caption{Distorção idade-série em sete UFs selecionadas, de 2007 a 2023.}
+  \caption{Distorção idade-série nas 27 UFs, de 2007 a 2023.}
   \label{fig:dashboard-tdi}
   \legend{Fonte: Elaborado pelo autor a partir do dashboard do projeto (2026).}
 \end{figure}
@@ -147,7 +143,7 @@ A população analítica da PND contém 759.140 registros, classificados pela no
 
 O nível Básico concentra a maior parcela dos registros, enquanto o Adequado representa menos de um quarto da população selecionada. A agregação dos dois níveis superiores deve ser lida em conjunto com essa distribuição, pois o percentual de 64,97\% não indica desempenho homogêneo. As médias objetiva e geral são aproximadamente 57,5 e 57,34, respectivamente.
 
-As contagens incluem os registros selecionados com presença válida e resultados completos. O total se refere ao recorte analítico, e os registros não permitem contar pessoas únicas. As distribuições por UF e município mostram onde a prova foi aplicada. Esses campos não identificam a residência do participante.
+O arquivo original contém 1.087.359 registros. Destes, 328.207 não têm os cinco campos de resultado completos. Dos 759.152 completos, 12 ficam fora pelo código de presença. O critério aplicado resulta nos 759.140 registros analíticos. A revisão comparou taxas de exclusão por UF de aplicação e área, sem imputar notas. Na população original do arquivo, as taxas de exclusão variaram entre 21,44\% e 37,32\% nas UFs e entre 27,46\% e 40,65\% nas áreas exibidas após a supressão de grupos pequenos. Reintroduzir resultados indisponíveis inviabilizaria uma comparação válida da distribuição dos níveis. O total se refere ao recorte analítico, e os registros não permitem contar pessoas únicas. As distribuições por UF e município mostram onde a prova foi aplicada. Esses campos não identificam a residência do participante.
 
 A Figura~\ref{fig:dashboard-pnd} apresenta a distribuição dos níveis por nota geral e os recortes por UF e área. Nos filtros testados, Minas Gerais apresentou 64.904 registros, e Minas Gerais com Pedagogia, 39.917, em correspondência com a Gold. Esses recortes demonstram o detalhamento da população selecionada, sem atribuir suas diferenças a fatores explicativos externos.
 \begin{landscape}
@@ -164,4 +160,4 @@ A Figura~\ref{fig:dashboard-pnd} apresenta a distribuição dos níveis por nota
 
 Os painéis mostram tendências de melhora e diferenças entre UFs e etapas. O panorama resume as trajetórias. Os rankings, as variações e os recortes por etapa mostram diferenças que se perdem em uma única média. Cada resultado deve ser lido com os filtros que definem o recorte exibido.
 
-A distorção idade-série persiste, sobretudo nos Anos Finais, mesmo com a melhora observada nos indicadores históricos. A PND descreve o desempenho em uma avaliação docente separada e não explica a evolução dos indicadores escolares. Os painéis ajudam a localizar diferenças e a formular perguntas para outras investigações. A interpretação permanece descritiva e segue os limites da Seção~\ref{sec:limitacoes-metodologicas}.
+A distorção idade-série persiste, sobretudo nos Anos Finais, mesmo com a melhora observada nos indicadores históricos. A PND descreve o desempenho em uma avaliação docente separada e não explica a evolução dos indicadores escolares. Os painéis ajudam a localizar diferenças e a formular perguntas para outras investigações. A integração de bases oficiais e a demonstração visual aproximam o trabalho do Ecoedu.PB \cite{branco2024ecoedu}. A documentação de contratos e a comparação binária das saídas acrescentam evidência de repetibilidade no ambiente registrado, em uma abordagem por camadas também explorada para outras bases educacionais por \citeonline{sousa2025automacao}. A interpretação permanece descritiva e segue os limites da Seção~\ref{sec:limitacoes-metodologicas}.

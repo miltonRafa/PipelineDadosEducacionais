@@ -10,9 +10,26 @@ Os resultados mostram tendências de melhora em parte dos indicadores, diferenç
 
 O trabalho entregou um pipeline executável, regras de harmonização documentadas, registros de proveniência e um modelo analítico reutilizável. A Seção~\ref{sec:resultados-tecnicos} mostra como esses produtos foram avaliados quanto à integridade dos insumos, à cobertura histórica, à correspondência entre camadas e à integridade referencial no recorte estudado.
 
-Os painéis apresentam os indicadores históricos e os níveis oficiais da PND calculados pela nota geral. As medidas correspondem às expressões extraídas do PBIX e aos recortes conferidos na Gold. Os painéis apoiam a análise descritiva. O estudo não avaliou sua usabilidade com usuários nem o impacto sobre decisões educacionais.
+Os painéis apresentam os indicadores históricos e os níveis oficiais da PND calculados pela nota geral. As 30 expressões extraídas do modelo semântico correspondem ao arquivo DAX. Consultas ao PBIX e recálculos com a Gold deram evidência complementar nos contextos avaliados. Os painéis apoiam a análise descritiva. O estudo não avaliou sua usabilidade com usuários nem o impacto sobre decisões educacionais.
 
 Os artefatos examinados demonstram a caracterização das fontes (a), a harmonização com proveniência (c) e a modelagem dimensional (d). A aquisição em modo HTTP e a execução até a Gold demonstram o fluxo automatizado (b). Os controles e as execuções isoladas sustentam a avaliação da consistência e da reprodução (e) nas condições registradas. Quanto às medidas e aos painéis (f), a avaliação cobriu o modelo e os recortes selecionados, de modo que a demonstração permanece parcial e deixa em aberto outras interações e a avaliação de uso.
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Objetivos específicos e evidências da avaliação.}
+\label{tab:objetivos-evidencias}
+\begin{tabular}{|p{2.3cm}|p{4.6cm}|p{3.55cm}|p{2.8cm}|}
+\hline
+\textbf{Objetivo} & \textbf{Procedimento e evidência} & \textbf{Contribuição e resultado} & \textbf{Limitação e seção} \\ \hline
+(a) Caracterizar fontes & Inventário de arquivos e registro dos leiautes, grãos e recortes. & Identificação das entradas e edições físicas. & Cobertura do recorte. Seção~\ref{sec:fontes-coleta}. \\ \hline
+(b) Automatizar aquisição e ingestão & Manifesto SHA-256 e execuções isoladas. & Arquivos conferidos e fluxo executado até a Gold. & Limite de HTTPS. Seção~\ref{sec:testes-reproducao}. \\ \hline
+(c) Transformar e harmonizar & Mapeamento por edição e trilha do Acre em 2007. & Correspondência da observação de 78,3\%. & Diferenças históricas de população. Seção~\ref{sec:resultados-tecnicos}. \\ \hline
+(d) Estruturar o modelo & Validação de grão, chaves e integridade referencial. & Cinco fatos e cinco dimensões validadas. & PND permanece separada. Seção~\ref{sec:modelagem-dados}. \\ \hline
+(e) Avaliar consistência e rastreabilidade & Testes, validadores e comparação por SHA-256. & Reprodução binária verificada até a Gold. & Execução no ambiente do projeto. Seção~\ref{sec:resultados-tecnicos}. \\ \hline
+(f) Desenvolver medidas e painéis & Consulta ao PBIX, recálculo e análise de recortes. & Evidência numérica e estrutural das medidas. & Avaliação parcial da interface. Seção~\ref{sec:resultados-tecnicos}. \\ \hline
+\end{tabular}
+\legend{Fonte: Elaborado pelo autor com base nas verificações do projeto.}
+\end{table}
 
 \section{Trabalhos Futuros}
 
