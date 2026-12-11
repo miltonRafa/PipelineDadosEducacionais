@@ -1,6 +1,6 @@
 ; Instalador Windows. Requer Inno Setup 6 e o build PyInstaller em dist/.
 #define AppName "Pipeline de Dados Educacionais"
-#define AppVersion "1.2.4"
+#define AppVersion "1.2.5"
 #define AppPublisher "Milton Rafael"
 #define AppURL "https://github.com/miltonRafa/PipelineDadosEducacionais"
 #define PbixFile "analise_indicadores_PND_oficial.pbix"
@@ -24,10 +24,14 @@ ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
 WizardStyle=modern
 LicenseFile=..\LICENSE
+#ifdef Authenticode
+SignTool=PipelineAuthenticode
+SignedUninstaller=yes
+#endif
 
 [Files]
 ; Código, documentação e PBIX permanecem disponíveis para abertura no VS Code.
-Source: "..\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: ".git\*,.venv\*,__pycache__\*,data\raw\*,data\bronze\*,data\gold\*,data\execucoes\*,data\relatorios\*,build\*,dist\*,output\windows\*"
+Source: "..\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: ".git\*,.venv\*,.pytest_cache,.pytest_cache\*,__pycache__\*,data\raw\*,data\bronze\*,data\gold\*,data\execucoes\*,data\relatorios\*,build\*,dist\*,output\windows\*"
 ; Runtime sem Python instalado no computador do usuário.
 Source: "..\dist\PipelineEducacional\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 

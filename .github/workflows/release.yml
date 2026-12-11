@@ -68,6 +68,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
           test -f "docs/release_${RELEASE_TAG}.md"
           test -f output/pdf/Template_TCC_UEMG_pos_banca_final.pdf
+          test -f prints/aplicativo-windows-tela-inicial.png
 
       - name: Baixar instalador Windows
         uses: actions/download-artifact@v4
@@ -100,6 +101,7 @@ jobs:
 
           gh release upload "${RELEASE_TAG}" \
             output/pdf/Template_TCC_UEMG_pos_banca_final.pdf \
+            prints/aplicativo-windows-tela-inicial.png \
             --clobber
 
           gh release upload "${RELEASE_TAG}" \

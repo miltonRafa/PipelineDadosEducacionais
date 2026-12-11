@@ -11,6 +11,7 @@ import json
 import os
 import re
 import runpy
+import shutil
 import subprocess
 import sys
 import threading
@@ -33,12 +34,13 @@ except ModuleNotFoundError:  # Permite executar o worker em ambientes mínimos.
 
 
 APP_NAME = "Pipeline de Dados Educacionais"
-APP_VERSION = "1.2.4"
+APP_VERSION = "1.2.5"
 GITHUB_URL = "https://github.com/miltonRafa/PipelineDadosEducacionais"
 SUPPORT_EMAIL = "miltonrs.dev@gmail.com"
 WORKER_FLAG = "--pipeline-worker"
 PROJECT_ROOT_ENV = "PIPELINE_EDUCACIONAL_ROOT"
 PBIX_RELATIVE = Path("powerbi/pbix/analise_indicadores_PND_oficial.pbix")
+STORE_MARKER = "store-package-version.txt"
 LAYER_TOTALS = {"Raw": 1, "Bronze": 12, "Silver": 10, "Gold": 13}
 
 
@@ -56,6 +58,30 @@ def project_root() -> Path:
                 return candidate
         return executable_root
     return Path(__file__).resolve().parents[1]
+
+
+def store_payload() -> Path | None:
+    if getattr(sys, "frozen", False):
+        payload = Path(sys.executable).resolve().parent / "project"
+        if (payload / STORE_MARKER).is_file():
+            return payload
+    return None
+
+
+def prepare_store_workspace(payload: Path, workspace: Path) -> None:
+    version = (payload / STORE_MARKER).read_text(encoding="utf-8")
+    installed_version = workspace / STORE_MARKER
+    if (not (workspace / "src/pipeline.py").is_file()
+            or not installed_version.is_file()
+            or installed_version.read_text(encoding="utf-8") != version):
+        for directory in ("src", "scripts", "docs"):
+            shutil.copytree(payload / directory, workspace / directory, dirs_exist_ok=True)
+        shutil.copyfile(payload / "LICENSE", workspace / "LICENSE")
+        installed_version.write_text(version, encoding="utf-8")
+    panel = workspace / PBIX_RELATIVE
+    if not panel.exists():
+        panel.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(payload / PBIX_RELATIVE, panel)
 
 
 def is_inside_project(path: Path, root: Path) -> bool:
@@ -1046,7 +1072,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         webbrowser.open(link)
 
     def _create_pbix_shortcut_if_possible(self) -> None:
-        if os.name != "nt":
+        if os.name != "nt" or store_payload() is not None:
             return
         pbix = self.root_path / PBIX_RELATIVE
         if not pbix.is_file():
@@ -1082,7 +1108,17 @@ def main() -> None:
             "Tkinter não está disponível. Use o executável Windows empacotado "
             "ou instale o componente Tk do Python."
         )
-    os.environ.setdefault(PROJECT_ROOT_ENV, str(project_root()))
+    payload = store_payload()
+    if payload is not None:
+        workspace = Path.home() / "PipelineDadosEducacionais"
+        try:
+            prepare_store_workspace(payload, workspace)
+        except OSError as exc:
+            messagebox.showerror(APP_NAME, f"Não foi possível preparar a pasta do pipeline.\n\n{exc}")
+            return
+        os.environ[PROJECT_ROOT_ENV] = str(workspace)
+    else:
+        os.environ.setdefault(PROJECT_ROOT_ENV, str(project_root()))
     app = PipelineApp()
     app.mainloop()
 
