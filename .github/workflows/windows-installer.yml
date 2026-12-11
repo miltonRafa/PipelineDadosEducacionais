@@ -1,0 +1,38 @@
+name: Gerar instalador Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Obter projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Instalar dependências de empacotamento
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+          python -m pip install pyinstaller
+          choco install innosetup --no-progress --yes
+
+      - name: Gerar instalador
+        shell: pwsh
+        run: .\desktop\build_windows.ps1 -SkipDependencies
+
+      - name: Publicar artefato do instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-pipeline-dados-educacionais
+          path: output/windows/InstalarPipelineDadosEducacionais_*.exe
+          if-no-files-found: error

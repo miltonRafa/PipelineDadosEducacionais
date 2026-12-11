@@ -94,6 +94,15 @@ registros (64,97%). Essa classificação não representa aprovação em concurso
 Esses controles apoiam a análise e a rastreabilidade, mas não substituem a
 avaliação metodológica nem eliminam toda possibilidade de erro.
 
+## Aplicativo Windows
+
+O projeto também possui um aplicativo Windows empacotável, destinado a executar
+o download, o pipeline e as validações sem VS Code, Python ou Git instalados no
+computador do usuário. O instalador usa `C:\PipelineDadosEducacionais` como
+diretório padrão, cria atalhos para o aplicativo e para o PBIX e mantém os
+arquivos-fonte disponíveis para abertura no VS Code. As instruções de geração
+estão em [desktop/README.md](desktop/README.md).
+
 O painel tem sete páginas. O PBIX é o artefato oficial do painel. A revisão
 pós-banca documenta **30 medidas DAX** no [arquivo DAX](powerbi/medidas_power_bi.dax).
 
@@ -173,7 +182,15 @@ python src/pipeline.py full
 ```
 
 O comando verifica a Raw antes das 35 etapas e interrompe a execução se os
-insumos não passarem. Para conferir os comandos disponíveis sem processar os
+insumos não passarem. Ao concluir, o terminal apresenta uma seção
+`EVIDÊNCIAS DE VALIDAÇÃO DA EXECUÇÃO`, com cada controle de dados aprovado,
+a duração, o objeto validado, o método de conferência, o identificador da
+execução e o caminho do registro rastreável. Assim, uma pessoa que acompanha
+o terminal consegue identificar o que foi validado e como cada controle foi
+feito. O mesmo conteúdo é salvo em Markdown, no caminho informado ao final do
+terminal como `Relatorio salvo em: ...`. Ela comprova os validadores de dados
+executados naquele processamento; os testes de software são uma verificação
+separada. Para conferir os comandos disponíveis sem processar os
 dados, use `python src/pipeline.py --list` ou
 `python src/pipeline.py full --dry-run`.
 

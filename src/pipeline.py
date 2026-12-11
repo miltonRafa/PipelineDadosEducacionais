@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +21,12 @@ from src import publicacao
 class Step:
     name: str
     script: str
+
+
+@dataclass(frozen=True)
+class CompletedStep:
+    step: Step
+    duration_seconds: float
 
 
 RAW_PREFLIGHT = Step("Raw - verificacao de integridade", "scripts/gerar_manifesto_raw.py")
@@ -77,8 +86,88 @@ COMMANDS = {
     "full": BRONZE_STEPS + SILVER_STEPS + GOLD_BUILD_STEPS + VALIDATE_GOLD_STEPS,
 }
 
+VALIDATION_CATALOG = {
+    "scripts/gerar_manifesto_raw.py": (
+        "Os 54 insumos oficiais esperados na camada Raw.",
+        "Confere caminhos únicos, presença dos arquivos e hashes SHA-256 contra o manifesto aprovado.",
+    ),
+    "src/bronze/rendimento/validar_bronze_rendimento.py": (
+        "A cópia técnica do Rendimento Escolar na Bronze.",
+        "Compara estrutura, valores e metadados de origem com os arquivos Raw.",
+    ),
+    "src/bronze/tdi/validar_bronze_tdi.py": (
+        "A cópia técnica da TDI na Bronze.",
+        "Compara estrutura, valores e metadados de origem com os arquivos Raw.",
+    ),
+    "src/bronze/ideb/validar_bronze_ideb.py": (
+        "A cópia técnica do IDEB na Bronze.",
+        "Confere abas, cabeçalhos, valores, linhas de origem e hash do arquivo Raw.",
+    ),
+    "src/bronze/saeb/validar_bronze_saeb.py": (
+        "Os microdados históricos do SAEB na Bronze.",
+        "Confere inventário, esquema, valores, metadados de origem e hashes dos arquivos Raw.",
+    ),
+    "src/bronze/saeb/validar_bronze_saeb_resultados_2023.py": (
+        "O agregado oficial do SAEB 2023 por UF na Bronze.",
+        "Confere o layout oficial, os estratos públicos, os valores e a rastreabilidade até a fonte Raw.",
+    ),
+    "src/bronze/pnd/validar_bronze_pnd.py": (
+        "Os microdados da PND 2025 na Bronze.",
+        "Confere estrutura, linhas, campos técnicos e rastreabilidade em relação ao arquivo Raw.",
+    ),
+    "src/silver/rendimento/validar_silver_rendimento.py": (
+        "O recorte público e harmonizado de Rendimento Escolar na Silver.",
+        "Valida domínio, grão, completude, valores e rastreabilidade em relação à Bronze.",
+    ),
+    "src/silver/tdi/validar_silver_tdi.py": (
+        "O recorte público e harmonizado de TDI na Silver.",
+        "Valida domínio, grão, completude, valores e rastreabilidade em relação à Bronze.",
+    ),
+    "src/silver/ideb/validar_silver_ideb.py": (
+        "O recorte público e harmonizado de IDEB na Silver.",
+        "Valida domínio, grão, completude, valores e rastreabilidade em relação à Bronze.",
+    ),
+    "src/silver/saeb/validar_silver_saeb.py": (
+        "Os resultados oficiais do SAEB selecionados na Silver.",
+        "Compara os registros com a Bronze e valida domínio, grão, recorte e rastreabilidade.",
+    ),
+    "src/silver/pnd/validar_silver_pnd.py": (
+        "A população analítica da PND 2025 na Silver.",
+        "Valida elegibilidade, notas, classificação, áreas, completude e rastreabilidade em relação à Bronze.",
+    ),
+    "src/gold/dimensoes/validar_dimensoes.py": (
+        "As dimensões analíticas de UF, tempo, etapa, área e município.",
+        "Confere esquema, domínio de códigos, cardinalidade e unicidade das chaves.",
+    ),
+    "src/gold/rendimento/validar_fato_rendimento.py": (
+        "A fato analítica de Rendimento Escolar na Gold.",
+        "Compara valores com a Silver e confere estrutura, grão e integridade com as dimensões.",
+    ),
+    "src/gold/tdi/validar_fato_tdi.py": (
+        "A fato analítica de TDI na Gold.",
+        "Compara valores com a Silver e confere estrutura, grão e integridade com as dimensões.",
+    ),
+    "src/gold/ideb/validar_fato_ideb.py": (
+        "A fato analítica de IDEB na Gold.",
+        "Compara valores com a Silver e confere estrutura, grão e integridade com as dimensões.",
+    ),
+    "src/gold/saeb/validar_fato_saeb.py": (
+        "A fato analítica de SAEB na Gold.",
+        "Compara proficiências oficiais com a Silver e confere estrutura, grão e integridade dimensional.",
+    ),
+    "src/gold/pnd/validar_fato_pnd.py": (
+        "A fato analítica da PND 2025 na Gold.",
+        "Compara resultados com a Silver e confere notas, classificação, grão e integridade dimensional.",
+    ),
+    "src/gold/validar_gold.py": (
+        "O conjunto publicado da Gold, consumido pelo Power BI.",
+        "Confere todas as dimensões e fatos: esquema, contagens, domínios, chaves e integridade referencial.",
+    ),
+}
 
-def run_step(step: Step, dry_run: bool, *args: str, workdir=None) -> None:
+
+def run_step(step: Step, dry_run: bool, *args: str, workdir=None) -> float:
+    """Executa uma etapa e devolve sua duração somente se ela for aprovada."""
     script = ROOT / step.script
 
     if not script.is_file():
@@ -91,11 +180,159 @@ def run_step(step: Step, dry_run: bool, *args: str, workdir=None) -> None:
     print("=" * 100)
 
     if dry_run:
-        return
+        return 0.0
 
     environment = os.environ.copy()
     environment.setdefault("PYTHONIOENCODING", "utf-8")
+    started = perf_counter()
     subprocess.run(command, cwd=workdir or ROOT, check=True, env=environment)
+    duration = perf_counter() - started
+    print(f"[OK] {step.name} ({duration:.1f}s)")
+    return duration
+
+
+def is_data_validation(step: Step) -> bool:
+    return step == RAW_PREFLIGHT or "validar_" in step.script
+
+
+def validation_details(step: Step) -> tuple[str, str]:
+    try:
+        return VALIDATION_CATALOG[step.script]
+    except KeyError as exc:
+        raise RuntimeError(f"Controle sem descrição pública: {step.script}") from exc
+
+
+def expected_validation_count(command: str) -> int:
+    if command == "validate-gold":
+        return 1
+
+    steps = COMMANDS[command]
+    if command == "gold":
+        steps = [
+            *[step for step in BRONZE_STEPS + SILVER_STEPS if "validar_" in step.script],
+            *steps,
+        ]
+    return 1 + sum(is_data_validation(step) for step in steps)
+
+
+def write_validation_report(command: str, completed: list[CompletedStep]) -> Path:
+    """Registra em Markdown as evidências produzidas por um comando concluído."""
+    validations = [result for result in completed if is_data_validation(result.step)]
+    duration = sum(result.duration_seconds for result in completed)
+    generated_at = datetime.now(timezone.utc)
+    reports = ROOT / "data" / "relatorios"
+    reports.mkdir(parents=True, exist_ok=True)
+    report = reports / (
+        f"validacao_{command}_{generated_at.strftime('%Y%m%dT%H%M%S%fZ')}.md"
+    )
+
+    lines = [
+        "# Relatório de validação do pipeline",
+        "",
+        "- **Resultado:** APROVADO",
+        f"- **Comando executado:** `{command}`",
+        f"- **Gerado em (UTC):** {generated_at.isoformat()}",
+        f"- **Etapas aprovadas:** {len(completed)}",
+        (
+            "- **Controles de dados aprovados:** "
+            f"{len(validations)} de {expected_validation_count(command)}"
+        ),
+        f"- **Duração das etapas:** {duration:.1f} s",
+        "",
+        "## Etapas executadas",
+        "",
+        "| Resultado | Etapa | Script | Duração |",
+        "|---|---|---|---:|",
+        *[
+            (
+                f"| APROVADO | {result.step.name} | `{result.step.script}` | "
+                f"{result.duration_seconds:.1f} s |"
+            )
+            for result in completed
+        ],
+        "",
+        "## Controles de dados executados",
+        "",
+        (
+            "Cada item abaixo foi aprovado porque o script de validação foi concluído "
+            "sem divergências ou exceções."
+        ),
+        "",
+    ]
+    for result in validations:
+        what, how = validation_details(result.step)
+        lines.extend([
+            f"### APROVADO — {result.step.name}",
+            "",
+            f"- **Script:** `{result.step.script}`",
+            f"- **O que foi validado:** {what}",
+            f"- **Como foi validado:** {how}",
+            f"- **Duração:** {result.duration_seconds:.1f} s",
+            "",
+        ])
+
+    latest = ROOT / "data" / "execucoes" / "ultima.json"
+    if latest.is_file():
+        record = json.loads(latest.read_text(encoding="utf-8"))
+        lines.extend([
+            "## Rastreabilidade da execução",
+            "",
+            f"- **Identificador registrado:** `{record.get('id', 'nao informado')}`",
+            f"- **Registro operacional:** `{latest}`",
+            "",
+        ])
+
+    lines.extend([
+        "## Limite deste relatório",
+        "",
+        (
+            "Este relatório registra a validação de dados executada pelo comando. "
+            "Os testes automatizados de software não são executados por este comando; "
+            "eles devem ser rodados separadamente com "
+            "`python -m unittest discover -s tests -v`."
+        ),
+        "",
+    ])
+    report.write_text("\n".join(lines), encoding="utf-8")
+    return report.resolve()
+
+
+def print_execution_evidence(
+    command: str,
+    completed: list[CompletedStep],
+    report: Path | None = None,
+) -> None:
+    """Resume no terminal os controles que aprovaram a execução atual."""
+    validations = [result for result in completed if is_data_validation(result.step)]
+    duration = sum(result.duration_seconds for result in completed)
+
+    print("=" * 100)
+    print("EVIDENCIAS DE VALIDACAO DA EXECUCAO")
+    print(f"Comando: {command}")
+    print(f"Etapas aprovadas: {len(completed)}")
+    print(
+        "Controles de dados aprovados: "
+        f"{len(validations)} de {expected_validation_count(command)}"
+    )
+    print(f"Duracao das etapas: {duration:.1f}s")
+    for result in validations:
+        what, how = validation_details(result.step)
+        print(f"[APROVADO] {result.step.name} ({result.duration_seconds:.1f}s)")
+        print(f"  O que foi validado: {what}")
+        print(f"  Como foi validado: {how}")
+
+    latest = ROOT / "data" / "execucoes" / "ultima.json"
+    if latest.is_file():
+        record = json.loads(latest.read_text(encoding="utf-8"))
+        print(f"Identificador de execucao registrado: {record.get('id', 'nao informado')}")
+        print(f"Registro rastreavel: {latest}")
+
+    print("Aprovado significa que o controle foi concluido sem divergencias ou excecoes.")
+    print("Testes automatizados de software nao sao executados por este comando.")
+    print("Execute 'python -m unittest discover -s tests -v' para verifica-los separadamente.")
+    if report is not None:
+        print(f"Relatorio salvo em: {report}")
+    print("=" * 100)
 
 
 def list_commands() -> None:
@@ -147,6 +384,7 @@ def main() -> None:
     required = [step.script for step in BRONZE_STEPS + SILVER_STEPS + GOLD_BUILD_STEPS
                 + VALIDATE_GOLD_STEPS if "validar_" in step.script]
     if args.command == "validate-gold" and not args.dry_run:
+        completed: list[CompletedStep] = []
         with publicacao.execution_lock(ROOT):
             publicacao.recover(ROOT)
             publication = publicacao.verify(ROOT, required, args.last_valid)
@@ -158,7 +396,10 @@ def main() -> None:
                     ROOT, publication, DICIONARIO_RELATIVE
                 )
                 validation_args.extend(["--pnd-dictionary", str(dictionary)])
-            run_step(VALIDATE_GOLD_STEPS[0], False, *validation_args)
+            duration = run_step(VALIDATE_GOLD_STEPS[0], False, *validation_args)
+            completed.append(CompletedStep(VALIDATE_GOLD_STEPS[0], duration))
+        report = write_validation_report(args.command, completed)
+        print_execution_evidence(args.command, completed, report)
         return
     if args.dry_run:
         if args.command == "full":
@@ -170,18 +411,26 @@ def main() -> None:
     steps = COMMANDS[args.command]
     if args.command == "gold":
         steps = [s for s in BRONZE_STEPS + SILVER_STEPS if "validar_" in s.script] + steps
+    completed: list[CompletedStep] = []
+
     def run_isolated(step, work):
         if step is None:
-            run_step(RAW_PREFLIGHT, False, "--check")
+            duration = run_step(RAW_PREFLIGHT, False, "--check")
+            completed.append(CompletedStep(RAW_PREFLIGHT, duration))
         elif step in VALIDATE_GOLD_STEPS:
-            run_step(step, False, "--structure-only", workdir=work)
+            duration = run_step(step, False, "--structure-only", workdir=work)
+            completed.append(CompletedStep(step, duration))
         else:
-            run_step(step, False, workdir=work)
+            duration = run_step(step, False, workdir=work)
+            completed.append(CompletedStep(step, duration))
+
     publicacao.execute(ROOT, args.command, steps, required, run_isolated)
 
     print("=" * 100)
     print(f"Pipeline concluido: {args.command}")
     print("=" * 100)
+    report = write_validation_report(args.command, completed)
+    print_execution_evidence(args.command, completed, report)
 
 
 if __name__ == "__main__":

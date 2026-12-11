@@ -21,6 +21,9 @@ __pycache__/
 
 # Artefatos temporarios
 tmp/
+build/
+dist/
+output/windows/
 
 # Materiais internos e copias de trabalho
 docs/auditoria/

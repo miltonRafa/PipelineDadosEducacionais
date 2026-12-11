@@ -6,6 +6,7 @@ import io
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from contextlib import redirect_stdout
@@ -88,6 +89,63 @@ class PipelineContractsTest(unittest.TestCase):
         run.assert_called_once()
         self.assertEqual(run.call_args.args[0], check_command)
         self.assertTrue(run.call_args.kwargs["check"])
+
+    def test_execution_evidence_separates_data_validation_from_software_tests(self) -> None:
+        pipeline = load_pipeline_module()
+        completed = [
+            pipeline.CompletedStep(pipeline.RAW_PREFLIGHT, 1.2),
+            pipeline.CompletedStep(pipeline.BRONZE_STEPS[0], 2.3),
+            pipeline.CompletedStep(pipeline.BRONZE_STEPS[1], 3.4),
+        ]
+        output = io.StringIO()
+        with redirect_stdout(output):
+            pipeline.print_execution_evidence("bronze", completed, Path("/tmp/relatorio.md"))
+
+        evidence = output.getvalue()
+        self.assertIn("Etapas aprovadas: 3", evidence)
+        self.assertIn("Controles de dados aprovados: 2", evidence)
+        self.assertIn("[APROVADO] Raw - verificacao de integridade", evidence)
+        self.assertIn("[APROVADO] Bronze Rendimento - validacao", evidence)
+        self.assertIn("O que foi validado: Os 54 insumos oficiais", evidence)
+        self.assertIn("Como foi validado: Confere caminhos únicos", evidence)
+        self.assertIn("Testes automatizados de software nao sao executados", evidence)
+        self.assertIn("Relatorio salvo em: /tmp/relatorio.md", evidence)
+
+    def test_every_data_validation_has_a_public_description(self) -> None:
+        pipeline = load_pipeline_module()
+        steps = [
+            pipeline.RAW_PREFLIGHT,
+            *[
+                step
+                for step in pipeline.BRONZE_STEPS + pipeline.SILVER_STEPS
+                + pipeline.GOLD_BUILD_STEPS + pipeline.VALIDATE_GOLD_STEPS
+                if pipeline.is_data_validation(step)
+            ],
+        ]
+        missing = [step.script for step in steps if step.script not in pipeline.VALIDATION_CATALOG]
+        self.assertEqual(missing, [])
+
+    def test_validation_report_contains_controls_and_traceability(self) -> None:
+        pipeline = load_pipeline_module()
+        completed = [
+            pipeline.CompletedStep(pipeline.RAW_PREFLIGHT, 1.2),
+            pipeline.CompletedStep(pipeline.BRONZE_STEPS[1], 3.4),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            state = root / "data" / "execucoes" / "ultima.json"
+            state.parent.mkdir(parents=True)
+            state.write_text('{"id": "execucao-teste"}', encoding="utf-8")
+            with patch.object(pipeline, "ROOT", root):
+                report = pipeline.write_validation_report("bronze", completed)
+                content = report.read_text(encoding="utf-8")
+
+            self.assertTrue(report.is_file())
+        self.assertIn("**Resultado:** APROVADO", content)
+        self.assertIn("## Etapas executadas", content)
+        self.assertIn("APROVADO — Raw - verificacao de integridade", content)
+        self.assertIn("APROVADO — Bronze Rendimento - validacao", content)
+        self.assertIn("execucao-teste", content)
 
 
 class ManifestContractsTest(unittest.TestCase):
