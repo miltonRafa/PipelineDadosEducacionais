@@ -3,12 +3,17 @@
 from pathlib import Path
 
 from PyInstaller.utils.hooks import collect_all
+from PyInstaller.utils.hooks.tcl_tk import tcltk_info
 
 
 # SPECPATH points to the directory containing this spec file (desktop/).
 # Its parent is the repository root.
 ROOT = Path(SPECPATH).parent
 datas, binaries, hiddenimports = [], [], []
+datas += [
+    (source, str(Path(destination).parent))
+    for destination, source, _ in tcltk_info.data_files
+]
 
 # Os scripts são executados dinamicamente pelo worker; por isso as bibliotecas
 # usadas pelo pipeline precisam entrar explicitamente no runtime congelado.
