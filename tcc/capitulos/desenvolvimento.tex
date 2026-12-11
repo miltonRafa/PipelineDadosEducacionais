@@ -272,6 +272,14 @@ Cada execução trabalha em um diretório próprio. O pipeline só publica a Gol
 
 Os testes automatizados usam dados de teste para conferir as regras do software, detectar regressões e simular falhas. Os validadores complementam esses testes ao conferir os dados reais. Para verificar a reprodução, comparam-se os caminhos e os hashes dos arquivos gerados em execuções isoladas. O Apêndice~\ref{ap:qualidade} descreve os controles e o que cada um permite verificar.
 
+\subsection{Distribuição assistida no Windows}
+
+Como complemento à execução por linha de comando, o projeto disponibiliza um aplicativo Windows empacotado. O instalador contém o executável, o código do projeto, as dependências necessárias e a estrutura de diretórios usada pelo Power BI; portanto, o usuário não precisa instalar Python, Git ou um ambiente de desenvolvimento. A instalação padrão utiliza o diretório \texttt{C:\\PipelineDadosEducacionais}.
+
+Para o usuário final, o instalador é disponibilizado como ativo de uma versão na página de Releases, acessível em \url{https://github.com/miltonRafa/PipelineDadosEducacionais/releases/latest}. O procedimento é: (a) abrir a versão mais recente; (b) expandir \textit{Assets}; e (c) baixar \texttt{InstalarPipelineDadosEducacionais\_*.exe}. Após a instalação, o aplicativo permite baixar os 54 insumos, executar o pipeline e abrir os relatórios gerados. O botão de pipeline completo permanece condicionado à presença dos arquivos Raw, e o fluxo combinado realiza a aquisição antes do processamento.
+
+O código-fonte e os registros de versão permanecem como evidências no repositório. O executável não é incorporado ao PDF do TCC; ele é disponibilizado separadamente para preservar a legibilidade do trabalho e permitir sua substituição por uma nova versão.
+
 \section{Ferramentas utilizadas}
 
 O processamento usa Python e as bibliotecas de \texttt{requirements.txt}, entre elas Pandas, NumPy, PyArrow e leitores de planilhas em diferentes formatos. As camadas derivadas armazenam as tabelas em Parquet. O Git registra as versões, e os notebooks Jupyter demonstram o processamento. No Power BI Desktop, o Power Query conecta o modelo à Gold, e o DAX define as medidas usadas nos painéis.

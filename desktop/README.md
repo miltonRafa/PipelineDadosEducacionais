@@ -34,6 +34,16 @@ O build usa PyInstaller no modo *one-folder* para incorporar o runtime e as
 bibliotecas analíticas. Por isso o instalador é grande, mas o usuário final não
 precisa instalar Python, VS Code ou Git.
 
+## Obter o instalador publicado
+
+Para uso normal, baixe o instalador na versão mais recente do projeto:
+
+https://github.com/miltonRafa/PipelineDadosEducacionais/releases/latest
+
+Na seção **Assets**, baixe `InstalarPipelineDadosEducacionais_*.exe` e execute-o
+no Windows 64 bits. O instalador cria `C:\PipelineDadosEducacionais` e não exige
+Python, Git ou VS Code.
+
 ## Gerar pelo GitHub Actions
 
 Se você não tiver acesso ao computador usado para o desenvolvimento, não é
@@ -43,9 +53,16 @@ workflow que recria o instalador em um servidor Windows do GitHub:
 1. Abra a aba **Actions** no repositório do GitHub.
 2. Selecione **Gerar instalador Windows**.
 3. Clique em **Run workflow** e confirme a branch.
-4. Quando terminar, abra a execução concluída e baixe o artefato
+4. Quando terminar, abra a execução concluída "Publicar artefado do instalador" e baixe o artefato
    `instalador-pipeline-dados-educacionais`.
 
 O artefato contém o arquivo `InstalarPipelineDadosEducacionais_*.exe`. As
 pastas `build/`, `dist/` e `output/windows/` são saídas geradas e permanecem
 fora do Git.
+
+Link direto do workflow:
+
+https://github.com/miltonRafa/PipelineDadosEducacionais/actions/workflows/windows-installer.yml
+
+O artefato do Actions e temporario e pode exigir autenticacao no GitHub. Para
+uma distribuicao permanente, publique o instalador como ativo de uma Release.
