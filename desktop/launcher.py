@@ -38,15 +38,17 @@ PBIX_RELATIVE = Path("powerbi/pbix/analise_indicadores_PND_oficial.pbix")
 
 
 def project_root() -> Path:
+    def has_pipeline(root: Path) -> bool:
+        return (root / "src" / "pipeline.py").is_file()
+
     configured = os.environ.get(PROJECT_ROOT_ENV)
-    if configured:
+    if configured and has_pipeline(Path(configured).resolve()):
         return Path(configured).resolve()
     if getattr(sys, "frozen", False):
         executable_root = Path(sys.executable).resolve().parent
-        if (executable_root / "src").is_dir():
-            return executable_root
-        if (executable_root.parent / "src").is_dir():
-            return executable_root.parent
+        for candidate in (executable_root, executable_root.parent, executable_root.parent.parent):
+            if has_pipeline(candidate):
+                return candidate
         return executable_root
     return Path(__file__).resolve().parents[1]
 
