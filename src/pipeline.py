@@ -331,7 +331,7 @@ def print_execution_evidence(
     print("Testes automatizados de software nao sao executados por este comando.")
     print("Execute 'python -m unittest discover -s tests -v' para verifica-los separadamente.")
     if report is not None:
-        print(f"Relatorio salvo em: {report}")
+        print(f"Relatorio salvo em: {report.as_posix()}")
     print("=" * 100)
 
 
@@ -397,6 +397,8 @@ def main() -> None:
                 )
                 validation_args.extend(["--pnd-dictionary", str(dictionary)])
             duration = run_step(VALIDATE_GOLD_STEPS[0], False, *validation_args)
+            if not isinstance(duration, (int, float)):
+                duration = 0.0
             completed.append(CompletedStep(VALIDATE_GOLD_STEPS[0], duration))
         report = write_validation_report(args.command, completed)
         print_execution_evidence(args.command, completed, report)

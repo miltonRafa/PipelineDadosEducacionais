@@ -74,7 +74,7 @@ o caminho está diretamente na consulta `gold`, e não em um parâmetro separado
 chamado `CaminhoBase`:
 
 ```powerquery
-= Folder.Files("C:\portfolio-pipeline-dados-educacionais\data\gold")
+= Folder.Files("C:\PipelineDadosEducacionais\data\gold")
 ```
 
 Troque esse caminho absoluto pela pasta `data\gold` do clone local. A função

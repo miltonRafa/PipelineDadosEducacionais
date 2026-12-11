@@ -32,8 +32,12 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from atualizacao_raw import ManifestUpdates, recover_interrupted_update
-from compatibilidade_raw import Incompatible
+try:
+    from .atualizacao_raw import ManifestUpdates, recover_interrupted_update
+    from .compatibilidade_raw import Incompatible
+except ImportError:  # Execução direta: python scripts/baixar_raw.py
+    from atualizacao_raw import ManifestUpdates, recover_interrupted_update
+    from compatibilidade_raw import Incompatible
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALL_LOCK = RLock()

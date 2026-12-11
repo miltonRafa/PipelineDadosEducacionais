@@ -2,7 +2,7 @@
 #define AppName "Pipeline de Dados Educacionais"
 #define AppVersion "1.2.0"
 #define AppPublisher "Milton Rafael"
-#define AppURL "https://github.com/miltonRafa/portfolio-pipeline-dados-educacionais"
+#define AppURL "https://github.com/miltonRafa/PipelineDadosEducacionais"
 #define PbixFile "analise_indicadores_PND_oficial.pbix"
 
 [Setup]

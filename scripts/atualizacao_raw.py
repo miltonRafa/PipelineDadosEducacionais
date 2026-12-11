@@ -14,8 +14,12 @@ import uuid
 from threading import RLock
 from urllib.parse import unquote, urlparse
 
-from compatibilidade_raw import compare_content, Incompatible
-import gerar_manifesto_raw as manifesto
+try:
+    from .compatibilidade_raw import compare_content, Incompatible
+    from . import gerar_manifesto_raw as manifesto
+except ImportError:  # Execução direta: python scripts/atualizacao_raw.py
+    from compatibilidade_raw import compare_content, Incompatible
+    import gerar_manifesto_raw as manifesto
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
