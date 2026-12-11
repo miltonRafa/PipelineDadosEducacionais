@@ -216,83 +216,137 @@ def expected_validation_count(command: str) -> int:
 
 
 def write_validation_report(command: str, completed: list[CompletedStep]) -> Path:
-    """Registra em Markdown as evidências produzidas por um comando concluído."""
+    """Registra as evidências da execução em Markdown ou texto simples.
+
+    A interface Windows solicita texto simples por meio de
+    ``PIPELINE_REPORT_FORMAT=txt``. O padrão Markdown é mantido para a CLI e
+    para preservar a compatibilidade com as evidências históricas.
+    """
     validations = [result for result in completed if is_data_validation(result.step)]
     duration = sum(result.duration_seconds for result in completed)
     generated_at = datetime.now(timezone.utc)
     reports = ROOT / "data" / "relatorios"
     reports.mkdir(parents=True, exist_ok=True)
-    report = reports / (
-        f"validacao_{command}_{generated_at.strftime('%Y%m%dT%H%M%S%fZ')}.md"
-    )
+    extension = ".txt" if os.environ.get("PIPELINE_REPORT_FORMAT", "").lower() == "txt" else ".md"
+    report = reports / f"validacao_{command}_{generated_at.strftime('%Y%m%dT%H%M%S%fZ')}{extension}"
 
-    lines = [
-        "# Relatório de validação do pipeline",
-        "",
-        "- **Resultado:** APROVADO",
-        f"- **Comando executado:** `{command}`",
-        f"- **Gerado em (UTC):** {generated_at.isoformat()}",
-        f"- **Etapas aprovadas:** {len(completed)}",
-        (
-            "- **Controles de dados aprovados:** "
-            f"{len(validations)} de {expected_validation_count(command)}"
-        ),
-        f"- **Duração das etapas:** {duration:.1f} s",
-        "",
-        "## Etapas executadas",
-        "",
-        "| Resultado | Etapa | Script | Duração |",
-        "|---|---|---|---:|",
-        *[
-            (
-                f"| APROVADO | {result.step.name} | `{result.step.script}` | "
-                f"{result.duration_seconds:.1f} s |"
-            )
-            for result in completed
-        ],
-        "",
-        "## Controles de dados executados",
-        "",
-        (
-            "Cada item abaixo foi aprovado porque o script de validação foi concluído "
-            "sem divergências ou exceções."
-        ),
-        "",
-    ]
-    for result in validations:
-        what, how = validation_details(result.step)
-        lines.extend([
-            f"### APROVADO — {result.step.name}",
+    if extension == ".txt":
+        separator = "=" * 88
+        lines = [
+            "RELATÓRIO DE VALIDAÇÃO DO PIPELINE",
+            separator,
+            "CABEÇALHO",
+            f"Resultado: APROVADO",
+            f"Comando executado: {command}",
+            f"Gerado em (UTC): {generated_at.isoformat()}",
+            f"Etapas aprovadas: {len(completed)}",
+            f"Controles de dados aprovados: {len(validations)} de {expected_validation_count(command)}",
+            f"Duração das etapas: {duration:.1f} s",
             "",
-            f"- **Script:** `{result.step.script}`",
-            f"- **O que foi validado:** {what}",
-            f"- **Como foi validado:** {how}",
-            f"- **Duração:** {result.duration_seconds:.1f} s",
+            "ETAPAS EXECUTADAS",
+            separator,
+        ]
+        for result in completed:
+            lines.extend([
+                "Resultado: APROVADO",
+                f"Etapa: {result.step.name}",
+                f"Script: {result.step.script}",
+                f"Duração: {result.duration_seconds:.1f} s",
+                "-" * 88,
+            ])
+        lines.extend([
+            "CONTROLES DE DADOS EXECUTADOS",
+            separator,
+            "Cada controle foi aprovado porque o script de validação terminou sem divergências ou exceções.",
             "",
         ])
+        for result in validations:
+            what, how = validation_details(result.step)
+            lines.extend([
+                "Resultado: APROVADO",
+                f"Controle: {result.step.name}",
+                f"Script: {result.step.script}",
+                f"O que foi validado: {what}",
+                f"Como foi validado: {how}",
+                f"Duração: {result.duration_seconds:.1f} s",
+                "-" * 88,
+            ])
+    else:
+        lines = [
+            "# Relatório de validação do pipeline",
+            "",
+            "- **Resultado:** APROVADO",
+            f"- **Comando executado:** `{command}`",
+            f"- **Gerado em (UTC):** {generated_at.isoformat()}",
+            f"- **Etapas aprovadas:** {len(completed)}",
+            (
+                "- **Controles de dados aprovados:** "
+                f"{len(validations)} de {expected_validation_count(command)}"
+            ),
+            f"- **Duração das etapas:** {duration:.1f} s",
+            "",
+            "## Etapas executadas",
+            "",
+            "| Resultado | Etapa | Script | Duração |",
+            "|---|---|---|---:|",
+            *[
+                (
+                    f"| APROVADO | {result.step.name} | `{result.step.script}` | "
+                    f"{result.duration_seconds:.1f} s |"
+                )
+                for result in completed
+            ],
+            "",
+            "## Controles de dados executados",
+            "",
+            (
+                "Cada item abaixo foi aprovado porque o script de validação foi concluído "
+                "sem divergências ou exceções."
+            ),
+            "",
+        ]
+        for result in validations:
+            what, how = validation_details(result.step)
+            lines.extend([
+                f"### APROVADO — {result.step.name}",
+                "",
+                f"- **Script:** `{result.step.script}`",
+                f"- **O que foi validado:** {what}",
+                f"- **Como foi validado:** {how}",
+                f"- **Duração:** {result.duration_seconds:.1f} s",
+                "",
+            ])
 
     latest = ROOT / "data" / "execucoes" / "ultima.json"
     if latest.is_file():
         record = json.loads(latest.read_text(encoding="utf-8"))
-        lines.extend([
-            "## Rastreabilidade da execução",
-            "",
-            f"- **Identificador registrado:** `{record.get('id', 'nao informado')}`",
-            f"- **Registro operacional:** `{latest}`",
-            "",
-        ])
+        if extension == ".txt":
+            lines.extend([
+                "RASTREABILIDADE DA EXECUÇÃO",
+                separator,
+                f"Identificador registrado: {record.get('id', 'nao informado')}",
+                f"Registro operacional: {latest}",
+                "",
+            ])
+        else:
+            lines.extend([
+                "## Rastreabilidade da execução",
+                "",
+                f"- **Identificador registrado:** `{record.get('id', 'nao informado')}`",
+                f"- **Registro operacional:** `{latest}`",
+                "",
+            ])
 
-    lines.extend([
-        "## Limite deste relatório",
-        "",
-        (
-            "Este relatório registra a validação de dados executada pelo comando. "
-            "Os testes automatizados de software não são executados por este comando; "
-            "eles devem ser rodados separadamente com "
-            "`python -m unittest discover -s tests -v`."
-        ),
-        "",
-    ])
+    limit = (
+        "Este relatório registra a validação de dados executada pelo comando. "
+        "Os testes automatizados de software não são executados por este comando; "
+        "eles devem ser rodados separadamente com "
+        "python -m unittest discover -s tests -v."
+    )
+    if extension == ".txt":
+        lines.extend(["LIMITE DESTE RELATÓRIO", separator, limit, ""])
+    else:
+        lines.extend(["## Limite deste relatório", "", limit.replace("python -m unittest discover -s tests -v.", "`python -m unittest discover -s tests -v`."), ""])
     report.write_text("\n".join(lines), encoding="utf-8")
     return report.resolve()
 

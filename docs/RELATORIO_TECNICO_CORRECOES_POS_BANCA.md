@@ -60,7 +60,7 @@ Comandos: python -m pip install -r requirements.lock; python -m pytest -q; pytho
 
 O primeiro teste de contrato encontrou duas incompatibilidades de documentação sobre as 30 medidas. Foram atualizados a contagem esperada e o guia do modelo; a execução seguinte passou. Os 18 avisos de teste registram mudanças futuras de APIs e escolhas de motor de leitura do pandas. A tolerância implementada para a soma de aprovação, reprovação e abandono é 0,3 p.p. a partir de 100. A comparação independente do valor com a origem também valida a precisão, além desse controle de soma.
 
-A seção 5.1, pp. 57–60, passou a distinguir as verificações de novembro da avaliação de dezembro. A Tabela 7, p. 59, sintetiza as evidências desta seção. A p. 60 registra o ambiente de dezembro e os limites da medição. A seção 5.6, p. 68, incorpora a mediana e a amplitude das médias estaduais da TDI dos Anos Iniciais. A evidência original permanece nos anexos já publicados e o pipeline completo não foi reexecutado nesta etapa.
+A seção 5.1, pp. 59–62, passou a distinguir as verificações de novembro da avaliação de dezembro. A Tabela 7, p. 61, sintetiza as evidências desta seção. A p. 62 registra o ambiente de dezembro e os limites da medição. A seção 5.6, p. 70, incorpora a mediana e a amplitude das médias estaduais da TDI dos Anos Iniciais. A evidência original permanece nos anexos já publicados e o pipeline completo não foi reexecutado nesta etapa.
 
 ### Reexecuções e desempenho
 
@@ -93,13 +93,13 @@ A inspeção estática confirmou no PBIX salvo as segmentações e interações 
 
 | Figura | Página impressa | Original preservado em prints | Recorte conferido |
 |---|---:|---|---|
-| 3 | 52 | unknown_2026.12.09-18.26_3.png | Arquitetura e regras de agregação |
-| 4 | 61 | unknown_2026.12.09-18.31_2.png | Ambas as etapas, todas as UFs e edições históricas |
-| 5 | 63 | unknown_2026.12.09-18.25_1.png | Anos Iniciais, 2007, todas as UFs |
-| 6 | 65 | unknown_2026.12.09-18.25_2.png | Matemática, Anos Finais, 2011, todas as UFs |
-| 7 | 67 | unknown_2026.12.09-18.26.png | Anos Iniciais, 2007–2023, todas as UFs |
-| 8 | 69 | unknown_2026.12.09-18.32.png | Anos Iniciais, 2007–2023, todas as UFs. Gráfico de médias mantém as duas etapas. |
-| 9 | 71 | unknown_2026.12.09-18.26_2.png | PND 2025, todas as UFs e áreas |
+| 3 | 52 | dashboard-metodologia-arquitetura.png | Arquitetura e regras de agregação |
+| 4 | 61 | dashboard-panorama-indicadores.png | Ambas as etapas, todas as UFs e edições históricas |
+| 5 | 63 | dashboard-desempenho-por-uf.png | Anos Iniciais, 2007, todas as UFs |
+| 6 | 65 | dashboard-aprendizagem-fluxo-escolar.png | Matemática, Anos Finais, 2011, todas as UFs |
+| 7 | 67 | dashboard-variacao-indicadores.png | Anos Iniciais, 2007–2023, todas as UFs |
+| 8 | 69 | dashboard-distorcao-idade-serie.png | Anos Iniciais, 2007–2023, todas as UFs. Gráfico de médias mantém as duas etapas. |
+| 9 | 71 | dashboard-pnd-2025.png | PND 2025, todas as UFs e áreas |
 
 Os originais permanecem em prints. Em cada cópia de tcc/figs foi aplicado o recorte da área do painel e os pixels internos foram conferidos após salvar o PNG. Os títulos, filtros, cartões, eixos e legendas permanecem visíveis no PDF. O contraste e a leitura foram examinados nos elementos visíveis das figuras. A inspeção dos filtros e interações foi estática no PBIX, complementada pelas consultas ao motor. A configuração manual e as capturas são do autor. Teclado, foco, tooltips e navegação interativa completa não foram testados nesta etapa.
 
@@ -139,26 +139,26 @@ As limitações remanescentes são o HTTPS estrito no ambiente testado, a sinali
 | Explicitar desenvolvimento e avaliar DSR | Classificação aplicada, descritiva, quantitativa e documental | Etapas efetivamente realizadas mapeadas; adotar DSR retroativamente não descreve o estudo | §4.1, p. 40 | Processo de desenvolvimento | Corrigido nesta revisão |
 | Inventário, data, edição física e fim em 2023 | Manifesto detalhado | Síntese por indicador e justificativa do horizonte comum | §4.2, pp. 40–41 | Manifesto de 54 insumos | Corrigido nesta revisão |
 | HTTPS, confiança e recuperação | HTTP estrito registrado | Mantida a documentação do diagnóstico e das verificações de integridade. | §4.3, pp. 41–43 | Falha da cadeia de certificados no ambiente testado. Nenhuma nova coleta nesta etapa. | Parcialmente atendido |
-| Rastreabilidade e independência de avaliador | Origem até Silver | Estendida até medida efetivamente consultada e indicada relação com visual | §5.1, pp. 57–59 | 78,3 na fonte, camadas e DAX | Corrigido nesta revisão |
+| Rastreabilidade e independência de avaliador | Origem até Silver | Estendida até medida efetivamente consultada e indicada relação com visual | §5.1, pp. 59–61 | 78,3 na fonte, camadas e DAX | Corrigido nesta revisão |
 | Harmonização e comparabilidade temporal | Matriz de leiautes | Mantidas as ressalvas de cobertura e periodicidade por série. | §§4.4.1 e 4.10, pp. 44–45 e 54–55 | O PBIX publicado não apresenta um aviso específico para cada quebra por edição. | Parcialmente atendido |
 | IDEB por etapa e amostra oficial | Filtros disponíveis | Distinguidos agregado oficial e média descritiva. Cinco valores da planilha fecham com a Gold e a captura. | §5.3, pp. 62–63 | Aba UF e Regiões (AI), VL_OBSERVADO_2007 e anexo de fechamento. | Corrigido nesta revisão |
 | SAEB: 108 médias e diferenças | Apenas correspondências | Média, máximo, mínimo, distribuição e exemplos recalculados | §5.1, p. 58 | Anexo de recálculos | Corrigido nesta revisão |
 | Rendimento: taxas, denominadores e bordas | Controle no código | Denominador e tolerância documentados. Testadas duas bordas e dois casos fora da tolerância. | §§2.6 e 4.4.4, pp. 34 e 46 | Somas 99,7, 100 e 100,3 aceitas. 99,6 e 100,4 rejeitadas. | Corrigido nesta revisão |
 | TDI e média nacional | Ambiguidade de interpretação | Rótulo descritivo e ausência de denominadores compatíveis explicitados | §§4.10 e 5.6, pp. 54–55 e 68–69 | Gold sem pesos | Corrigido nesta revisão |
-| PND: exclusões, área/UF e sensibilidade | Critérios descritos | Fluxo e taxas por grupos; sensibilidade de notas excluídas inviável | §5.7, pp. 70–71 | Recálculo agregado | Corrigido nesta revisão |
+| PND: exclusões, área/UF e sensibilidade | Critérios descritos | Fluxo e taxas por grupos; sensibilidade de notas excluídas inviável | §5.7, pp. 72–73 | Recálculo agregado | Corrigido nesta revisão |
 | Relações UF/município e perda de identificador | Modelo e regra documentados | Filtros compatível/incompatível executados, projeção e limite explicados | §§4.5 e 5.7, pp. 48–49 e 70–71 | 4.830 versus vazio | Corrigido nesta revisão |
 | Fórmulas, filtros e médias por etapa | Parte corrigida no PBIX | 30 medidas conferidas, recortes e fórmulas documentados | §§4.6 e 5.1, pp. 50–51 e 59–60 | 12 consultas efetivas | Corrigido nesta revisão |
-| Interações, contraste, navegação e usabilidade | Testes manuais relatados | Confirmada a identidade das definições de visuais, filtros e interações entre as duas versões do PBIX. | §4.7, pp. 51–52, e §5.4, pp. 64–65 | A comparação estática e as consultas anteriores não cobrem toda a navegação interativa. | Parcialmente atendido |
+| Interações, contraste, navegação e usabilidade | Testes manuais relatados | Confirmada a identidade das definições de visuais, filtros e interações entre as duas versões do PBIX. | §4.7, pp. 51–52, e §5.4, pp. 66–67 | A comparação estática e as consultas anteriores não cobrem toda a navegação interativa. | Parcialmente atendido |
 | Matriz de testes, duração e logs | Totais históricos | Tabela 7 consolida testes, subtestes, quatro execuções, tempos e notebooks. | §§4.8 e 5.1, pp. 53 e 59–60 | Relatório de execução e manifesto de 63 hashes. | Corrigido nesta revisão |
-| Ambiente, CPU, RAM e versão Power BI | Dados incompletos | Ambiente de dezembro descrito no TCC com CPU, RAM, sistema e versões. | §§4.9 e 5.1, pp. 53–54 e 60 | Registros de execução e seção 5.1. | Corrigido nesta revisão |
+| Ambiente, CPU, RAM e versão Power BI | Dados incompletos | Ambiente de dezembro descrito no TCC com CPU, RAM, sistema e versões. | §§4.9 e 5.1, pp. 53–56 e 62 | Registros de execução e seção 5.1. | Corrigido nesta revisão |
 | Limitações incorporadas ao painel | Avisos parciais | Confirmados os avisos e filtros existentes no PBIX publicado. | §4.7, pp. 51–52 | Cobertura dos avisos é parcial para as mudanças de cobertura e estados da interface. | Parcialmente atendido |
-| Benchmark, amostra e reprodução externa | Verificação anterior | Tempos totais e por camada, memória, ambiente e reprodução binária incorporados ao TCC. | §5.1, pp. 57–60, e relatório | Tabela 7 e registros das quatro execuções locais. Comparação entre arquiteturas e reprodução externa ficaram fora da avaliação. | Parcialmente atendido |
-| Panorama com métricas por etapa | Medidas corrigidas; imagem antiga | Captura definitiva, quatro proficiências por etapa e disciplina, cartões históricos e médias explicitadas. | §5.2, pp. 60–61 | Imagem, PBIX e Gold. | Corrigido nesta revisão |
+| Benchmark, amostra e reprodução externa | Verificação anterior | Tempos totais e por camada, memória, ambiente e reprodução binária incorporados ao TCC. | §5.1, pp. 59–62, e relatório | Tabela 7 e registros das quatro execuções locais. Comparação entre arquiteturas e reprodução externa ficaram fora da avaliação. | Parcialmente atendido |
+| Panorama com métricas por etapa | Medidas corrigidas; imagem antiga | Captura definitiva, quatro proficiências por etapa e disciplina, cartões históricos e médias explicitadas. | §5.2, pp. 62–63 | Imagem, PBIX e Gold. | Corrigido nesta revisão |
 | Desempenho por UF, ordenação, regras de empate e ranking completo | Barras antigas na imagem | Captura definitiva, seleção única, exemplos conferidos e ordenação alfabética do SAEB. | §5.3, pp. 62–63 | Ranking completo com empates é outra apresentação. Nenhuma posição foi inferida das barras visíveis. | Corrigido nesta revisão |
-| Aprendizagem e fluxo, associação e vínculo IDEB | Captura antiga | Captura definitiva e gráficos inferiores conferidos em Matemática, Anos Finais, 2011. | §5.4, pp. 64–65 | 27 UFs e 81 valores em DAX e Gold. Correlações extrapolam a análise descritiva. | Corrigido nesta revisão |
+| Aprendizagem e fluxo, associação e vínculo IDEB | Captura antiga | Captura definitiva e gráficos inferiores conferidos em Matemática, Anos Finais, 2011. | §5.4, pp. 66–67 | 27 UFs e 81 valores em DAX e Gold. Correlações extrapolam a análise descritiva. | Corrigido nesta revisão |
 | Variações, extremos, trajetória e sinais | Captura antiga | Captura definitiva, extremos conferidos e unidades distintas. Mantido exemplo de redução em outro recorte. | §5.5, pp. 66–67 | Diferenças do Ceará e Pará pela Gold. | Corrigido nesta revisão |
-| TDI de sete ou 27 UFs, mediana e amplitudes | Imagem de 27 UFs e texto de sete | Mediana e amplitude das 27 médias estaduais dos Anos Iniciais incorporadas ao texto. | §5.6, pp. 68–69 | Gold de 2007–2023: mediana de 18,7% e amplitude de 23,1 p.p. | Corrigido nesta revisão |
-| PND e interpretação dos três níveis | Níveis publicados | Mantidos e conferidos; detalhamento agregado e completude documentados | §5.7, pp. 70–71 | Gold, PBIX e tira de percentuais | Corrigido nesta revisão |
+| TDI de sete ou 27 UFs, mediana e amplitudes | Imagem de 27 UFs e texto de sete | Mediana e amplitude das 27 médias estaduais dos Anos Iniciais incorporadas ao texto. | §5.6, pp. 70–71 | Gold de 2007–2023: mediana de 18,7% e amplitude de 23,1 p.p. | Corrigido nesta revisão |
+| PND e interpretação dos três níveis | Níveis publicados | Mantidos e conferidos; detalhamento agregado e completude documentados | §5.7, pp. 72–73 | Gold, PBIX e tira de percentuais | Corrigido nesta revisão |
 | Discussão dos resultados e hipóteses | Discussão breve | Relacionada a dois correlatos e aos limites descritivos | §5.8, p. 72 | Branco et al. e Sousa | Corrigido nesta revisão |
 | Conclusão e objetivos com ressalvas | Sem quadro | Objetivos (a) a (f) ligados a evidência e limitação | §6.1, pp. 73–74 | Tabela de objetivos | Corrigido nesta revisão |
 | Citações parentéticas, caixa e et al. | Pacote antigo | Capitalização, separadores e itálico ajustados. Lista bibliográfica mantém todos os autores. | Citações nos caps. 2–5 e referências, pp. 77–80 | Saída compilada com chamadas narrativas e parentéticas. | Corrigido nesta revisão |

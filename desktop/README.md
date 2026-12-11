@@ -8,7 +8,7 @@ nessa pasta para que o projeto também possa ser aberto no VS Code.
 
 - baixa os insumos oficiais na Raw com `--estrito`;
 - executa o pipeline completo e mostra as etapas no painel;
-- informa o resultado resumido e o caminho do relatório Markdown salvo;
+- informa o resultado resumido e o caminho do relatório TXT UTF-8 salvo (mantendo compatibilidade com relatórios Markdown antigos);
 - exibe o repositório no GitHub e permite copiar seu endereço;
 - abre o PBIX e cria o atalho `Painel de Indicadores Educacionais` na Área de
   Trabalho;
