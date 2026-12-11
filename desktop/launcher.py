@@ -253,7 +253,12 @@ class PipelineApp(tk.Tk if tk is not None else object):
     def _environment(self) -> dict[str, str]:
         environment = os.environ.copy()
         environment[PROJECT_ROOT_ENV] = str(self.root_path)
-        environment.setdefault("PYTHONIOENCODING", "utf-8")
+        # O worker pode ser iniciado pelo executável empacotado em um Windows
+        # configurado com uma página de código legada. Force UTF-8 para que a
+        # saída capturada pela interface não transforme acentos em caracteres
+        # inválidos.
+        environment["PYTHONIOENCODING"] = "utf-8"
+        environment["PYTHONUTF8"] = "1"
         return environment
 
     def _worker_command(self, script: str, *arguments: str) -> list[str]:

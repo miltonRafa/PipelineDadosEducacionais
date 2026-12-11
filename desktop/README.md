@@ -40,7 +40,7 @@ Para uso normal, baixe o instalador na versão mais recente do projeto:
 
 https://github.com/miltonRafa/PipelineDadosEducacionais/releases/latest
 
-Na seção **Assets**, baixe `InstalarPipelineDadosEducacionais_*.exe` e execute-o
+Na seção **Arquivos para download**, baixe `InstalarPipelineDadosEducacionais_*.exe` e execute-o
 no Windows 64 bits. O instalador cria `C:\PipelineDadosEducacionais` e não exige
 Python, Git ou VS Code.
 
