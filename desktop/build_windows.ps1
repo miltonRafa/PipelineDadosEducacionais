@@ -27,6 +27,9 @@ try {
         throw "Inno Setup 6 não foi encontrado. Instale-o e execute este script novamente."
     }
     & $iscc.Source desktop\installer.iss
+    if ($LASTEXITCODE -ne 0) {
+        throw "A compilação do instalador falhou (código de saída: $LASTEXITCODE)."
+    }
     Write-Host "Instalador gerado em: $root\output\windows"
 }
 finally {

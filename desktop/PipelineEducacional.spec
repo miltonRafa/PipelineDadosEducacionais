@@ -5,7 +5,9 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_all
 
 
-ROOT = Path(SPECPATH).parent.parent
+# SPECPATH points to the directory containing this spec file (desktop/).
+# Its parent is the repository root.
+ROOT = Path(SPECPATH).parent
 datas, binaries, hiddenimports = [], [], []
 
 # Os scripts são executados dinamicamente pelo worker; por isso as bibliotecas
@@ -15,9 +17,18 @@ for package in (
     "python_calamine", "requests", "urllib3",
 ):
     package_datas, package_binaries, package_hiddenimports = collect_all(package)
-    datas += package_datas
+    datas += [
+        item for item in package_datas
+        if not any(
+            part.lower() in {"tests", "test", "testing"}
+            for part in Path(item[0]).parts
+        )
+    ]
     binaries += package_binaries
-    hiddenimports += package_hiddenimports
+    hiddenimports += [
+        name for name in package_hiddenimports
+        if ".tests" not in name and not name.endswith(".conftest")
+    ]
 
 analysis = Analysis(
     [str(ROOT / "desktop" / "launcher.py")],
