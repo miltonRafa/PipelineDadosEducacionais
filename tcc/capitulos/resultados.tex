@@ -43,7 +43,7 @@ Na comparação com o agregado oficial, nenhuma das 108 médias recalculadas a p
 
 Os validadores da Gold confirmaram a correspondência com a Silver, a estrutura das tabelas, os valores permitidos e a quantidade de registros. Também verificaram a unicidade das dimensões e das tabelas fato históricas, a ausência de chaves órfãs e a correspondência entre município e UF. Na PND, a classificação foi conferida pela regra aplicada à \texttt{NT\_GER}. Essas verificações indicam que as tabelas seguem a estrutura esperada e correspondem à Silver no recorte definido.
 
-Em 9 de dezembro de 2026, a revisão pós-banca realizou as verificações resumidas na Tabela~\ref{tab:evidencias-pos-banca}, além das execuções de novembro descritas anteriormente. A suíte examinou regras, rejeição de situações inválidas e regressões. Os validadores conferiram o processamento dos dados reais de forma independente dos transformadores. A suíte automatizada foi reexecutada em 11 de dezembro de 2026 e aprovou os 181 testes e 228 subtestes registrados na tabela; as demais execuções ocorreram no ambiente do projeto.
+Em 9 de dezembro de 2026, as quatro execuções usaram a revisão \href{https://github.com/miltonRafa/PipelineDadosEducacionais/tree/397745ae1d3a19d23675198ba4c52a81258342a6}{\texttt{397745a}} do pipeline, com seu manifesto da Raw e as dependências de \texttt{requirements.lock}. Os validadores confrontaram os dados reais entre camadas. Em 11 de dezembro, a suíte de regras e regressões aprovou 181 testes e 228 subtestes, registrados em \href{https://github.com/miltonRafa/PipelineDadosEducacionais/tree/4d1519e}{\texttt{4d1519e}}. A Tabela~\ref{tab:evidencias-pos-banca} reúne as verificações.
 
 \begin{table}[H]
 \centering\small
@@ -67,7 +67,7 @@ O ambiente de dezembro usou Windows 11 Pro (10.0.26300), AMD Ryzen 5 8500G (6 n�
 
 Os tempos referem-se ao processamento local. A aquisição pela internet não foi cronometrada. A memória foi amostrada a cada 0,5 s, de modo que picos entre amostras podem ter passado despercebidos. A soma da memória residente pode contabilizar páginas compartilhadas mais de uma vez. Esses registros caracterizam as condições observadas em dezembro.
 
-O PBIX é o artefato oficial do painel e contém sete páginas. A auditoria de novembro registrou 27 expressões na versão examinada à época. Em dezembro, as 30 expressões lidas do modelo aberto coincidiram com a transcrição versionada. As consultas no motor e a inspeção das definições dos visuais complementaram os testes manuais relatados pelo autor. A avaliação de usabilidade com participantes ficou fora do estudo.
+O PBIX é o artefato oficial do painel e contém sete páginas. A auditoria de novembro registrou 27 expressões na versão examinada à época. No fechamento pós-banca, o PBIX e as sete capturas foram preservados no commit \href{https://github.com/miltonRafa/PipelineDadosEducacionais/tree/7775234}{\texttt{7775234}}. As 30 expressões lidas desse modelo coincidiram com a transcrição versionada. As consultas no motor e a inspeção das definições dos visuais complementaram os testes manuais relatados pelo autor. A avaliação de usabilidade com participantes ficou fora do estudo.
 
 \section{Panorama geral dos indicadores educacionais}
 

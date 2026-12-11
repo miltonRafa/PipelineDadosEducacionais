@@ -7,7 +7,7 @@ Este apêndice mostra como as colunas preservadas na Bronze são interpretadas n
 
 \section{Rendimento Escolar}
 
-As planilhas de Rendimento Escolar seguem cinco layouts ao longo da série. Em todos, \texttt{col\_001} contém o ano. A seleção mantém \texttt{Localizacao = Total}, o agregado público da edição e as 27 UFs. Cada linha selecionada gera seis observações, uma para cada combinação das duas etapas com os três indicadores.
+As planilhas de Rendimento Escolar são mapeadas nos seis períodos apresentados na tabela. Em todos, \texttt{col\_001} contém o ano. A seleção mantém \texttt{Localizacao = Total}, o agregado público da edição e as 27 UFs. Cada linha selecionada gera seis observações, uma para cada combinação das duas etapas com os três indicadores.
 
 \begin{landscape}
 \scriptsize
@@ -28,13 +28,14 @@ As planilhas de Rendimento Escolar seguem cinco layouts ao longo da série. Em t
 2016 & região \texttt{col\_002}; UF \texttt{col\_003}; localização \texttt{col\_004}; rede \texttt{col\_005} & \texttt{col\_007}/\texttt{col\_008} & \texttt{col\_025}/\texttt{col\_026} & \texttt{col\_043}/\texttt{col\_044} & \texttt{Publica} & Retorno da coluna de região e deslocamento das métricas. \\ \hline
 2017--2023 & unidade geográfica \texttt{col\_002}; localização \texttt{col\_003}; rede \texttt{col\_004} & \texttt{col\_006}/\texttt{col\_007} & \texttt{col\_024}/\texttt{col\_025} & \texttt{col\_042}/\texttt{col\_043} & \texttt{Publica} & Brasil, regiões e UFs compartilham o campo geográfico; somente UFs reconhecidas são mantidas. \\ \hline
 \end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir das planilhas de Rendimento Escolar do Inep e do mapeamento da Silver (2007--2023).}
 \end{landscape}
 
 As métricas são convertidas para \texttt{INDICADOR = APROVACAO}, \texttt{REPROVACAO} ou \texttt{ABANDONO}; o valor correspondente é armazenado em \texttt{VALOR}. Os campos \texttt{REDE\_ORIGEM}, \texttt{LOCALIZACAO\_ORIGEM}, \texttt{ARQUIVO\_ORIGEM}, \texttt{LINHA\_ORIGEM\_BRONZE} e \texttt{COLUNA\_ORIGEM} preservam a proveniência.
 
 \section{Taxa de Distorção Idade-Série}
 
-As planilhas de TDI também seguem cinco layouts. A partir de cada linha do agregado público com localização total, são geradas duas observações, uma para cada etapa do Ensino Fundamental.
+As planilhas de TDI são mapeadas em cinco períodos. A partir de cada linha do agregado público com localização total, são geradas duas observações, uma para cada etapa do Ensino Fundamental.
 
 \begin{landscape}
 \scriptsize
@@ -54,6 +55,7 @@ As planilhas de TDI também seguem cinco layouts. A partir de cada linha do agre
 2016 & região \texttt{col\_002}; UF \texttt{col\_003}; localização \texttt{col\_004}; rede \texttt{col\_005} & \texttt{col\_007} & \texttt{col\_008} & \texttt{Publica} & UF representada por nome completo. \\ \hline
 2017--2023 & unidade geográfica \texttt{col\_002}; localização \texttt{col\_003}; rede \texttt{col\_004} & \texttt{col\_006} & \texttt{col\_007} & \texttt{Publica} & Há 33 linhas públicas-totais: Brasil, cinco regiões e 27 UFs; o modelo mantém as 27 UFs. \\ \hline
 \end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir das planilhas de TDI do Inep e do mapeamento da Silver (2007--2023).}
 \end{landscape}
 
 O valor é armazenado em \texttt{TDI}; a origem permanece registrada em \texttt{REDE\_ORIGEM}, \texttt{LOCALIZACAO\_ORIGEM}, \texttt{ARQUIVO\_ORIGEM}, \texttt{LINHA\_ORIGEM\_BRONZE} e \texttt{COLUNA\_ORIGEM}.
@@ -104,6 +106,7 @@ O tratamento do SAEB segue regras próprias de cada edição. A tabela a seguir 
 2017, 2019 e 2021 & \texttt{DEPENDENCIA\_ADM = Total - Federal, Estadual e Municipal}; \texttt{LOCALIZACAO = Total}; \texttt{CAPITAL = Total}. & Campos de 5º ano são AI; campos de 9º ano são AF. & AI/LP \texttt{MEDIA\_5\_LP}; AI/MT \texttt{MEDIA\_5\_MT}; AF/LP \texttt{MEDIA\_9\_LP}; AF/MT \texttt{MEDIA\_9\_MT}. & Cabeçalhos técnicos são localizados na linha auditada da própria edição. \\ \hline
 2023 & Mesma seleção textual das edições recentes, aplicada à aba oficial \texttt{Estados}. & Campos de 5º ano são AI; campos de 9º ano são AF. & \texttt{MEDIA\_5\_LP}, \texttt{MEDIA\_5\_MT}, \texttt{MEDIA\_9\_LP} e \texttt{MEDIA\_9\_MT}. & Usa \path{saeb_2023_resultados_uf.parquet}; a Bronze escolar é preservada, mas não é usada para reconstruir a média estadual. \\ \hline
 \end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir dos resultados e dicionários do SAEB do Inep e do mapeamento da Silver por edição.}
 \end{landscape}
 
 Em todas as edições, a saída utiliza \texttt{ETAPA} igual a \texttt{ANOS\_INICIAIS} ou \texttt{ANOS\_FINAIS}, \texttt{DISCIPLINA} igual a \texttt{LP} ou \texttt{MT} e \texttt{REDE} igual a \texttt{PUBLICA}. A Silver mantém os seguintes campos de proveniência:

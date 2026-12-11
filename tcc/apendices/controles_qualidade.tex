@@ -29,6 +29,7 @@ Power BI & Evitar transformação analítica não documentada na visualização.
 
 \begin{landscape}
 \section{Contratos por indicador}
+\renewcommand{\rightmark}{\thesection. \space Contratos por indicador}
 
 \scriptsize
 \renewcommand{\arraystretch}{1.15}
@@ -41,12 +42,13 @@ Power BI & Evitar transformação analítica não documentada na visualização.
 \hline
 \textbf{Indicador} & \textbf{Grão único} & \textbf{Controles específicos} & \textbf{Resultado estrutural esperado} \\ \hline
 \endhead
-Rendimento & \texttt{ANO+UF+ETAPA+REDE+INDICADOR} & 17 anos; 27 UFs por ano; duas etapas; três indicadores; somente rede pública; valores entre 0 e 100; zero preservado; \texttt{--} convertido em ausência; soma Aprovação + Reprovação + Abandono aproximadamente igual a 100, considerando arredondamento; comparação dos 2.754 valores com a Bronze. & 2.754 linhas; 162 por ano; nenhuma duplicidade. \\ \hline
+Rendimento & \texttt{ANO+UF+ETAPA+REDE+INDICADOR} & 17 anos; 27 UFs por ano; duas etapas; três indicadores; somente rede pública; valores entre 0 e 100; zero preservado; \verb|--| convertido em ausência; soma Aprovação + Reprovação + Abandono aproximadamente igual a 100, considerando arredondamento; comparação dos 2.754 valores com a Bronze. & 2.754 linhas; 162 por ano; nenhuma duplicidade. \\ \hline
 TDI & \texttt{ANO+UF+ETAPA+REDE} & 17 anos; 27 UFs por ano; duas etapas; somente rede pública; valores entre 0 e 100; preservação de zero; correspondência de arquivo, linha e coluna com a Bronze. & 918 linhas; 54 por ano; nenhuma duplicidade. \\ \hline
 IDEB & \texttt{ANO+UF+ETAPA+REDE} & Nove anos bienais; 27 UFs por etapa; rede \texttt{Publica (4)}; IDEB entre 0 e 10; aliases geográficos explícitos; seleção por \texttt{VL\_OBSERVADO\_AAAA}; arquivo, aba, linha e coluna conferidos. & 486 linhas; 54 por ano; nenhuma duplicidade. \\ \hline
 SAEB & \texttt{ANO+UF+ETAPA+REDE+DISCIPLINA} & Nove edições; duas etapas; duas disciplinas; proficiência entre 0 e 500; seleção de rede/localização/capital por edição; regra de zero de 2015; origem histórica de 2007/2009; uso do agregado oficial de UF em 2023; comparação dos 972 valores com as Bronzes. & 972 linhas; 108 por ano; zero proficiências ausentes; nenhuma duplicidade. \\ \hline
 PND & linha individual de origem dentro da população analítica & Total bruto, completude conjunta, condição \texttt{TP\_PRES=555}, 27 UFs, 17 áreas, 750 municípios, mapeamento área-código, cinco resultados completos, \texttt{QT\_ACERTOS} não negativo, preservação de valores publicados e comparação dos 759.140 registros com a Bronze. & 759.140 linhas; nenhuma ausência nas cinco medidas; nenhuma linha de origem duplicada. \\ \hline
 \end{longtable}
+\legend{Fonte: Elaborado pelo autor a partir dos validadores da Silver e dos registros de validação por indicador.}
 \end{landscape}
 
 \section{Campos de rastreabilidade}
