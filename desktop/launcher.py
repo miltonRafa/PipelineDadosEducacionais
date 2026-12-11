@@ -245,7 +245,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
 
     def download_data(self) -> None:
         self._start("Download concluído", [
-            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--estrito",)),
+            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito")),
         ])
 
     def run_pipeline(self) -> None:
@@ -255,7 +255,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
 
     def run_full_flow(self) -> None:
         self._start("Download e validação concluídos", [
-            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--estrito",)),
+            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito")),
             ("Pipeline completo e validações", "src/pipeline.py", ("full",)),
         ])
 
