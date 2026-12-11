@@ -36,8 +36,12 @@ try:
     from .atualizacao_raw import ManifestUpdates, recover_interrupted_update
     from .compatibilidade_raw import Incompatible
 except ImportError:  # Execução direta: python scripts/baixar_raw.py
-    from atualizacao_raw import ManifestUpdates, recover_interrupted_update
-    from compatibilidade_raw import Incompatible
+    try:
+        from scripts.atualizacao_raw import ManifestUpdates, recover_interrupted_update
+        from scripts.compatibilidade_raw import Incompatible
+    except ImportError:
+        from atualizacao_raw import ManifestUpdates, recover_interrupted_update
+        from compatibilidade_raw import Incompatible
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALL_LOCK = RLock()

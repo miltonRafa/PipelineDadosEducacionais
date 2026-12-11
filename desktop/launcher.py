@@ -73,6 +73,9 @@ def run_worker(script: str, arguments: list[str]) -> None:
     os.chdir(root)
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
+    script_directory = str(script_path.parent)
+    if script_directory not in sys.path:
+        sys.path.insert(0, script_directory)
     sys.argv = [str(script_path), *arguments]
     runpy.run_path(str(script_path), run_name="__main__")
 
