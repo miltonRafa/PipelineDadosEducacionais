@@ -71,7 +71,13 @@ def run_worker(script: str, arguments: list[str]) -> None:
     if not script_path.is_file() or not is_inside_project(script_path, root):
         raise RuntimeError(f"Script inválido para execução: {script_path}")
 
-    os.chdir(root)
+    current_directory = Path.cwd().resolve()
+    execution_directory = (
+        current_directory
+        if is_inside_project(current_directory, root)
+        else root
+    )
+    os.chdir(execution_directory)
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     script_directory = str(script_path.parent)
