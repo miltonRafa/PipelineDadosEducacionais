@@ -42,7 +42,12 @@ def project_root() -> Path:
     if configured:
         return Path(configured).resolve()
     if getattr(sys, "frozen", False):
-        return Path(sys.executable).resolve().parent
+        executable_root = Path(sys.executable).resolve().parent
+        if (executable_root / "src").is_dir():
+            return executable_root
+        if (executable_root.parent / "src").is_dir():
+            return executable_root.parent
+        return executable_root
     return Path(__file__).resolve().parents[1]
 
 

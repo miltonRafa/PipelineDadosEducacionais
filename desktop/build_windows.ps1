@@ -18,15 +18,24 @@ try {
     & $python -m PyInstaller --noconfirm --clean desktop\PipelineEducacional.spec
     $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
     if (-not $iscc) {
-        $knownPath = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-        if (Test-Path $knownPath) {
-            $iscc = Get-Item $knownPath
+        $knownPaths = @(
+            "$env:ProgramFiles\Inno Setup 7\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe",
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 7\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+        )
+        $knownPath = $knownPaths | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+        if ($knownPath) {
+            $iscc = Get-Item -LiteralPath $knownPath
         }
     }
     if (-not $iscc) {
         throw "Inno Setup 6 não foi encontrado. Instale-o e execute este script novamente."
     }
-    & $iscc.Source desktop\installer.iss
+    $isccPath = if ($iscc -is [System.Management.Automation.CommandInfo]) { $iscc.Source } else { $iscc.FullName }
+    & $isccPath desktop\installer.iss
     if ($LASTEXITCODE -ne 0) {
         throw "A compilação do instalador falhou (código de saída: $LASTEXITCODE)."
     }
