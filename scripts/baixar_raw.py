@@ -342,6 +342,8 @@ def process_group(item, destination, scratch, http):
             local = temp / "fonte.rar"
             download(url, local)
             tar, listing_bytes = list_rar_members(local)
+            extracted = temp / "rar_extract"
+            extracted.mkdir()
             try:
                 listing = listing_bytes.decode("utf-8").splitlines()
             except UnicodeDecodeError:
@@ -351,14 +353,19 @@ def process_group(item, destination, scratch, http):
                 for member in candidates(listing, row):
                     row["_membro"] = member
                     candidate = temp / ("candidato" + Path(row["nome_local"]).suffix)
-                    with candidate.open("wb") as dst:
-                        try:
-                            subprocess.run([tar, "-xOf", str(local), "--", member],
-                                           stdout=dst, stderr=subprocess.PIPE, check=True)
-                        except (OSError, subprocess.CalledProcessError) as exc:
-                            stderr = getattr(exc, "stderr", None)
-                            detail = stderr.decode(locale.getpreferredencoding(False), errors="replace").strip() if isinstance(stderr, bytes) else str(stderr or exc)
-                            raise RuntimeError(f"Falha ao extrair o membro {member!r} do RAR com {tar}: {detail}") from exc
+                    member_path = extracted / Path(member.replace("\\", "/"))
+                    if member_path.exists():
+                        member_path.unlink()
+                    try:
+                        subprocess.run([tar, "-xf", str(local), "-C", str(extracted), "--", member],
+                                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+                    except (OSError, subprocess.CalledProcessError) as exc:
+                        stderr = getattr(exc, "stderr", None)
+                        detail = stderr.decode(locale.getpreferredencoding(False), errors="replace").strip() if isinstance(stderr, bytes) else str(stderr or exc)
+                        raise RuntimeError(f"Falha ao extrair o membro {member!r} do RAR com {tar}: {detail}") from exc
+                    if not member_path.is_file():
+                        raise RuntimeError(f"O RAR informou o membro {member!r}, mas ele não foi extraído.")
+                    shutil.copyfile(member_path, candidate)
                     if accept(candidate, row, destination):
                         break
                     attempts.append({"membro": member, "sha256": digest(candidate), "erro": row.get("_rejeicao")})
