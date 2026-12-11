@@ -47,7 +47,7 @@ pasta sao ignorados pelo Git.
 O PDF consolidado para consulta publica e mantido em:
 
 ```text
-output/pdf/Template_TCC_UEMG_revisado.pdf
+output/pdf/Template_TCC_UEMG_pos_banca_final.pdf
 ```
 
 ## Overleaf

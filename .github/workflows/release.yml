@@ -67,7 +67,7 @@ jobs:
           git rev-parse "refs/tags/${RELEASE_TAG}"
           test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/${RELEASE_TAG}^{commit}")"
           test -f "docs/release_${RELEASE_TAG}.md"
-          test -f output/pdf/Template_TCC_UEMG_revisado.pdf
+          test -f output/pdf/Template_TCC_UEMG_pos_banca_final.pdf
 
       - name: Baixar instalador Windows
         uses: actions/download-artifact@v4
@@ -92,12 +92,14 @@ jobs:
 
           for artefato in \
             Defesa_TCC_evidencias_integradas.pptx \
-            Roteiro_impresso_defesa_TCC.docx; do
+            Roteiro_impresso_defesa_TCC.docx \
+            Template_TCC_UEMG_revisado.pdf \
+            Template_TCC_UEMG_pos_banca_referencias.pdf; do
             gh release delete-asset "${RELEASE_TAG}" "${artefato}" --yes 2>/dev/null || true
           done
 
           gh release upload "${RELEASE_TAG}" \
-            output/pdf/Template_TCC_UEMG_revisado.pdf \
+            output/pdf/Template_TCC_UEMG_pos_banca_final.pdf \
             --clobber
 
           gh release upload "${RELEASE_TAG}" \
