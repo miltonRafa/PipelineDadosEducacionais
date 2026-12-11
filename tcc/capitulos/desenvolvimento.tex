@@ -272,6 +272,8 @@ Cada execução trabalha em um diretório próprio. O pipeline só publica a Gol
 
 Os testes automatizados usam dados de teste para conferir as regras do software, detectar regressões e simular falhas. Os validadores complementam esses testes ao conferir os dados reais. Para verificar a reprodução, comparam-se os caminhos e os hashes dos arquivos gerados em execuções isoladas. O Apêndice~\ref{ap:qualidade} descreve os controles e o que cada um permite verificar.
 
+O pipeline completo compreende 36 etapas de execução, das quais 17 são destinadas à ingestão e à transformação dos dados e 19 correspondem a controles de validação. Esses controles são distintos dos testes automatizados do software, pois verificam os dados reais processados ao longo das camadas Raw, Bronze, Silver e Gold.
+
 \subsection{Distribuição assistida no Windows}
 
 Como complemento à execução por linha de comando, o projeto disponibiliza um aplicativo Windows empacotado. O instalador contém o executável, o código do projeto, as dependências necessárias e a estrutura de diretórios usada pelo Power BI; portanto, o usuário não precisa instalar Python, Git ou um ambiente de desenvolvimento. A instalação padrão utiliza o diretório \texttt{C:\\PipelineDadosEducacionais}.
