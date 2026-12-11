@@ -30,7 +30,7 @@ except ModuleNotFoundError:  # Permite executar o worker em ambientes mínimos.
 
 
 APP_NAME = "Pipeline de Dados Educacionais"
-APP_VERSION = "1.2.2"
+APP_VERSION = "1.2.3"
 GITHUB_URL = "https://github.com/miltonRafa/PipelineDadosEducacionais"
 SUPPORT_EMAIL = "miltonrs.dev@gmail.com"
 WORKER_FLAG = "--pipeline-worker"
@@ -63,6 +63,12 @@ def is_inside_project(path: Path, root: Path) -> bool:
 
 
 def run_worker(script: str, arguments: list[str]) -> None:
+    # O Python congelado pelo PyInstaller pode inicializar stdout/stderr com a
+    # página ANSI do Windows mesmo quando o processo pai solicita UTF-8.
+    # Reconfigure os streams no próprio worker antes de qualquer print.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     root = project_root()
     script_path = Path(script)
     if not script_path.is_absolute():
