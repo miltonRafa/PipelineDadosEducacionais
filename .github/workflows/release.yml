@@ -98,10 +98,3 @@ jobs:
             release-assets/InstalarPipelineDadosEducacionais_*.exe \
             --clobber
 
-          for artefato in \
-            tcc/apresentacao/Defesa_TCC_evidencias_integradas.pptx \
-            tcc/apresentacao/Roteiro_impresso_defesa_TCC.docx; do
-            if test -f "${artefato}"; then
-              gh release upload "${RELEASE_TAG}" "${artefato}" --clobber
-            fi
-          done
