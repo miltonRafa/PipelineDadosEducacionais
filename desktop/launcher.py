@@ -6,6 +6,7 @@ runtime embutido no executável, sem exigir Python ou VS Code no computador.
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import runpy
@@ -113,6 +114,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         self.location = tk.StringVar(value=f"Projeto local: {self.root_path}")
         self.report_location = tk.StringVar(value="Nenhum relatório gerado nesta sessão.")
 
+        self.readiness = tk.StringVar(value="Verificando dados disponiveis...")
         self.title(APP_NAME)
         self.geometry("980x700")
         self.minsize(820, 580)
@@ -135,6 +137,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         ttk.Label(info, text=self.location.get(), wraplength=880).pack(anchor="w")
         ttk.Label(info, text=f"Versão do aplicativo: v{APP_VERSION}").pack(anchor="w")
         ttk.Label(info, text=f"GitHub: {GITHUB_URL}", foreground="#0563C1").pack(anchor="w")
+        ttk.Label(info, textvariable=self.readiness, wraplength=880).pack(anchor="w", pady=(4, 0))
         links = ttk.Frame(info)
         links.pack(anchor="w", pady=(6, 0))
         ttk.Button(links, text="Abrir repositório", command=lambda: webbrowser.open(GITHUB_URL)).pack(side="left")
@@ -143,6 +146,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         actions = ttk.LabelFrame(container, text="Ações", padding=10)
         actions.pack(fill="x", pady=10)
         self.action_buttons: list[ttk.Button] = []
+        self.action_by_label: dict[str, ttk.Button] = {}
         self._action(actions, "Baixar ou conferir dados", self.download_data)
         self._action(actions, "Executar pipeline completo", self.run_pipeline)
         self._action(actions, "Baixar dados e executar tudo", self.run_full_flow)
@@ -167,11 +171,13 @@ class PipelineApp(tk.Tk if tk is not None else object):
         ttk.Button(error_actions, text="Copiar erro", command=self.copy_error).pack(side="left")
         ttk.Button(error_actions, text="Abrir relatório de erro", command=self.open_error_report).pack(side="left", padx=6)
         ttk.Button(error_actions, text="Enviar erro por e-mail", command=self.email_support).pack(side="left")
+        self._refresh_action_states()
 
     def _action(self, parent: ttk.Frame, label: str, command) -> None:
         button = ttk.Button(parent, text=label, command=command)
         button.pack(side="left", padx=(0, 7), pady=2)
         self.action_buttons.append(button)
+        self.action_by_label[label] = button
 
     def _copy(self, value: str) -> None:
         self.clipboard_clear()
@@ -186,9 +192,57 @@ class PipelineApp(tk.Tk if tk is not None else object):
 
     def _set_running(self, running: bool) -> None:
         self.running = running
-        state = "disabled" if running else "normal"
-        for button in self.action_buttons:
-            button.configure(state=state)
+        if running:
+            for button in self.action_buttons:
+                button.configure(state="disabled")
+        else:
+            self._refresh_action_states()
+
+    def _raw_readiness(self) -> tuple[int, int]:
+        manifest = self.root_path / "docs" / "fontes_dados.csv"
+        if not manifest.is_file():
+            return 0, 0
+        try:
+            with manifest.open("r", encoding="utf-8-sig", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+        except (OSError, UnicodeError, csv.Error):
+            return 0, 0
+        total = len(rows)
+        found = sum(
+            (self.root_path / row["caminho_local"]).is_file()
+            for row in rows
+            if row.get("caminho_local")
+        )
+        return found, total
+
+    def _gold_ready(self) -> bool:
+        gold = self.root_path / "data" / "gold"
+        return gold.is_dir() and any(gold.rglob("*.parquet"))
+
+    def _refresh_action_states(self) -> None:
+        if not hasattr(self, "action_by_label"):
+            return
+        found, total = self._raw_readiness()
+        raw_ready = total > 0 and found == total
+        if raw_ready:
+            self.readiness.set(f"Dados Raw prontos: {found}/{total} arquivos encontrados.")
+        else:
+            self.readiness.set(
+                f"Dados Raw incompletos: {found}/{total}. "
+                "Baixe os dados antes de executar o pipeline completo."
+            )
+        states = {
+            "Baixar ou conferir dados": "normal",
+            "Executar pipeline completo": "normal" if raw_ready else "disabled",
+            "Baixar dados e executar tudo": "normal",
+            "Validar publicação Gold": "normal" if self._gold_ready() else "disabled",
+            "Abrir painel Power BI": "normal" if (self.root_path / PBIX_RELATIVE).is_file() else "disabled",
+            "Abrir último relatório": "normal" if self._latest_report() else "disabled",
+        }
+        for label, state in states.items():
+            button = self.action_by_label.get(label)
+            if button is not None:
+                button.configure(state=state)
 
     def _environment(self) -> dict[str, str]:
         environment = os.environ.copy()
@@ -249,6 +303,14 @@ class PipelineApp(tk.Tk if tk is not None else object):
         ])
 
     def run_pipeline(self) -> None:
+        found, total = self._raw_readiness()
+        if total == 0 or found != total:
+            messagebox.showwarning(
+                APP_NAME,
+                f"O pipeline ainda nao pode ser executado.\n\nDados Raw encontrados: {found}/{total}.\n"
+                "Use 'Baixar dados e executar tudo' e tente novamente.",
+            )
+            return
         self._start("Validação concluída", [
             ("Pipeline completo e validações", "src/pipeline.py", ("full",)),
         ])
@@ -260,6 +322,13 @@ class PipelineApp(tk.Tk if tk is not None else object):
         ])
 
     def validate_gold(self) -> None:
+        if not self._gold_ready():
+            messagebox.showwarning(
+                APP_NAME,
+                "A camada Gold ainda nao foi encontrada.\n\n"
+                "Execute o pipeline completo antes de validar a publicacao Gold.",
+            )
+            return
         self._start("Validação Gold concluída", [
             ("Validação da publicação Gold", "src/pipeline.py", ("validate-gold",)),
         ])
@@ -289,18 +358,36 @@ class PipelineApp(tk.Tk if tk is not None else object):
                     elif not produces_report:
                         self.report_location.set("Download concluído; o relatório de validação será criado ao executar o pipeline.")
                     self.status.set(message)
+                    self._refresh_action_states()
                     self._set_running(False)
                 elif kind == "failure":
                     operation, detail = value
                     self.last_error = detail
                     self.last_error_report = self._write_error_report(str(operation), detail)
+                    guidance = self._error_guidance(detail)
+                    self._append(f"\n[ORIENTACAO]\n{guidance}\n")
                     self.status.set(f"Falha em: {operation}. Copie o erro ou envie o relatório.")
                     self.report_location.set(f"Relatório de erro salvo em: {self.last_error_report}")
                     self._append(f"\n[FALHA]\n{detail}\n")
+                    self._refresh_action_states()
                     self._set_running(False)
         except Empty:
             pass
         self.after(100, self._consume_events)
+
+    def _error_guidance(self, detail: str) -> str:
+        text = detail.lower()
+        if "sslerror" in text or "certificate_verify_failed" in text:
+            return "A conexao segura falhou. Tente novamente pelo botao de download configurado para HTTP."
+        if "rar" in text or "bsdtar" in text or "libarchive" in text:
+            return "Falha ao extrair o pacote RAR. Reinstale a versao mais recente e tente o download novamente."
+        if "arquivos ausentes" in text or ("raw" in text and "falha" in text):
+            return "Os dados Raw estao incompletos. Use 'Baixar dados e executar tudo' antes do pipeline."
+        if "permissionerror" in text or "access is denied" in text:
+            return "Sem permissao para gravar na pasta do projeto. Escolha uma pasta com permissao de escrita."
+        if "init.tcl" in text or "tclerror" in text:
+            return "O runtime Tcl/Tk esta incompleto. Reinstale o instalador mais recente."
+        return "Copie o erro completo ou abra o relatorio para diagnostico."
 
     def _write_error_report(self, operation: str, detail: str) -> Path:
         reports = self.root_path / "data" / "relatorios"
