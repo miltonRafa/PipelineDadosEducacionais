@@ -1,6 +1,6 @@
 ; Instalador Windows. Requer Inno Setup 6 e o build PyInstaller em dist/.
 #define AppName "Pipeline de Dados Educacionais"
-#define AppVersion "1.2.4"
+#define AppVersion "1.2.3"
 #define AppPublisher "Milton Rafael"
 #define AppURL "https://github.com/miltonRafa/PipelineDadosEducacionais"
 #define PbixFile "analise_indicadores_PND_oficial.pbix"

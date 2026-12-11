@@ -30,7 +30,7 @@ except ModuleNotFoundError:  # Permite executar o worker em ambientes mínimos.
 
 
 APP_NAME = "Pipeline de Dados Educacionais"
-APP_VERSION = "1.2.4"
+APP_VERSION = "1.2.3"
 GITHUB_URL = "https://github.com/miltonRafa/PipelineDadosEducacionais"
 SUPPORT_EMAIL = "miltonrs.dev@gmail.com"
 WORKER_FLAG = "--pipeline-worker"
