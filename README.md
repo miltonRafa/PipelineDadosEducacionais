@@ -101,7 +101,9 @@ o download, o pipeline e as validações sem VS Code, Python ou Git instalados n
 computador do usuário. O instalador usa `C:\PipelineDadosEducacionais` como
 diretório padrão, cria atalhos para o aplicativo e para o PBIX e mantém os
 arquivos-fonte disponíveis para abertura no VS Code. As instruções de geração
-estão em [desktop/README.md](desktop/README.md).
+estão em [desktop/README.md](desktop/README.md). O instalador também pode ser
+gerado pelo workflow manual **Gerar instalador Windows** em
+`.github/workflows/windows-installer.yml`, sem versionar `build/` ou `dist/`.
 
 O painel tem sete páginas. O PBIX é o artefato oficial do painel. A revisão
 pós-banca documenta **30 medidas DAX** no [arquivo DAX](powerbi/medidas_power_bi.dax).

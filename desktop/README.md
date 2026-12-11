@@ -21,7 +21,7 @@ distribuição, o PBIX deve ser configurado para ler a Gold em
 
 ## Gerar o instalador no Windows
 
-1. Instale CPython 3.12 x64 e [Inno Setup 6](https://jrsoftware.org/isinfo.php).
+1. Instale CPython 3.12 x64 e [Inno Setup](https://jrsoftware.org/isinfo.php).
 2. No PowerShell, na raiz do projeto, execute:
 
    ```powershell
@@ -33,3 +33,19 @@ distribuição, o PBIX deve ser configurado para ler a Gold em
 O build usa PyInstaller no modo *one-folder* para incorporar o runtime e as
 bibliotecas analíticas. Por isso o instalador é grande, mas o usuário final não
 precisa instalar Python, VS Code ou Git.
+
+## Gerar pelo GitHub Actions
+
+Se você não tiver acesso ao computador usado para o desenvolvimento, não é
+necessário versionar as pastas `build/` e `dist/`. O repositório possui um
+workflow que recria o instalador em um servidor Windows do GitHub:
+
+1. Abra a aba **Actions** no repositório do GitHub.
+2. Selecione **Gerar instalador Windows**.
+3. Clique em **Run workflow** e confirme a branch.
+4. Quando terminar, abra a execução concluída e baixe o artefato
+   `instalador-pipeline-dados-educacionais`.
+
+O artefato contém o arquivo `InstalarPipelineDadosEducacionais_*.exe`. As
+pastas `build/`, `dist/` e `output/windows/` são saídas geradas e permanecem
+fora do Git.
