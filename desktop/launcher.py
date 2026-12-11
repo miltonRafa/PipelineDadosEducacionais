@@ -18,6 +18,7 @@ import webbrowser
 from datetime import datetime, timezone
 from pathlib import Path
 from queue import Empty, Queue
+from typing import Any
 from urllib.parse import urlencode
 
 try:
@@ -30,12 +31,13 @@ except ModuleNotFoundError:  # Permite executar o worker em ambientes mínimos.
 
 
 APP_NAME = "Pipeline de Dados Educacionais"
-APP_VERSION = "1.2.3"
+APP_VERSION = "1.2.4"
 GITHUB_URL = "https://github.com/miltonRafa/PipelineDadosEducacionais"
 SUPPORT_EMAIL = "miltonrs.dev@gmail.com"
 WORKER_FLAG = "--pipeline-worker"
 PROJECT_ROOT_ENV = "PIPELINE_EDUCACIONAL_ROOT"
 PBIX_RELATIVE = Path("powerbi/pbix/analise_indicadores_PND_oficial.pbix")
+LAYER_TOTALS = {"Raw": 1, "Bronze": 12, "Silver": 10, "Gold": 13}
 
 
 def project_root() -> Path:
@@ -122,85 +124,326 @@ class PipelineApp(tk.Tk if tk is not None else object):
         self.current_output: list[str] = []
         self.last_error = ""
         self.last_error_report: Path | None = None
+        self.active_layer: str | None = None
+        self.execution_id: str | None = None
+        self.layer_completed_counts = {layer: 0 for layer in LAYER_TOTALS}
+        self.layer_totals = dict(LAYER_TOTALS)
         self.status = tk.StringVar(value="Pronto para iniciar.")
         self.location = tk.StringVar(value=f"Projeto local: {self.root_path}")
         self.report_location = tk.StringVar(value="Nenhum relatório gerado nesta sessão.")
 
-        self.readiness = tk.StringVar(value="Verificando dados disponiveis...")
+        self.readiness = tk.StringVar(value="Verificando dados disponíveis...")
+        self.page_title = tk.StringVar(value="Visão geral do projeto")
+        self.progress_text = tk.StringVar(value="Aguardando execução")
+        self.progress_value = tk.DoubleVar(value=0)
+        self.progress_total = 0
+        self.progress_completed = 0
+        self.layer_states = {
+            "Raw": tk.StringVar(value="Aguardando"),
+            "Bronze": tk.StringVar(value="Aguardando"),
+            "Silver": tk.StringVar(value="Aguardando"),
+            "Gold": tk.StringVar(value="Aguardando"),
+        }
+        self.card_values: dict[str, tk.StringVar] = {}
+        self.pages: dict[str, Any] = {}
+        self.sidebar_buttons: dict[str, Any] = {}
         self.title(APP_NAME)
-        self.geometry("980x700")
-        self.minsize(820, 580)
+        self.geometry("1240x820")
+        self.minsize(1000, 680)
+        self.configure(bg="#FFFFFF")
         self._build_interface()
         self._create_pbix_shortcut_if_possible()
         self.after(100, self._consume_events)
 
     def _build_interface(self) -> None:
-        container = ttk.Frame(self, padding=16)
-        container.pack(fill="both", expand=True)
+        style = ttk.Style(self)
+        try:
+            style.theme_use("clam")
+        except tk.TclError:
+            pass
+        style.configure("Modern.TButton", font=("Segoe UI", 10), padding=(12, 7), foreground="#243B53", background="#F8FAFC")
+        style.map("Modern.TButton", background=[("active", "#D3E5FA"), ("pressed", "#C2D8EF"), ("disabled", "#EEF2F6")])
+        style.configure("Primary.TButton", font=("Segoe UI", 11, "bold"), padding=(16, 10), foreground="#FFFFFF", background="#225E9B")
+        style.map("Primary.TButton", background=[("active", "#174A7C"), ("disabled", "#A8B8C8")])
+        style.configure("Sidebar.TButton", font=("Segoe UI", 10), padding=(12, 10), anchor="w", foreground="#243B53", background="#EDF2F7")
+        style.map("Sidebar.TButton", background=[("active", "#D8E8FA"), ("disabled", "#EDF2F7")])
+        style.configure("SelectedSidebar.TButton", font=("Segoe UI", 10, "bold"), padding=(12, 10), anchor="w", foreground="#142C46", background="#D3E5FA")
+        style.map("SelectedSidebar.TButton", background=[("active", "#C5DCF4")])
+        style.configure("Modern.Horizontal.TProgressbar", troughcolor="#E7EEF6", background="#225E9B", thickness=9)
 
-        ttk.Label(container, text=APP_NAME, font=("Segoe UI", 18, "bold")).pack(anchor="w")
-        ttk.Label(
-            container,
-            text="Execução local do pipeline, download de fontes oficiais e validações rastreáveis.",
-        ).pack(anchor="w", pady=(2, 12))
+        self.action_buttons = []
+        self.action_by_label = {}
+        header = tk.Frame(self, bg="#142C46", height=92)
+        header.pack(fill="x")
+        header.pack_propagate(False)
+        tk.Label(header, text="▣", bg="#142C46", fg="#FFFFFF", font=("Segoe UI Symbol", 28)).pack(side="left", padx=(26, 14))
+        title_box = tk.Frame(header, bg="#142C46")
+        title_box.pack(side="left", fill="y", pady=15)
+        tk.Label(title_box, text=APP_NAME, bg="#142C46", fg="#FFFFFF", font=("Segoe UI", 20, "bold")).pack(anchor="w")
+        tk.Label(title_box, text="Data Engineering & Business Intelligence", bg="#142C46", fg="#C8D8E8", font=("Segoe UI", 10)).pack(anchor="w")
+        tk.Label(header, text=f"v{APP_VERSION}", bg="#142C46", fg="#D5E3F2", font=("Segoe UI", 12)).pack(side="right", padx=28)
 
-        info = ttk.LabelFrame(container, text="Projeto", padding=10)
-        info.pack(fill="x")
-        ttk.Label(info, text=self.location.get(), wraplength=880).pack(anchor="w")
-        ttk.Label(info, text=f"Versão do aplicativo: v{APP_VERSION}").pack(anchor="w")
-        ttk.Label(info, text=f"GitHub: {GITHUB_URL}", foreground="#0563C1").pack(anchor="w")
-        ttk.Label(info, textvariable=self.readiness, wraplength=880).pack(anchor="w", pady=(4, 0))
-        links = ttk.Frame(info)
-        links.pack(anchor="w", pady=(6, 0))
-        ttk.Button(links, text="Abrir repositório", command=lambda: webbrowser.open(GITHUB_URL)).pack(side="left")
-        ttk.Button(links, text="Copiar endereço", command=lambda: self._copy(GITHUB_URL)).pack(side="left", padx=6)
+        body = tk.Frame(self, bg="#FFFFFF")
+        body.pack(fill="both", expand=True)
+        sidebar = tk.Frame(body, bg="#EDF2F7", width=210)
+        sidebar.pack(side="left", fill="y")
+        sidebar.pack_propagate(False)
+        content = tk.Frame(body, bg="#FFFFFF")
+        content.pack(side="left", fill="both", expand=True)
+        self.content = content
+        for name, icon in (("Visão geral", "▦"), ("Aquisição", "⇩"), ("Pipeline", "⌘"), ("Validações", "✓"), ("Power BI", "◒"), ("Relatórios", "▤"), ("GitHub", "◉")):
+            button = ttk.Button(sidebar, text=f"  {icon}   {name}", style="Sidebar.TButton", command=lambda item=name: self._show_page(item))
+            button.pack(fill="x", padx=14, pady=(18 if not self.sidebar_buttons else 2, 2))
+            self.sidebar_buttons[name] = button
 
-        actions = ttk.LabelFrame(container, text="Ações", padding=10)
-        actions.pack(fill="x", pady=10)
-        self.action_buttons: list[ttk.Button] = []
-        self.action_by_label: dict[str, ttk.Button] = {}
-        self._action(actions, "Baixar ou conferir dados", self.download_data)
-        self._action(actions, "Executar pipeline completo", self.run_pipeline)
-        self._action(actions, "Baixar dados e executar tudo", self.run_full_flow)
-        self._action(actions, "Validar publicação Gold", self.validate_gold)
-        self._action(actions, "Abrir painel Power BI", self.open_pbix)
-        self._action(actions, "Abrir último relatório", self.open_latest_report)
+        self._create_pages(content)
+        self._show_page("Visão geral")
+        self._refresh_action_states()
+        statusbar = tk.Frame(self, bg="#EDF2F7", height=30)
+        statusbar.pack(fill="x", side="bottom")
+        statusbar.pack_propagate(False)
+        tk.Label(statusbar, text="Sistema disponivel", bg="#EDF2F7", fg="#237A43", font=("Segoe UI", 9)).pack(side="left", padx=14)
+        tk.Label(statusbar, text="Fontes oficiais - INEP", bg="#EDF2F7", fg="#64748B", font=("Segoe UI", 9)).pack(side="right", padx=14)
 
-        result = ttk.LabelFrame(container, text="Resultado da execução", padding=10)
-        result.pack(fill="x")
-        ttk.Label(result, textvariable=self.status, font=("Segoe UI", 10, "bold"), wraplength=880).pack(anchor="w")
-        ttk.Label(result, textvariable=self.report_location, wraplength=880).pack(anchor="w", pady=(4, 0))
+    def _create_pages(self, parent: Any) -> None:
+        for name in ("Visão geral", "Aquisição", "Pipeline", "Validações", "Power BI", "Relatórios", "GitHub"):
+            page = tk.Frame(parent, bg="#FFFFFF")
+            self.pages[name] = page
+        self._build_overview_page(self.pages["Visão geral"])
+        self._build_action_page(self.pages["Aquisição"], "Aquisição", "Baixe e confira os insumos oficiais do INEP.", [("Baixar ou conferir dados", self.download_data)])
+        self._build_action_page(self.pages["Pipeline"], "Pipeline", "Execute as etapas de processamento usando os dados Raw disponíveis.", [("Executar pipeline completo", self.run_pipeline), ("Baixar dados e executar tudo", self.run_full_flow)])
+        self._build_action_page(self.pages["Validações"], "Validações", "Os 19 controles de dados verificam as camadas reais; os testes automatizados do software são uma categoria distinta.", [("Validar publicação Gold", self.validate_gold)])
+        self._build_action_page(self.pages["Power BI"], "Power BI", "Abra o arquivo PBIX oficial instalado no projeto.", [("Abrir painel Power BI", self.open_pbix)])
+        self._build_action_page(self.pages["Relatórios"], "Relatórios", "Acesse os relatórios de validação e os registros de erro desta sessão.", [("Abrir último relatório", self.open_latest_report), ("Abrir relatório de erro", self.open_error_report)])
+        self._build_github_page(self.pages["GitHub"])
 
-        output = ttk.LabelFrame(container, text="Acompanhamento e erros copiáveis", padding=8)
-        output.pack(fill="both", expand=True, pady=(10, 0))
-        self.console = tk.Text(output, height=18, wrap="word", state="disabled", font=("Consolas", 9))
+    def _page_shell(self, page: Any, title: str, description: str) -> tk.Frame:
+        top = tk.Frame(page, bg="#FFFFFF")
+        top.pack(fill="x", padx=34, pady=(28, 16))
+        tk.Label(top, text=title, bg="#FFFFFF", fg="#142C46", font=("Segoe UI", 22, "bold")).pack(anchor="w")
+        tk.Label(top, text=description, bg="#FFFFFF", fg="#64748B", font=("Segoe UI", 10), wraplength=850, justify="left").pack(anchor="w", pady=(6, 0))
+        return top
+
+    def _card(self, parent: Any, title: str, value: tk.StringVar, color: str = "#225E9B") -> tk.Frame:
+        card = tk.Frame(parent, bg="#F8FAFC", height=76, highlightbackground="#D5DFEA", highlightthickness=1)
+        card.pack_propagate(False)
+        tk.Label(card, text=title, bg="#F8FAFC", fg="#64748B", font=("Segoe UI", 10)).pack(anchor="w", padx=16, pady=(12, 0))
+        tk.Label(card, textvariable=value, bg="#F8FAFC", fg=color, font=("Segoe UI", 20, "bold")).pack(anchor="w", padx=16, pady=(2, 12))
+        return card
+
+    def _build_overview_page(self, page: Any) -> None:
+        self._page_shell(page, "Visão geral do projeto", "Estado real dos insumos, camadas e execução local do pipeline.")
+        cards = tk.Frame(page, bg="#FFFFFF")
+        cards.pack(fill="x", padx=34)
+        for index, (key, title, value) in enumerate((("raw", "Arquivos Raw", "0/0"), ("steps", "Etapas do pipeline", "36"), ("controls", "Controles de validação", "19"), ("parquet", "Parquets encontrados", "0"))):
+            var = tk.StringVar(value=value)
+            self.card_values[key] = var
+            card = self._card(cards, title, var)
+            card.grid(row=index // 2, column=index % 2, sticky="ew", padx=(0 if index % 2 == 0 else 10, 10 if index % 2 == 0 else 0), pady=(0, 10))
+        cards.grid_columnconfigure(0, weight=1)
+        cards.grid_columnconfigure(1, weight=1)
+        flow_title = tk.Label(page, text="Fluxo de processamento", bg="#FFFFFF", fg="#142C46", font=("Segoe UI", 17, "bold"))
+        flow_title.pack(anchor="w", padx=34, pady=(8, 8))
+        flow = tk.Frame(page, bg="#FFFFFF")
+        flow.pack(fill="x", padx=34)
+        for index, (layer, color) in enumerate((("Raw", "#DCE7F3"), ("Bronze", "#F1DFD1"), ("Silver", "#E3E9F0"), ("Gold", "#FFF0B8"))):
+            box = tk.Frame(flow, bg=color, highlightbackground="#AABACC", highlightthickness=1, height=80)
+            box.grid(row=0, column=index * 2, sticky="ew", padx=(0, 8), pady=3)
+            box.grid_propagate(False)
+            tk.Label(box, text=layer, bg=color, fg="#142C46", font=("Segoe UI", 16, "bold")).pack(pady=(10, 0))
+            tk.Label(box, textvariable=self.layer_states[layer], bg=color, fg="#64748B", font=("Segoe UI", 9)).pack()
+            if index < 3:
+                tk.Label(flow, text="→", bg="#FFFFFF", fg="#7C91A8", font=("Segoe UI", 22)).grid(row=0, column=index * 2 + 1)
+        for column in (0, 2, 4, 6):
+            flow.grid_columnconfigure(column, weight=1)
+        primary = tk.Frame(page, bg="#FFFFFF")
+        primary.pack(fill="x", padx=34, pady=(14, 8))
+        self._action(primary, "Executar pipeline completo", self.run_pipeline, style="Primary.TButton")
+        self._build_execution_panel(page)
+
+    def _build_execution_panel(self, page: Any) -> None:
+        panel = tk.Frame(page, bg="#F4F7FB", highlightbackground="#D5DFEA", highlightthickness=1)
+        panel.pack(fill="both", expand=True, padx=34, pady=(4, 20))
+        tk.Label(panel, text="Console de execução", bg="#F4F7FB", fg="#142C46", font=("Segoe UI", 11, "bold")).pack(anchor="w", padx=16, pady=(10, 0))
+        ttk.Label(panel, textvariable=self.status, font=("Segoe UI", 10, "bold"), background="#F4F7FB").pack(anchor="w", padx=16, pady=(5, 0))
+        ttk.Label(panel, textvariable=self.report_location, wraplength=850, background="#F4F7FB").pack(anchor="w", padx=16)
+        progress_line = tk.Frame(panel, bg="#F4F7FB")
+        progress_line.pack(fill="x", padx=16, pady=(9, 0))
+        ttk.Progressbar(progress_line, variable=self.progress_value, maximum=100, style="Modern.Horizontal.TProgressbar").pack(side="left", fill="x", expand=True)
+        ttk.Label(progress_line, textvariable=self.progress_text, background="#F4F7FB", width=28).pack(side="right", padx=(10, 0))
+        output = tk.Frame(panel, bg="#FFFFFF", highlightbackground="#D5DFEA", highlightthickness=1)
+        output.pack(fill="both", expand=True, padx=16, pady=10)
+        self.console = tk.Text(output, height=8, wrap="word", state="disabled", font=("Consolas", 9), bg="#FFFFFF", fg="#243B53", relief="flat")
         scrollbar = ttk.Scrollbar(output, orient="vertical", command=self.console.yview)
         self.console.configure(yscrollcommand=scrollbar.set)
-        self.console.pack(side="left", fill="both", expand=True)
+        self.console.pack(side="left", fill="both", expand=True, padx=8, pady=6)
         scrollbar.pack(side="right", fill="y")
-        error_actions = ttk.Frame(container)
-        error_actions.pack(anchor="e", pady=(8, 0))
-        ttk.Button(error_actions, text="Copiar erro", command=self.copy_error).pack(side="left")
-        ttk.Button(error_actions, text="Abrir relatório de erro", command=self.open_error_report).pack(side="left", padx=6)
-        ttk.Button(error_actions, text="Enviar erro por e-mail", command=self.email_support).pack(side="left")
-        self._refresh_action_states()
+        error_actions = tk.Frame(panel, bg="#F4F7FB")
+        error_actions.pack(anchor="e", padx=16, pady=(0, 10))
+        ttk.Button(error_actions, text="Copiar erro", style="Modern.TButton", command=self.copy_error).pack(side="left")
+        ttk.Button(error_actions, text="Abrir relatório de erro", style="Modern.TButton", command=self.open_error_report).pack(side="left", padx=6)
+        ttk.Button(error_actions, text="Enviar erro por e-mail", style="Modern.TButton", command=self.email_support).pack(side="left")
 
-    def _action(self, parent: ttk.Frame, label: str, command) -> None:
-        button = ttk.Button(parent, text=label, command=command)
-        button.pack(side="left", padx=(0, 7), pady=2)
+    def _build_action_page(self, page: Any, title: str, description: str, actions: list[tuple[str, Any]]) -> None:
+        self._page_shell(page, title, description)
+        box = tk.Frame(page, bg="#F4F7FB", highlightbackground="#D5DFEA", highlightthickness=1)
+        box.pack(fill="x", padx=34, pady=8)
+        for label, command in actions:
+            self._action(box, label, command, style="Modern.TButton")
+        ttk.Label(page, textvariable=self.readiness, wraplength=850).pack(anchor="w", padx=34, pady=12)
+        if title == "Validações":
+            panel = tk.Frame(page, bg="#F8FAFC", highlightbackground="#D5DFEA", highlightthickness=1)
+            panel.pack(fill="x", padx=34, pady=6)
+            tk.Label(panel, text="Controles de dados", bg="#F8FAFC", fg="#142C46", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=16, pady=(12, 6))
+            tk.Label(panel, text="Raw  1    |    Bronze  6    |    Silver  5    |    Gold  6    |    Gold global  1    |    Total  19", bg="#F8FAFC", fg="#243B53", font=("Segoe UI", 10)).pack(anchor="w", padx=16, pady=(0, 4))
+            tk.Label(panel, text="Os controles verificam os dados reais processados. Eles não são os testes automatizados do software.", bg="#F8FAFC", fg="#64748B", font=("Segoe UI", 9), wraplength=850, justify="left").pack(anchor="w", padx=16, pady=(0, 12))
+            tk.Label(page, text="Execução automatizada documentada: 181 testes e 228 subtestes aprovados (11/12/2026).", bg="#FFFFFF", fg="#64748B", font=("Segoe UI", 9)).pack(anchor="w", padx=34, pady=4)
+        elif title == "Aquisição":
+            panel = tk.Frame(page, bg="#F8FAFC", highlightbackground="#D5DFEA", highlightthickness=1)
+            panel.pack(fill="x", padx=34, pady=6)
+            tk.Label(panel, text="Insumos oficiais", bg="#F8FAFC", fg="#142C46", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=16, pady=(12, 4))
+            tk.Label(panel, text="54 arquivos Raw previstos pelo manifesto docs/fontes_dados.csv", bg="#F8FAFC", fg="#243B53", font=("Segoe UI", 10)).pack(anchor="w", padx=16, pady=(0, 4))
+            tk.Label(panel, text="Fonte: Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (INEP).", bg="#F8FAFC", fg="#64748B", font=("Segoe UI", 9)).pack(anchor="w", padx=16, pady=(0, 12))
+        elif title == "Power BI":
+            panel = tk.Frame(page, bg="#F8FAFC", highlightbackground="#D5DFEA", highlightthickness=1)
+            panel.pack(fill="x", padx=34, pady=6)
+            tk.Label(panel, text="Dashboard oficial", bg="#F8FAFC", fg="#142C46", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=16, pady=(12, 4))
+            tk.Label(panel, text="7 páginas · 5 tabelas fato · 5 dimensões · 30 medidas DAX", bg="#F8FAFC", fg="#243B53", font=("Segoe UI", 10)).pack(anchor="w", padx=16, pady=(0, 4))
+            tk.Label(panel, text=str(PBIX_RELATIVE), bg="#F8FAFC", fg="#64748B", font=("Segoe UI", 9)).pack(anchor="w", padx=16, pady=(0, 12))
+        elif title == "Relatórios":
+            panel = tk.Frame(page, bg="#F8FAFC", highlightbackground="#D5DFEA", highlightthickness=1)
+            panel.pack(fill="x", padx=34, pady=6)
+            tk.Label(panel, text="Arquivos disponíveis", bg="#F8FAFC", fg="#142C46", font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=16, pady=(12, 4))
+            self.latest_report_text = tk.StringVar(value=self._latest_report_label())
+            tk.Label(panel, textvariable=self.latest_report_text, bg="#F8FAFC", fg="#243B53", font=("Segoe UI", 10), wraplength=850, justify="left").pack(anchor="w", padx=16, pady=(0, 4))
+            tk.Label(panel, text="Relatórios novos gerados pelo aplicativo: TXT UTF-8. Relatórios Markdown antigos continuam compatíveis.", bg="#F8FAFC", fg="#64748B", font=("Segoe UI", 9), wraplength=850, justify="left").pack(anchor="w", padx=16, pady=(0, 12))
+
+    def _latest_report_label(self) -> str:
+        report = self._latest_report()
+        return f"Último relatório: {report.name}" if report else "Último relatório: nenhum arquivo encontrado."
+
+    def _build_github_page(self, page: Any) -> None:
+        self._page_shell(page, "GitHub", "Código-fonte, documentação, releases e evidências do projeto.")
+        box = tk.Frame(page, bg="#F4F7FB", highlightbackground="#D5DFEA", highlightthickness=1)
+        box.pack(fill="x", padx=34, pady=8)
+        ttk.Label(box, text=GITHUB_URL, foreground="#225E9B", background="#F4F7FB", wraplength=850).pack(anchor="w", padx=18, pady=(18, 10))
+        ttk.Button(box, text="Abrir repositório", style="Modern.TButton", command=lambda: webbrowser.open(GITHUB_URL)).pack(side="left", padx=(18, 6), pady=(0, 18))
+        ttk.Button(box, text="Copiar endereço", style="Modern.TButton", command=lambda: self._copy(GITHUB_URL)).pack(side="left", pady=(0, 18))
+
+    def _show_page(self, name: str) -> None:
+        for page in self.pages.values():
+            page.pack_forget()
+        self.pages[name].pack(fill="both", expand=True)
+        self.page_title.set(name)
+        for item, button in self.sidebar_buttons.items():
+            button.configure(style="SelectedSidebar.TButton" if item == name else "Sidebar.TButton", state="normal")
+
+    def _action(self, parent: Any, label: str, command: Any, style: str = "Modern.TButton") -> None:
+        button = ttk.Button(parent, text=label, command=command, style=style)
+        if style == "Primary.TButton":
+            button.pack(fill="x", expand=True, pady=2)
+        else:
+            button.pack(side="left", padx=(0, 7), pady=2)
         self.action_buttons.append(button)
-        self.action_by_label[label] = button
+        self.action_by_label.setdefault(label, []).append(button)
 
     def _copy(self, value: str) -> None:
         self.clipboard_clear()
         self.clipboard_append(value)
         self.status.set("Conteúdo copiado para a área de transferência.")
 
+    def _parquet_count(self) -> int:
+        data = self.root_path / "data"
+        return sum(1 for path in data.rglob("*.parquet")) if data.is_dir() else 0
+
+    def _layer_state(self, layer: str) -> str:
+        if layer == "Raw":
+            found, total = self._raw_readiness()
+            return "Concluída" if total > 0 and found == total else "Aguardando"
+        directory = self.root_path / "data" / layer.lower()
+        return "Concluída" if self._has_artifact(directory) else "Aguardando"
+
+    def _has_artifact(self, directory: Path) -> bool:
+        return directory.is_dir() and any(
+            path.is_file() and path.name != ".gitkeep"
+            for path in directory.rglob("*")
+        )
+
+    def _persisted_layer_states(self) -> dict[str, str]:
+        latest = self.root_path / "data" / "execucoes" / "ultima.json"
+        if not latest.is_file():
+            return {}
+        try:
+            record = json.loads(latest.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            return {}
+        if record.get("comando") != "full":
+            return {}
+        work = Path(record.get("trabalho", ""))
+        if not work.is_absolute():
+            work = self.root_path / work
+        directories = {
+            "Raw": work / "data" / "raw",
+            "Bronze": work / "data" / "bronze",
+            "Silver": work / "data" / "silver",
+            "Gold": (self.root_path / "data" / "gold") if record.get("estado") == "concluida" else work / "data" / "gold",
+        }
+        states = {layer: ("Concluída" if self._has_artifact(path) else "Aguardando") for layer, path in directories.items()}
+        if record.get("estado") == "malsucedida":
+            error = str(record.get("erro", "")).lower()
+            for layer in directories:
+                if layer.lower() in error:
+                    states[layer] = "Falha"
+        return states
+
+    def _refresh_overview(self) -> None:
+        found, total = self._raw_readiness()
+        self.card_values.get("raw", tk.StringVar()).set(f"{found}/{total}")
+        self.card_values.get("parquet", tk.StringVar()).set(str(self._parquet_count()))
+        if not self.running:
+            persisted = self._persisted_layer_states()
+            for layer, state in self.layer_states.items():
+                state.set(persisted.get(layer, self._layer_state(layer)))
+
     def _append(self, text: str) -> None:
         self.console.configure(state="normal")
         self.console.insert("end", text)
         self.console.see("end")
         self.console.configure(state="disabled")
+
+    def _update_progress_from_line(self, line: str) -> None:
+        if not self.running or self.progress_total <= 0:
+            return
+        if "[OK]" in line or (self.progress_total == 1 and "[APROVADO]" in line):
+            self.progress_completed = min(self.progress_total, self.progress_completed + 1)
+            self.progress_value.set(100 * self.progress_completed / self.progress_total)
+            self.progress_text.set(f"{self.progress_completed}/{self.progress_total} etapas")
+
+    def _set_active_layer_from_text(self, text: str) -> None:
+        lowered = text.lower()
+        for layer in ("Raw", "Bronze", "Silver", "Gold"):
+            if lowered.startswith(layer.lower()) or f" {layer.lower()} " in lowered:
+                self.active_layer = layer
+                self.layer_states[layer].set("Em execução")
+                break
+
+    def _update_layer_from_output(self, line: str) -> None:
+        lowered = line.lower()
+        for layer in ("Raw", "Bronze", "Silver", "Gold"):
+            if layer.lower() in lowered:
+                self.active_layer = layer
+                if "[ok]" in lowered:
+                    self.layer_completed_counts[layer] += 1
+                    if self.layer_completed_counts[layer] >= self.layer_totals.get(layer, 1):
+                        self.layer_states[layer].set("Concluída")
+                    else:
+                        self.layer_states[layer].set("Em execução")
+                elif "[aprovado]" in lowered and self.layer_totals.get(layer) == 1:
+                    self.layer_completed_counts[layer] = 1
+                    self.layer_states[layer].set("Concluída")
+                elif self.running:
+                    self.layer_states[layer].set("Em execução")
+                break
 
     def _set_running(self, running: bool) -> None:
         self.running = running
@@ -252,9 +495,11 @@ class PipelineApp(tk.Tk if tk is not None else object):
             "Abrir último relatório": "normal" if self._latest_report() else "disabled",
         }
         for label, state in states.items():
-            button = self.action_by_label.get(label)
-            if button is not None:
+            for button in self.action_by_label.get(label, []):
                 button.configure(state=state)
+        if hasattr(self, "latest_report_text"):
+            self.latest_report_text.set(self._latest_report_label())
+        self._refresh_overview()
 
     def _environment(self) -> dict[str, str]:
         environment = os.environ.copy()
@@ -265,6 +510,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         # inválidos.
         environment["PYTHONIOENCODING"] = "utf-8"
         environment["PYTHONUTF8"] = "1"
+        environment["PIPELINE_REPORT_FORMAT"] = "txt"
         return environment
 
     def _worker_command(self, script: str, *arguments: str) -> list[str]:
@@ -298,6 +544,20 @@ class PipelineApp(tk.Tk if tk is not None else object):
             return
         self.current_output = []
         self.last_error = ""
+        self.active_layer = None
+        self.execution_id = None
+        self.layer_completed_counts = {layer: 0 for layer in LAYER_TOTALS}
+        self.layer_totals = dict(LAYER_TOTALS)
+        if any(arguments == ("validate-gold",) for _, _, arguments in commands):
+            self.layer_totals["Gold"] = 1
+        for state in self.layer_states.values():
+            state.set("Aguardando")
+        self.progress_total = 36 if any(arguments == ("full",) for _, _, arguments in commands) else 0
+        if any(arguments == ("validate-gold",) for _, _, arguments in commands):
+            self.progress_total = 1
+        self.progress_completed = 0
+        self.progress_value.set(0)
+        self.progress_text.set("Aguardando etapas" if self.progress_total else "Acompanhando saída")
         self._set_running(True)
         self.status.set(f"Em execução: {operation}...")
 
@@ -354,7 +614,8 @@ class PipelineApp(tk.Tk if tk is not None else object):
         reports = self.root_path / "data" / "relatorios"
         if not reports.is_dir():
             return None
-        files = sorted(reports.glob("validacao_*.md"), key=lambda item: item.stat().st_mtime)
+        files = [*reports.glob("validacao_*.txt"), *reports.glob("validacao_*.md")]
+        files = sorted(files, key=lambda item: item.stat().st_mtime)
         return files[-1] if files else None
 
     def _consume_events(self) -> None:
@@ -362,9 +623,12 @@ class PipelineApp(tk.Tk if tk is not None else object):
             while True:
                 kind, value = self.events.get_nowait()
                 if kind == "line":
+                    self._update_progress_from_line(str(value))
+                    self._update_layer_from_output(str(value))
                     self._append(str(value))
                 elif kind == "status":
                     self.status.set(str(value))
+                    self._set_active_layer_from_text(str(value))
                 elif kind == "success":
                     message, produces_report = value
                     if "Download" in message:
@@ -375,6 +639,11 @@ class PipelineApp(tk.Tk if tk is not None else object):
                     elif not produces_report:
                         self.report_location.set("Download concluído; o relatório de validação será criado ao executar o pipeline.")
                     self.status.set(message)
+                    self.active_layer = None
+                    if self.progress_total:
+                        self.progress_completed = self.progress_total
+                        self.progress_value.set(100)
+                        self.progress_text.set(f"{self.progress_total}/{self.progress_total} etapas")
                     self._refresh_action_states()
                     self._set_running(False)
                 elif kind == "failure":
@@ -384,6 +653,9 @@ class PipelineApp(tk.Tk if tk is not None else object):
                     guidance = self._error_guidance(detail)
                     self._append(f"\n[ORIENTACAO]\n{guidance}\n")
                     self.status.set(f"Falha em: {operation}. Copie o erro ou envie o relatório.")
+                    if self.active_layer:
+                        self.layer_states[self.active_layer].set("Falha")
+                    self.progress_text.set("Execução interrompida")
                     self.report_location.set(f"Relatório de erro salvo em: {self.last_error_report}")
                     self._append(f"\n[FALHA]\n{detail}\n")
                     self._refresh_action_states()
