@@ -34,7 +34,7 @@ A bibliografia, pp. 77–80, usa prenomes por extenso para preservar partículas
 
 ### Verificação após a consolidação da documentação
 
-A suíte aprovou 178 testes e 228 subtestes. Em uma cópia isolada, os 54 insumos Raw coincidiram com o manifesto, o comando `full` concluiu as 35 etapas e a Gold passou em `validate-gold` nos modos padrão e `--last-valid`. Os 63 Parquets coincidiram por SHA-256 com os registros das quatro execuções anteriores. A auditoria complementar e os cinco notebooks concluíram com dados reais. A aquisição em modo estrito reaproveitou os insumos locais verificados.
+A suíte aprovou 181 testes e 228 subtestes. Em uma cópia isolada, os 54 insumos Raw coincidiram com o manifesto, o comando `full` concluiu as 35 etapas e a Gold passou em `validate-gold` nos modos padrão e `--last-valid`. Os 63 Parquets coincidiram por SHA-256 com os registros das quatro execuções anteriores. A auditoria complementar e os cinco notebooks concluíram com dados reais. A aquisição em modo estrito reaproveitou os insumos locais verificados.
 
 No motor local do Power BI, as 30 expressões DAX coincidiram com o arquivo versionado. Os 145 resultados dos 12 cenários e os 81 valores da dispersão foram reproduzidos. O TCC recompilou com 109 páginas, sem citações ou remissões indefinidas, e a extração de texto com layout coincidiu com a do PDF de entrega. [Hashes históricos dos Parquets](evidencias_pos_banca/reproducao_parquets.json) · [Resultados DAX](evidencias_pos_banca/consultas_dax_resultados.json) · [Dispersão](evidencias_pos_banca/fechamento_power_bi.json).
 
@@ -52,7 +52,7 @@ Comandos: python -m pip install -r requirements.lock; python -m pytest -q; pytho
 | Silver | Correspondência e regras | Verificar cobertura, domínio e origem | Positivo e negativo | Cinco séries reconstruídas; rejeição de combinações inválidas | Cinco saídas e cinco validadores concluídos | Execuções, suíte test_saeb_semantica_silver.py e test_precisao_numerica.py | Aprovado |
 | Gold | Projeção, grão e integridade referencial | Validar fatos e dimensões | Positivo e negativo | Dez tabelas, chaves e combinações válidas | Dez tabelas, validação de publicação concluída | validate-gold e manifestos | Aprovado |
 | Pipeline | Executar e comparar | Repetibilidade binária | Positivo | Mesmos caminhos e hashes | 63/63 arquivos iguais entre quatro execuções | SHA-256 das Bronze/Silver e 10 verificações de cada manifesto Gold | Aprovado |
-| Repositório | Suíte automatizada | Regressão e contratos | Positivo e negativo | Todos os testes aprovados | 178 testes e 228 subtestes aprovados; 18 avisos de dependências | pytest -q | Aprovado |
+| Repositório | Suíte automatizada | Regressão e contratos | Positivo e negativo | Todos os testes aprovados | 181 testes e 228 subtestes aprovados; 18 avisos de dependências | pytest -q | Aprovado |
 | Notebooks | 01 a 05 | Demonstração com dados reais | Positivo | Cinco execuções completas | Cinco concluídas | Outputs temporários com prefixos 01 a 05 | Aprovado |
 | Power BI | Metadados e expressões | Comparar o modelo aberto com o DAX | Positivo | 30 nomes e expressões equivalentes | 30/30 após normalização de espaços | INFO.VIEW.MEASURES e arquivo DAX | Aprovado |
 | Power BI | 12 contextos, todas as 30 medidas no cenário geral | Executar consultas no motor | Positivo e negativo | Valores, zeros e vazios conforme filtro | Execução concluída; exemplos abaixo | [Consultas](../powerbi/consultas_validacao_pos_banca.dax) e [resultados](evidencias_pos_banca/consultas_dax_resultados.json) | Aprovado nos recortes |
