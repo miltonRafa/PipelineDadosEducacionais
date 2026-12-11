@@ -90,6 +90,12 @@ jobs:
               --notes-file "docs/release_${RELEASE_TAG}.md"
           fi
 
+          for artefato in \
+            Defesa_TCC_evidencias_integradas.pptx \
+            Roteiro_impresso_defesa_TCC.docx; do
+            gh release delete-asset "${RELEASE_TAG}" "${artefato}" --yes 2>/dev/null || true
+          done
+
           gh release upload "${RELEASE_TAG}" \
             output/pdf/Template_TCC_UEMG_revisado.pdf \
             --clobber
