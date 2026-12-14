@@ -12,7 +12,14 @@ from time import perf_counter
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_ROOT = Path(os.environ.get("PIPELINE_EDUCACIONAL_DATA_ROOT", str(ROOT))).resolve()
+
+
+def data_root() -> Path:
+    """Retorna a raiz dos dados, permitindo substituição de ROOT nos testes."""
+    return Path(os.environ.get("PIPELINE_EDUCACIONAL_DATA_ROOT", str(ROOT))).resolve()
+
+
+DATA_ROOT = data_root()
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from src import publicacao
@@ -226,7 +233,7 @@ def write_validation_report(command: str, completed: list[CompletedStep]) -> Pat
     validations = [result for result in completed if is_data_validation(result.step)]
     duration = sum(result.duration_seconds for result in completed)
     generated_at = datetime.now(timezone.utc)
-    reports = DATA_ROOT / "data" / "relatorios"
+    reports = data_root() / "data" / "relatorios"
     reports.mkdir(parents=True, exist_ok=True)
     extension = ".txt" if os.environ.get("PIPELINE_REPORT_FORMAT", "").lower() == "txt" else ".md"
     report = reports / f"validacao_{command}_{generated_at.strftime('%Y%m%dT%H%M%S%fZ')}{extension}"
@@ -318,7 +325,7 @@ def write_validation_report(command: str, completed: list[CompletedStep]) -> Pat
                 "",
             ])
 
-    latest = DATA_ROOT / "data" / "execucoes" / "ultima.json"
+    latest = data_root() / "data" / "execucoes" / "ultima.json"
     if latest.is_file():
         record = json.loads(latest.read_text(encoding="utf-8"))
         if extension == ".txt":
@@ -376,7 +383,7 @@ def print_execution_evidence(
         print(f"  O que foi validado: {what}")
         print(f"  Como foi validado: {how}")
 
-    latest = DATA_ROOT / "data" / "execucoes" / "ultima.json"
+    latest = data_root() / "data" / "execucoes" / "ultima.json"
     if latest.is_file():
         record = json.loads(latest.read_text(encoding="utf-8"))
         print(f"Identificador de execucao registrado: {record.get('id', 'nao informado')}")
@@ -472,7 +479,7 @@ def main() -> None:
 
     def run_isolated(step, work):
         if step is None:
-            duration = run_step(RAW_PREFLIGHT, False, "--check", workdir=DATA_ROOT)
+            duration = run_step(RAW_PREFLIGHT, False, "--check", workdir=data_root())
             completed.append(CompletedStep(RAW_PREFLIGHT, duration))
         elif step in VALIDATE_GOLD_STEPS:
             duration = run_step(step, False, "--structure-only", workdir=work)
