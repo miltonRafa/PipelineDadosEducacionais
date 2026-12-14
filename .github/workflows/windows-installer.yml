@@ -1,7 +1,13 @@
-name: Gerar instalador Windows
+name: Gerar pacote MSIX Windows
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão do pacote MSIX (ex.: 1.2.5.0)"
+        required: true
+        default: "1.2.5.0"
+        type: string
 
 permissions:
   contents: read
@@ -24,15 +30,31 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.lock
           python -m pip install pyinstaller
-          choco install innosetup --no-progress --yes
 
-      - name: Gerar instalador
+      - name: Gerar pacote MSIX
         shell: pwsh
-        run: .\desktop\build_windows.ps1 -SkipDependencies
+        env:
+          PACKAGE_VERSION: ${{ inputs.version }}
+        run: |
+          $makeAppx = Get-ChildItem `
+            "$env:ProgramFiles(x86)\Windows Kits\10\bin" `
+            -Filter makeappx.exe -Recurse -File |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1
+          if (-not $makeAppx) {
+            throw "makeappx.exe não foi encontrado no Windows SDK."
+          }
 
-      - name: Publicar artefato do instalador
+          .\desktop\build_msix.ps1 `
+            -IdentityName "32894MiltonRafael.EduDadosBrasilIndicadoresdaEduca" `
+            -Publisher "CN=9039F2BF-7F09-4FC9-B535-D1A052C7809D" `
+            -PublisherDisplayName "Milton Rafael" `
+            -Version $env:PACKAGE_VERSION `
+            -MakeAppxPath $makeAppx.FullName
+
+      - name: Publicar pacote MSIX
         uses: actions/upload-artifact@v4
         with:
-          name: instalador-pipeline-dados-educacionais
-          path: output/windows/InstalarPipelineDadosEducacionais_*.exe
+          name: pacote-msix-pipeline-dados-educacionais
+          path: output/windows/32894MiltonRafael.EduDadosBrasilIndicadoresdaEduca_*.msix
           if-no-files-found: error
