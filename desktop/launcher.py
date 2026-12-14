@@ -39,6 +39,8 @@ GITHUB_URL = "https://github.com/miltonRafa/PipelineDadosEducacionais"
 SUPPORT_EMAIL = "miltonrs.dev@gmail.com"
 WORKER_FLAG = "--pipeline-worker"
 PROJECT_ROOT_ENV = "PIPELINE_EDUCACIONAL_ROOT"
+DATA_ROOT_ENV = "PIPELINE_EDUCACIONAL_DATA_ROOT"
+DATA_ROOT_DEFAULT = Path("C:/PipelineDadosEducacionais")
 PBIX_RELATIVE = Path("powerbi/pbix/analise_indicadores_PND_oficial.pbix")
 STORE_MARKER = "store-package-version.txt"
 LAYER_TOTALS = {"Raw": 1, "Bronze": 12, "Silver": 10, "Gold": 13}
@@ -250,6 +252,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
     def __init__(self) -> None:
         super().__init__()
         self.root_path = project_root()
+        self.data_root = Path(os.environ.get(DATA_ROOT_ENV, str(DATA_ROOT_DEFAULT))).resolve()
         self.events: Queue[tuple[str, object]] = Queue()
         self.running = False
         self.current_output: list[str] = []
@@ -610,30 +613,30 @@ class PipelineApp(tk.Tk if tk is not None else object):
         # ao manifesto Gold; somente Gold é promovida para data/gold. Assim,
         # backups, execuções antigas e diretórios temporários ficam fora.
         work: Path | None = None
-        manifest = self.root_path / "data" / "gold" / "publicacao.json"
+        manifest = self.data_root / "data" / "gold" / "publicacao.json"
         try:
             if manifest.is_file():
                 identifier = json.loads(manifest.read_text(encoding="utf-8")).get("id", "")
-                candidate = self.root_path / "data" / "execucoes" / str(identifier) / "trabalho"
+                candidate = self.data_root / "data" / "execucoes" / str(identifier) / "trabalho"
                 if candidate.is_dir():
                     work = candidate
         except (OSError, UnicodeError, json.JSONDecodeError):
             work = None
         if work is None:
-            latest = self.root_path / "data" / "execucoes" / "ultima.json"
+            latest = self.data_root / "data" / "execucoes" / "ultima.json"
             try:
                 record = json.loads(latest.read_text(encoding="utf-8")) if latest.is_file() else {}
                 if record.get("comando") == "full" and record.get("estado") == "concluida":
                     candidate = Path(record.get("trabalho", ""))
-                    work = candidate if candidate.is_absolute() else self.root_path / candidate
+                    work = candidate if candidate.is_absolute() else self.data_root / candidate
                     if not work.is_dir():
                         work = None
             except (OSError, UnicodeError, json.JSONDecodeError):
                 work = None
         directories = [
-            (work / "data" / "bronze") if work else self.root_path / "data" / "bronze",
-            (work / "data" / "silver") if work else self.root_path / "data" / "silver",
-            self.root_path / "data" / "gold",
+            (work / "data" / "bronze") if work else self.data_root / "data" / "bronze",
+            (work / "data" / "silver") if work else self.data_root / "data" / "silver",
+            self.data_root / "data" / "gold",
         ]
         return sum(sum(1 for _ in directory.rglob("*.parquet")) for directory in directories if directory.is_dir())
 
@@ -641,7 +644,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         if layer == "Raw":
             found, total = self._raw_readiness()
             return "Concluída" if total > 0 and found == total else "Aguardando"
-        directory = self.root_path / "data" / layer.lower()
+        directory = self.data_root / "data" / layer.lower()
         return "Concluída" if self._has_artifact(directory) else "Aguardando"
 
     def _has_artifact(self, directory: Path) -> bool:
@@ -651,7 +654,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         )
 
     def _persisted_layer_states(self) -> dict[str, str]:
-        latest = self.root_path / "data" / "execucoes" / "ultima.json"
+        latest = self.data_root / "data" / "execucoes" / "ultima.json"
         if not latest.is_file():
             return {}
         try:
@@ -662,12 +665,12 @@ class PipelineApp(tk.Tk if tk is not None else object):
             return {}
         work = Path(record.get("trabalho", ""))
         if not work.is_absolute():
-            work = self.root_path / work
+            work = self.data_root / work
         directories = {
             "Raw": work / "data" / "raw",
             "Bronze": work / "data" / "bronze",
             "Silver": work / "data" / "silver",
-            "Gold": (self.root_path / "data" / "gold") if record.get("estado") == "concluida" else work / "data" / "gold",
+            "Gold": (self.data_root / "data" / "gold") if record.get("estado") == "concluida" else work / "data" / "gold",
         }
         states = {layer: ("Concluída" if self._has_artifact(path) else "Aguardando") for layer, path in directories.items()}
         if record.get("estado") == "malsucedida":
@@ -763,14 +766,14 @@ class PipelineApp(tk.Tk if tk is not None else object):
             return 0, 0
         total = len(rows)
         found = sum(
-            (self.root_path / row["caminho_local"]).is_file()
+            (self.data_root / row["caminho_local"]).is_file()
             for row in rows
             if row.get("caminho_local")
         )
         return found, total
 
     def _gold_ready(self) -> bool:
-        gold = self.root_path / "data" / "gold"
+        gold = self.data_root / "data" / "gold"
         return gold.is_dir() and any(gold.rglob("*.parquet"))
 
     def _refresh_action_states(self) -> None:
@@ -803,6 +806,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
     def _environment(self) -> dict[str, str]:
         environment = os.environ.copy()
         environment[PROJECT_ROOT_ENV] = str(self.root_path)
+        environment[DATA_ROOT_ENV] = str(self.data_root)
         # O worker pode ser iniciado pelo executável empacotado em um Windows
         # configurado com uma página de código legada. Force UTF-8 para que a
         # saída capturada pela interface não transforme acentos em caracteres
@@ -886,7 +890,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
 
     def download_data(self) -> None:
         self._start("Download concluído", [
-            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito")),
+            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito", "--destino", str(self.data_root / "data" / "raw"))),
         ])
 
     def run_pipeline(self) -> None:
@@ -904,7 +908,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
 
     def run_full_flow(self) -> None:
         self._start("Download e validação concluídos", [
-            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito")),
+            ("Download e conferência dos insumos oficiais", "scripts/baixar_raw.py", ("--http", "--estrito", "--destino", str(self.data_root / "data" / "raw"))),
             ("Pipeline completo e validações", "src/pipeline.py", ("full",)),
         ])
 
@@ -921,7 +925,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         ])
 
     def _latest_report(self) -> Path | None:
-        reports = self.root_path / "data" / "relatorios"
+        reports = self.data_root / "data" / "relatorios"
         if not reports.is_dir():
             return None
         files = [*reports.glob("validacao_*.txt"), *reports.glob("validacao_*.md")]
@@ -942,7 +946,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
                 elif kind == "success":
                     message, produces_report = value
                     if "Download" in message:
-                        message += f" em: {self.root_path / 'data/raw'}"
+                        message += f" em: {self.data_root / 'data/raw'}"
                     report = self._latest_report() if produces_report else None
                     if report:
                         self.current_report = report
@@ -1005,7 +1009,7 @@ class PipelineApp(tk.Tk if tk is not None else object):
         return "Copie o erro completo ou abra o relatorio para diagnostico."
 
     def _write_error_report(self, operation: str, detail: str) -> Path:
-        reports = self.root_path / "data" / "relatorios"
+        reports = self.data_root / "data" / "relatorios"
         reports.mkdir(parents=True, exist_ok=True)
         path = reports / f"erro_{timestamp()}.txt"
         content = "\n".join([
@@ -1110,13 +1114,14 @@ def main() -> None:
         )
     payload = store_payload()
     if payload is not None:
-        workspace = Path.home() / "PipelineDadosEducacionais"
+        workspace = DATA_ROOT_DEFAULT
         try:
             prepare_store_workspace(payload, workspace)
         except OSError as exc:
             messagebox.showerror(APP_NAME, f"Não foi possível preparar a pasta do pipeline.\n\n{exc}")
             return
         os.environ[PROJECT_ROOT_ENV] = str(workspace)
+        os.environ[DATA_ROOT_ENV] = str(workspace)
     else:
         os.environ.setdefault(PROJECT_ROOT_ENV, str(project_root()))
     app = PipelineApp()

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import os
 import re
 import sys
 from collections import Counter
@@ -10,6 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA_ROOT = Path(os.environ.get("PIPELINE_EDUCACIONAL_DATA_ROOT", str(ROOT))).resolve()
 DOCS_DIR = ROOT / "docs"
 
 DRIVE_RAW_ZIP_URL = (
@@ -424,7 +426,7 @@ def inventory_with_hashes() -> list[dict[str, str]]:
             approved = {r["caminho_local"]: r for r in csv.DictReader(file)}
 
     for row in INVENTORY:
-        full_path = ROOT / row["caminho_local"]
+        full_path = DATA_ROOT / row["caminho_local"]
         if not full_path.is_file():
             missing.append(row["caminho_local"])
             continue
@@ -792,7 +794,7 @@ def check_manifest() -> int:
         if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
             invalid_hashes.append(local_path)
 
-        full_path = ROOT / local_path
+        full_path = DATA_ROOT / local_path
         if not full_path.is_file():
             missing.append(local_path)
             continue

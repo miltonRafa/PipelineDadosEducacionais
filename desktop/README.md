@@ -34,37 +34,11 @@ O build usa PyInstaller no modo *one-folder* para incorporar o runtime e as
 bibliotecas analíticas. Por isso o instalador é grande, mas o usuário final não
 precisa instalar Python, VS Code ou Git.
 
-## Assinar o instalador para distribuição
+## Distribuição do aplicativo
 
-Para distribuir pelo GitHub, use um certificado de assinatura de código emitido
-por uma autoridade confiável para Windows. O nome que o Windows apresenta como
-fornecedor vem da identidade validada no certificado. O campo `AppPublisher`
-define o nome exibido pelo Inno Setup.
-
-Com o certificado e sua chave privada disponíveis em `Cert:\CurrentUser\My` e
-o SignTool do Windows SDK no PATH, execute no PowerShell:
-
-```powershell
-Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert |
-    Select-Object Subject, Thumbprint, NotAfter, HasPrivateKey
-
-.\desktop\build_windows.ps1 -SigningThumbprint '<thumbprint>'
-
-Get-AuthenticodeSignature .\output\windows\InstalarPipelineDadosEducacionais_*.exe |
-    Select-Object Path, Status, SignerCertificate, TimeStamperCertificate
-```
-
-Se necessário, passe o caminho completo do SignTool em `-SignToolPath`.
-O build assina os binários do runtime que ainda não têm assinatura e usa o
-Inno Setup para assinar o instalador, suas cópias temporárias e o desinstalador.
-Antes de publicar o arquivo, confirme `Status = Valid` e teste o download e a
-instalação em um Windows 11 com o Controle Inteligente de Aplicativos ativo.
-O SmartScreen também avalia a reputação do arquivo baixado e pode exibir um
-aviso para um arquivo recém-publicado, mesmo com assinatura válida.
-
-Os workflows atuais do GitHub Actions geram builds sem assinatura. Para
-distribuir um build assinado, use o arquivo verificado gerado pelo comando
-acima como ativo da Release e evite sobrescrevê-lo ao repetir a publicação.
+A versão distribuída ao público está disponível na
+[Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
+O instalador Windows não é publicado como ativo de uma GitHub Release.
 
 ## Gerar um MSIX para a Microsoft Store
 
@@ -87,41 +61,18 @@ acima como ativo da Release e evite sobrescrevê-lo ao repetir a publicação.
    desktop e os processos de download, transformação e validação iniciados pelo
    usuário. A Microsoft assina o pacote para distribuição pela Store.
 
-O MSIX guarda os dados e relatórios em `%USERPROFILE%\PipelineDadosEducacionais`.
+O MSIX prepara os dados e relatórios em `C:\PipelineDadosEducacionais`.
 Essa pasta de trabalho fica disponível após a desinstalação. O dashboard
-continua exigindo o Power BI Desktop. Para atualizar o PBIX da edição Store,
-configure sua fonte Gold para `%USERPROFILE%\PipelineDadosEducacionais\data\gold`
-(substitua `%USERPROFILE%` pelo caminho real no Power BI).
+continua exigindo o Power BI Desktop e lê a Gold em
+`C:\PipelineDadosEducacionais\data\gold`.
 
-## Obter o instalador publicado
+## Instalar pela Microsoft Store
 
-Para uso normal, baixe o instalador na versão mais recente do projeto:
+Para instalar o aplicativo no Windows, use a
+[página oficial na Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
 
-https://github.com/miltonRafa/PipelineDadosEducacionais/releases/latest
+## Distribuição pública
 
-Na seção **Arquivos para download**, baixe `InstalarPipelineDadosEducacionais_*.exe` e execute-o
-no Windows 64 bits. O instalador cria `C:\PipelineDadosEducacionais` e não exige
-Python, Git ou VS Code.
-
-## Gerar pelo GitHub Actions
-
-Se você não tiver acesso ao computador usado para o desenvolvimento, não é
-necessário versionar as pastas `build/` e `dist/`. O repositório possui um
-workflow que recria o instalador em um servidor Windows do GitHub:
-
-1. Abra a aba **Actions** no repositório do GitHub.
-2. Selecione **Gerar instalador Windows**.
-3. Clique em **Run workflow** e confirme a branch.
-4. Quando terminar, abra a execução concluída "Publicar artefado do instalador" e baixe o artefato
-   `instalador-pipeline-dados-educacionais`.
-
-O artefato contém o arquivo `InstalarPipelineDadosEducacionais_*.exe`. As
-pastas `build/`, `dist/` e `output/windows/` são saídas geradas e permanecem
-fora do Git.
-
-Link direto do workflow:
-
-https://github.com/miltonRafa/PipelineDadosEducacionais/actions/workflows/windows-installer.yml
-
-O artefato do Actions e temporario e pode exigir autenticacao no GitHub. Para
-uma distribuicao permanente, publique o instalador como ativo de uma Release.
+O aplicativo distribuído ao público deve ser obtido pela
+[Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
+As GitHub Releases não oferecem o instalador do aplicativo.

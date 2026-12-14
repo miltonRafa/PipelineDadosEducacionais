@@ -40,10 +40,15 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def data_root(root):
+    configured = os.environ.get("PIPELINE_EDUCACIONAL_DATA_ROOT")
+    return Path(configured).resolve() if configured else Path(root)
+
+
 @contextmanager
 def execution_lock(root):
     """O bloqueio do SO é liberado inclusive quando o processo termina abruptamente."""
-    directory = Path(root) / "data/execucoes"
+    directory = data_root(root) / "data/execucoes"
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "lock").open("a+b") as stream:
         stream.seek(0)
@@ -75,17 +80,18 @@ def execution_lock(root):
 
 def recover(root):
     root = Path(root)
+    data = data_root(root)
     from scripts.atualizacao_raw import recover_interrupted_update
 
-    recover_interrupted_update(root)
-    latest = root / "data/execucoes/ultima.json"
+    recover_interrupted_update(data)
+    latest = data / "data/execucoes/ultima.json"
     if not latest.exists():
         return
     state = read_json(latest)
     if state["estado"] != "em_andamento":
         return
-    run = root / "data/execucoes" / state["id"]
-    gold = root / "data/gold"
+    run = data / "data/execucoes" / state["id"]
+    gold = data / "data/gold"
     backup = run / "gold_anterior"
     # O diário é gravado antes da primeira renomeação.
     if state.get("publicando"):
@@ -102,8 +108,9 @@ def recover(root):
 
 def verify(root, required, allow_previous=False):
     root = Path(root)
-    latest = read_json(root / "data/execucoes/ultima.json")
-    manifest = read_json(root / "data/gold/publicacao.json")
+    data = data_root(root)
+    latest = read_json(data / "data/execucoes/ultima.json")
+    manifest = read_json(data / "data/gold/publicacao.json")
     if manifest.get("estado") != "concluida" or set(manifest.get("controles", [])) != set(required):
         raise RuntimeError("Manifesto sem aprovação de todos os controles obrigatórios.")
     if not manifest.get("insumos") or not manifest.get("manifesto_raw") or not manifest.get("fim"):
@@ -111,20 +118,20 @@ def verify(root, required, allow_previous=False):
     identifier = manifest.get("id", "")
     if len(identifier) != 32 or any(c not in "0123456789abcdef" for c in identifier):
         raise RuntimeError("Identificador de publicacao invalido.")
-    archived = read_json(root / "data/execucoes" / identifier / "publicacao.json")
+    archived = read_json(data / "data/execucoes" / identifier / "publicacao.json")
     if manifest != archived:
         raise RuntimeError("Manifesto de publicacao diverge do registro da execucao.")
-    archived_raw = root / "data/execucoes" / identifier / "fontes_dados.csv"
+    archived_raw = data / "data/execucoes" / identifier / "fontes_dados.csv"
     if not archived_raw.is_file() or digest(archived_raw) != manifest["manifesto_raw"]:
         raise RuntimeError("Hash do manifesto Raw arquivado divergente.")
-    actual = inventory(root / "data/gold")
+    actual = inventory(data / "data/gold")
     actual.pop("publicacao.json", None)
     if actual != manifest.get("arquivos"):
         raise RuntimeError("Inventário Gold divergente: arquivo ausente, adicional ou adulterado.")
     raw_manifest = root / "docs/fontes_dados.csv"
     fresh = (raw_manifest.is_file()
              and digest(raw_manifest) == manifest["manifesto_raw"]
-             and inventory(root / "data/raw", exclude_download=True) == manifest["insumos"])
+             and inventory(data / "data/raw", exclude_download=True) == manifest["insumos"])
     latest_ok = (latest["estado"] == "concluida"
                  and (latest["id"] == manifest["id"] or latest.get("comando") in ("bronze", "silver")))
     status = (f"Publicação {manifest['id']} íntegra. "
@@ -139,6 +146,7 @@ def verify(root, required, allow_previous=False):
 
 def archived_pnd_dictionary(root, publication, relative_path):
     root = Path(root)
+    data = data_root(root)
     relative_path = Path(relative_path)
     identifier = publication.get("id", "")
     insumos = publication.get("insumos")
@@ -149,7 +157,7 @@ def archived_pnd_dictionary(root, publication, relative_path):
     if not isinstance(insumos, dict):
         raise RuntimeError("Inventário de insumos da publicação inválido.")
 
-    run = root / "data/execucoes" / identifier
+    run = data / "data/execucoes" / identifier
     archived_manifest = run / "fontes_dados.csv"
     if not archived_manifest.is_file():
         raise FileNotFoundError(f"Manifesto Raw arquivado ausente: {archived_manifest}")
@@ -180,12 +188,13 @@ def archived_pnd_dictionary(root, publication, relative_path):
 
 def execute(root, command, steps, required, run_step):
     root = Path(root)
+    data = data_root(root)
     with execution_lock(root):
         recover(root)
         source_root = root
         if command != "full":
             completed = []
-            for path in (root / "data/execucoes").glob("*/estado.json"):
+            for path in (data / "data/execucoes").glob("*/estado.json"):
                 record = read_json(path)
                 if record.get("estado") == "concluida" and record.get("trabalho"):
                     completed.append(record)
@@ -195,10 +204,10 @@ def execute(root, command, steps, required, run_step):
                 if not source_root.is_dir():
                     raise RuntimeError("Intermediarios da ultima execucao concluida ausentes.")
         identifier = uuid.uuid4().hex
-        run = root / "data/execucoes" / identifier
+        run = data / "data/execucoes" / identifier
         work = run / "trabalho"
         work.mkdir(parents=True)
-        latest = root / "data/execucoes/ultima.json"
+        latest = data / "data/execucoes/ultima.json"
         state = dict(id=identifier, comando=command, estado="em_andamento", inicio=now(), controles=[])
         def save():
             write_json(run / "estado.json", state)
@@ -207,7 +216,7 @@ def execute(root, command, steps, required, run_step):
         try:
             run_step(None, root)
             # Cópias isolam os insumos efetivamente lidos de alterações externas posteriores.
-            shutil.copytree(root / "data/raw", work / "data/raw",
+            shutil.copytree(data / "data/raw", work / "data/raw",
                             ignore=shutil.ignore_patterns(".download"))
             raw = inventory(work / "data/raw")
             manifest_hash = digest(root / "docs/fontes_dados.csv")
@@ -224,7 +233,7 @@ def execute(root, command, steps, required, run_step):
                 for layer in ("bronze", "silver"):
                     source = source_root / "data" / layer
                     if not source.exists():
-                        source = root / "data" / layer
+                        source = data / "data" / layer
                     if source.exists():
                         shutil.copytree(source, work / "data" / layer)
             for step in steps:
@@ -245,11 +254,11 @@ def execute(root, command, steps, required, run_step):
                                 controles=state["controles"], arquivos=inventory(gold))
                 write_json(run / "publicacao.json", manifest)
                 write_json(gold / "publicacao.json", manifest)
-                state.update(publicando=True, tinha_gold=(root / "data/gold").exists())
+                state.update(publicando=True, tinha_gold=(data / "data/gold").exists())
                 save()
                 if state["tinha_gold"]:
-                    os.replace(root / "data/gold", run / "gold_anterior")
-                os.replace(gold, root / "data/gold")
+                    os.replace(data / "data/gold", run / "gold_anterior")
+                os.replace(gold, data / "data/gold")
             state.update(estado="concluida", fim=now(), trabalho=str(work))
             print(f"Execucao {identifier}; resultados intermediarios em {work}")
             save()

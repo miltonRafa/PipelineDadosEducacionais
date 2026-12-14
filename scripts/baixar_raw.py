@@ -16,6 +16,7 @@ from html.parser import HTMLParser
 import io
 import json
 import locale
+import os
 from pathlib import Path
 import re
 import shutil
@@ -44,6 +45,7 @@ except ImportError:  # Execução direta: python scripts/baixar_raw.py
         from compatibilidade_raw import Incompatible
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA_ROOT = Path(os.environ.get("PIPELINE_EDUCACIONAL_DATA_ROOT", str(ROOT))).resolve()
 INSTALL_LOCK = RLock()
 MICRO_SAEB = "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/saeb"
 
@@ -240,11 +242,11 @@ def _accept(source, row, destination):
             finally:
                 staging.unlink(missing_ok=True)
 
-    if destination.resolve() == (ROOT / "data/raw").resolve():
+    if destination.resolve() == (DATA_ROOT / "data/raw").resolve():
         from src.publicacao import execution_lock
 
         with execution_lock(ROOT):
-            recover_interrupted_update(ROOT)
+            recover_interrupted_update(DATA_ROOT)
             install_identical()
     else:
         install_identical()
@@ -399,7 +401,7 @@ def process_group(item, destination, scratch, http):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--destino", type=Path, default=ROOT / "data/raw", help="Raw de destino (padrão: data/raw no projeto)")
+    parser.add_argument("--destino", type=Path, default=DATA_ROOT / "data/raw", help="Raw de destino")
     parser.add_argument("--indicador", choices=["tdi", "rendimento", "saeb", "ideb", "pnd"], action="append")
     parser.add_argument("--ano", action="append")
     parser.add_argument("--http", action="store_true", help="Usa HTTP no servidor download.inep.gov.br; SHA-256 continua obrigatório")
@@ -410,7 +412,7 @@ def main():
     from src.publicacao import execution_lock
 
     with execution_lock(ROOT):
-        recover_interrupted_update(ROOT)
+        recover_interrupted_update(DATA_ROOT)
     destination = args.destino.resolve()
     scratch = destination / ".download"
     scratch.mkdir(parents=True, exist_ok=True)
