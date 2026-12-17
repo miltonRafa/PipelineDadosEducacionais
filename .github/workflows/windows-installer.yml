@@ -37,7 +37,7 @@ jobs:
           PACKAGE_VERSION: ${{ inputs.version }}
         run: |
           $makeAppx = Get-ChildItem `
-            "$env:ProgramFiles(x86)\Windows Kits\10\bin" `
+            "${env:ProgramFiles(x86)}\Windows Kits\10\bin" `
             -Filter makeappx.exe -Recurse -File |
             Sort-Object FullName -Descending |
             Select-Object -First 1
