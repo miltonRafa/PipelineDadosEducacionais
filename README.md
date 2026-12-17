@@ -105,7 +105,7 @@ estão em [desktop/README.md](desktop/README.md). O instalador também pode ser
 gerado pelo workflow manual **Gerar instalador Windows** em
 `.github/workflows/windows-installer.yml`, sem versionar `build/` ou `dist/`.
 
-Para instalar pela Microsoft Store, acesse [Pipeline de Dados Educacionais na Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
+Para instalar pela Microsoft Store, acesse [EduDados Brasil — Indicadores da Educação Básica na Microsoft Store](https://apps.microsoft.com/detail/9P0WB9XF63RT?hl=pt-br&gl=BR&ocid=pdpshare).
 
 O painel tem sete páginas. O PBIX é o artefato oficial do painel. A revisão
 pós-banca documenta **30 medidas DAX** no [arquivo DAX](powerbi/medidas_power_bi.dax).

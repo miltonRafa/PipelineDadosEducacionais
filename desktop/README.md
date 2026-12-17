@@ -43,7 +43,10 @@ O instalador Windows não é publicado como ativo de uma GitHub Release.
 ## Gerar um MSIX para a Microsoft Store
 
 1. Crie uma conta de desenvolvedor no Partner Center e reserve o nome do
-   aplicativo como **MSIX ou PWA**.
+   aplicativo como **MSIX ou PWA**. O nome de exibição do pacote deve
+   corresponder ao nome reservado; por padrão, o manifesto usa
+   **EduDados Brasil — Indicadores da Educação Básica**, o nome atual da
+   publicação na Microsoft Store.
 2. Na página **Identidade do produto**, copie os valores
    `Package/Identity/Name`, `Package/Identity/Publisher` e
    `Package/Properties/PublisherDisplayName`.

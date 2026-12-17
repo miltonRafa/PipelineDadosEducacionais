@@ -10,7 +10,7 @@ param(
     [Parameter(Mandatory)]
     [string]$PublisherDisplayName,
 
-    [string]$AppDisplayName = "Pipeline de Dados Educacionais",
+    [string]$AppDisplayName = "EduDados Brasil — Indicadores da Educação Básica",
 
     [ValidatePattern('^\d+\.\d+\.\d+\.0$')]
     [string]$Version = "1.2.5.0",
