@@ -32,7 +32,7 @@ análise complementar, separada da série histórica.
 | Parquets nas três camadas | 63 |
 | Observações nas quatro fatos históricas | 5.130 |
 | Registros analíticos da PND 2025 | 759.140 |
-| Testes automatizados de software aprovados | 178 de 178 |
+| Testes automatizados de software aprovados | 181 de 181 |
 | Parquets idênticos por SHA-256 em duas execuções isoladas no Windows | 63 de 63 |
 
 Na Gold, as séries históricas totalizam 5.130 observações: 2.754 de
@@ -202,7 +202,7 @@ dados, use `python src/pipeline.py --list` ou
 
 Os controles têm objetivos diferentes e complementares:
 
-- **Testes de software:** os 178 testes automatizados aprovados verificam
+- **Testes de software:** os 181 testes automatizados aprovados verificam
   contratos e comportamentos do código; não substituem a validação dos
   arquivos reais.
 - **Validadores de dados:** conferem hashes, estruturas, valores, completude,
